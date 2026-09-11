@@ -20,8 +20,10 @@ from .signaling_core import (
     SignalingParams,
     aggregation_expected_fitness,
     critical_threshold as mls_critical_threshold,
+    equilibrium_state,
     independent_expected_fitness,
-    lambda_total_at_sigma,
+    lambda_W_for,
+    total_aggregation_cost,
 )
 
 
@@ -100,8 +102,20 @@ def calculate_sigma_from_cv(timeseries: np.ndarray) -> float:
 class EnvironmentParameters:
     """Environmental parameters."""
 
-    # Region size (km)
+    # Region size (km). The extent of the modeled landscape, which fixes
+    # where resource patches lie. Band home ranges are placed inside it by
+    # band_placement_radius below, not across the whole extent.
     region_size: float = 500.0
+
+    # Radius (km) of the disc about the aggregation site inside which band
+    # home ranges are placed. For home ranges uniform on a disc of radius R
+    # the mean distance to its centre is 2R/3, so R = 150 km gives the
+    # 100 km mean travel distance that the analytical threshold is
+    # evaluated at (remediation ruling R1). Before that ruling bands were
+    # placed uniformly over the whole 500 km square and their mean distance
+    # to the site was 192.7 km, so every reported threshold was computed at
+    # a travel cost the simulation did not charge.
+    band_placement_radius: float = 150.0
 
     # Zone accessibility radius (km)
     access_radius: float = 50.0
@@ -140,6 +154,47 @@ class EnvironmentParameters:
     })
 
 
+def derive_carrying_capacity(target_mean_size: float,
+                             crude_birth_rate: float,
+                             death_rate: float,
+                             shortfall_mortality: float) -> float:
+    """Carrying capacity that puts the logistic equilibrium at a target size.
+
+    Recruitment is density dependent on the surplus above replacement, so
+    births balance baseline deaths at ``size = K``. Shortfall mortality
+    falls outside that balance, which pulls the realized equilibrium below
+    K by the ratio of that mortality to the intrinsic growth rate:
+
+        n* = K [1 - mu / (b - d)]
+
+    Inverting for the K that puts n* at the documented mean band size,
+
+        K = target / (1 - mu / (b - d))
+
+    with b the crude birth rate, d the baseline death rate and mu the
+    expected per-capita annual excess mortality from shortfalls. At
+    b = 0.04, d = 0.02, mu = 0.012 and a target of 25 this gives K = 62.5
+    (remediation ruling R13).
+
+    Raises ValueError if the rates leave no positive equilibrium, which
+    happens when mortality equals or exceeds the intrinsic growth rate.
+    """
+    intrinsic = crude_birth_rate - death_rate
+    if intrinsic <= 0:
+        raise ValueError(
+            f"crude birth rate {crude_birth_rate} must exceed the death rate "
+            f"{death_rate}; there is no positive equilibrium otherwise"
+        )
+    denominator = 1.0 - shortfall_mortality / intrinsic
+    if denominator <= 0:
+        raise ValueError(
+            f"expected shortfall mortality {shortfall_mortality} equals or "
+            f"exceeds the intrinsic growth rate {intrinsic}; band size has no "
+            f"positive equilibrium at any carrying capacity"
+        )
+    return target_mean_size / denominator
+
+
 @dataclass
 class PopulationParameters:
     """Population dynamics parameters."""
@@ -150,13 +205,80 @@ class PopulationParameters:
     # Initial band size (individuals)
     initial_band_size: int = 25
 
-    # Demographic rates
-    birth_rate: float = 0.03      # Per capita annual
+    # ── Demography (remediation ruling R13) ──────────────────────────
+    # birth_rate is the coefficient b in the per-capita rate
+    # b_max = b * W * (0.5 + R), not itself a crude birth rate. It is
+    # anchored so that at the long-run mean fitness and the long-run mean
+    # resource level of a default run (W = 0.410, R = 0.740, both measured
+    # over five seeds and 200 years with resources held in [0, 1]),
+    # b_max equals crude_birth_rate below. Solved by iterating the
+    # coefficient against the realized means, since R itself responds to
+    # the birth rate through consumption; the fixed point gives a realized
+    # b_max of 0.0398.
+    birth_rate: float = 0.07827   # = 0.04 / (0.410 * (0.5 + 0.740))
     death_rate: float = 0.02      # Per capita annual (non-shortfall)
 
-    # Band size constraints
-    min_band_size: int = 5        # Below this, band dissolves (removed from population)
-    max_band_size: int = 30       # Above this, band fissions (daughter band splits off)
+    # Anchors the birth-rate coefficient above. A crude birth rate of 0.04
+    # per year is the forager value; see the ODD demography paragraph.
+    # [CITE-CHECK: forager crude birth rate]
+    crude_birth_rate: float = 0.04
+
+    # Expected per-capita annual excess mortality from shortfalls, the
+    # anchor shortfall_mortality_scale is set against. This is an annual
+    # expectation averaged over shortfall and non-shortfall years. In a
+    # shortfall year itself the per-event fraction is about 0.055 for an
+    # aggregator and 0.064 for an independent, so a shortfall year roughly
+    # triples that year's deaths against the 0.020 baseline (not doubles,
+    # as this comment said until 2026-09-10). [CITE-CHECK: crisis
+    # mortality anchor]
+    expected_shortfall_mortality: float = 0.012
+
+    # The interior equilibrium the carrying capacity is derived to produce,
+    # which is the documented mean band size.
+    target_mean_band_size: float = 25.0
+
+    # Density-dependent recruitment. Without it band size has no interior
+    # equilibrium and the size bounds below act as attractors: runs end
+    # with bands pinned at 5 or at 50 (remediation ruling R8). The capacity
+    # is derived, not set: it is the K at which the logistic equilibrium
+    # equals the documented mean band size once shortfall mortality, which
+    # falls outside the birth-death balance, is accounted for. See
+    # derive_carrying_capacity below. Assigning to this field overrides the
+    # derivation.
+    carrying_capacity: float = 0.0
+
+    # Scale on the per-event shortfall mortality fraction. The unscaled
+    # expression 1 - exp(-alpha(k) sigma) is an exponential-hazard form of
+    # the analytical vulnerability alpha(k) sigma = 1 - S read as a literal
+    # fraction of a band killed by one event, which puts it at 41-47% per
+    # shortfall year at Poverty Point parameters and has no source. This scale sets expected per-capita annual excess mortality to
+    # expected_shortfall_mortality above. Multiplying the fraction preserves both the
+    # alpha(k) dependence and the tie-strength ordering of help, so
+    # aggregators still lose fewer members than independents.
+    # [CITE-CHECK: crisis mortality anchor]
+    shortfall_mortality_scale: float = 0.13575
+
+    # Band size constraints. Safety limits on the demographic draw, not
+    # targets: with density-dependent recruitment in force these bind in a
+    # small minority of band-years rather than determining the outcome.
+    min_band_size: int = 5        # Below this, band dissolves
+    max_band_size: int = 50       # Above this, band fissions
+
+    # Fraction of bands initialized as AGGREGATOR at year 0 (the rest start
+    # INDEPENDENT). Default preserves the model's original hardcoded 0.4
+    # split; used by the initial-adoption bistability experiment (Plan 2
+    # Task 8) to test whether the ABM reproduces the mean-field critical
+    # adoption fraction phi*(sigma) inside the bistable band.
+    initial_aggregator_fraction: float = 0.4
+
+    def __post_init__(self) -> None:
+        if self.carrying_capacity <= 0:
+            self.carrying_capacity = derive_carrying_capacity(
+                self.target_mean_band_size,
+                self.crude_birth_rate,
+                self.death_rate,
+                self.expected_shortfall_mortality,
+            )
 
 
 @dataclass
@@ -183,6 +305,11 @@ class SimulationParameters:
     burn_in: int = 100            # Years before recording
     seed: int = 42                # Random seed
 
+    # Decision-rule parameters
+    memory_adjustment: float = 0.05  # Band.decide_strategy fitness-diff nudge
+                                      # from recent-vs-long-term fitness history;
+                                      # 0.0 disables the memory effect entirely.
+
     # Phase space parameters (set per run)
     sigma: float = 0.5            # Environmental uncertainty
     epsilon: float = 0.35         # Ecotone advantage at aggregation site
@@ -203,12 +330,16 @@ class SimulationParameters:
             raise ValueError(
                 f"C_signal must be >= 0, got {self.aggregation.C_signal}"
             )
+        if self.aggregation.C_exotic < 0:
+            raise ValueError(
+                f"C_exotic must be >= 0, got {self.aggregation.C_exotic}"
+            )
 
-        C_total = (
-            self.aggregation.C_opportunity
-            + self.aggregation.C_signal
-            + self.aggregation.C_travel_per_km * 100  # at 100 km reference
-        )
+        # C_total at the 100 km reference distance, taken from the analytical
+        # core rather than re-summed here so the two cannot drift. This
+        # previously summed three components by hand and so missed C_exotic
+        # when ruling R4 made the aggregation cost four-component.
+        C_total = total_aggregation_cost(100.0, self.aggregation)
         if C_total >= 1.0:
             raise ValueError(f"C_total must be < 1.0, got {C_total}")
 
@@ -241,44 +372,43 @@ class SimulationParameters:
 # ── Fitness functions (delegating to MLS framework) ──────────────────────
 
 
+def lambda_W(params: SimulationParameters) -> float:
+    """Derived within-group reward for this parameter set (see signaling_core.lambda_W_for)."""
+    return lambda_W_for(params.signaling, params.aggregation)
+
+
 def W_aggregator(sigma: float, epsilon: float, n: float,
                  params: SimulationParameters,
-                 band_quality: float = 1.0,
                  travel_distance: float = 100.0,
-                 M_g: float = -1.0,
-                 lam: float = -1.0) -> float:
+                 M_g: float = -1.0) -> float:
     """
-    Calculate fitness for aggregator strategy using MLS framework.
+    Fitness for the aggregator strategy (canonical MLS form).
 
-    W_agg = (1 - C_total)(1 - alpha_eff * sigma_eff)(1 - m*(1-r)*P_base) + B(lambda)
+    W_agg = (1 - C_total) * S(sigma_site, k_eff) * K_build
 
-    If M_g and lam are not provided, computes them via the lambda-sigma
-    feedback loop at the given sigma.
-
-    Args:
-        sigma: Environmental uncertainty
-        epsilon: Ecotone advantage
-        n: Number of bands aggregating
-        params: Full parameter set
-        band_quality: Band productive capacity (default 1.0)
-        travel_distance: Distance to aggregation site in km
-        M_g: Pre-computed monument stock (auto-computed if < 0)
-        lam: Pre-computed total lambda (auto-computed if < 0)
-
-    Returns:
-        Fitness value (always >= 0)
+    If M_g < 0 the canonical equilibrium stock M_g(lambda_W) is used.
+    The two ABM classes pass M_g differently:
+      - core_simulation passes the gathering site's realized effective
+        stock (AggregationSite.effective_M_g), so partner availability
+        tracks the simulation's own depreciated monument history.
+      - integrated_simulation's decision step passes the analytical
+        stock M_g(lambda_W, expected_n) computed from last year's
+        attendance, and its winter fitness call passes no M_g at all
+        (so it also falls through to the analytical stock at
+        n_attending). The realized monument stock never enters the
+        integrated ABM's fitness comparison directly; monument
+        feedback reaches it only through n_attending -> M_g(n) and the
+        epsilon-network coupling.
+    phi = 1 in both cases because the ABM forms ties explicitly rather
+    than through the analytical partner-availability function.
     """
-    if M_g < 0 or lam < 0:
-        eq = lambda_total_at_sigma(
+    if M_g < 0:
+        M_g = equilibrium_state(
             sigma, params.signaling, params.network,
             params.conflict, params.aggregation, int(n),
-        )
-        M_g = eq['M_g']
-        lam = eq['lambda_total']
-
+        )['M_g']
     return aggregation_expected_fitness(
-        sigma, epsilon, int(n), band_quality, travel_distance,
-        M_g, lam,
+        sigma, epsilon, int(n), travel_distance, M_g, 1.0,
         params.signaling, params.network, params.conflict, params.aggregation,
     )
 
@@ -287,7 +417,7 @@ def W_independent(sigma: float, params: SimulationParameters) -> float:
     """
     Calculate fitness for independent strategy using MLS framework.
 
-    W_ind = (1 - beta_eff * sigma)(1 - m * P_base)
+    W_ind = (1 - beta_eff * sigma)(1 - w0 * sigma)
 
     Args:
         sigma: Environmental uncertainty
@@ -304,9 +434,8 @@ def W_independent(sigma: float, params: SimulationParameters) -> float:
 def critical_threshold(epsilon: float, n: float,
                        params: SimulationParameters) -> float:
     """
-    Calculate critical sigma* where aggregation becomes adaptive.
-
-    Uses the MLS lambda-sigma feedback loop with Brent's method.
+    Canonical maintenance threshold on the regional sigma axis; see
+    signaling_core.critical_threshold for the site-axis value.
 
     Args:
         epsilon: Ecotone advantage

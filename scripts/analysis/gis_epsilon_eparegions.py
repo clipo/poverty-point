@@ -25,6 +25,8 @@ Output: results/gis/gis_epsilon_eparegions.json
 """
 
 from __future__ import annotations
+from pathlib import Path as _Path
+_REPO_ROOT = _Path(__file__).resolve().parents[2]  # repository root, machine-independent
 
 import json
 from pathlib import Path
@@ -35,39 +37,38 @@ import pandas as pd
 from shapely.geometry import Point
 
 
-DATA_DIR = Path(
-    '/Users/clipo/PycharmProjects/poverty-point/data/ecoregions'
-)
+DATA_DIR = (_REPO_ROOT / 'data/ecoregions')
 STATES = ['ar', 'la', 'ms']  # Arkansas, Louisiana, Mississippi
 
 # Sites and coordinates (lon, lat). Canonical source:
-# data/sites/late_archaic_sites.csv (see data/sites/README.md for sources
+# data/sites/late_archaic_sites.csv, whose coordinates are
+# canonical from data/site_coordinates.csv under ruling R11; see
+# data/site_coordinates_audit.md (see data/sites/README.md for sources
 # and trinomial corrections).
 SITES = [
-    ('Poverty Point',     '16WC5',   -91.4089, 32.6362),
-    ('Lower Jackson',     '16WC10',  -91.4108, 32.6175),
-    ('Watson Brake',      '16OU175', -92.0978, 32.4475),
-    ('Caney',             '16CT5',   -91.67, 31.85),
-    ("Frenchman's Bend",  '16OU259', -92.11, 32.553),
-    ('Insley',            '16FR3',   -91.675, 32.0833),
-    ('J.W. Copes',        '16MA47' ,  -91.15, 32.45),
-    ('Cowpen Slough',     '16CT147', -91.65, 31.68),
-    ('Jaketown',          '22HU505', -90.4561, 33.1789),
-    ('Claiborne',         '22HA501', -89.5933, 30.3097),
-    ('Cedarland',         '22HA506', -89.5919, 30.3083),
+    ('Poverty Point', '16WC5', -91.407391, 32.636628),
+    ('Lower Jackson', '16WC10', -91.410785, 32.610470),
+    ('Watson Brake', '16OU175', -92.131142, 32.368369),
+    ('Caney', '16CT5', -92.000365, 31.482183),
+    ("Frenchman's Bend", '16OU259', -92.043708, 32.635737),
+    ('Insley', '16FR3', -91.479145, 32.389250),
+    ('J.W. Copes', '16MA47', -91.389402, 32.533938),
+    ('Cowpen Slough', '16CT147', -91.934612, 31.329317),
+    ('Jaketown', '22HU505', -90.487165, 33.234864),
+    ('Claiborne', '22HA501', -89.575839, 30.214136),
+    ('Cedarland', '22HA506', -89.580423, 30.218646),
 ]
+
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import site_inputs as si
 
 BUFFER_KM = 25.0
 
-# Qualitative epsilon from Table 1 for comparison
-QUAL_EPSILON = {
-    'Poverty Point': 0.49, 'Lower Jackson': 0.48,
-    'Watson Brake': 0.43, 'Caney': 0.43,
-    "Frenchman's Bend": 0.43, 'Insley': 0.43,
-    'J.W. Copes': 0.42, 'Cowpen Slough': 0.42,
-    'Jaketown': 0.40,
-    'Claiborne': 0.40, 'Cedarland': 0.40,
-}
+# Qualitative epsilon from Table 2, read from data/sites/table2_site_inputs.json.
+# The coastal Pearl River pair carries Table 2's published 0.40, not the
+# superseded 0.30 this dict used to hardcode (audit A5).
+QUAL_EPSILON = si.as_dict('epsilon_static')
 
 
 def load_ecoregions():

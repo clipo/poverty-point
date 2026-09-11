@@ -9,16 +9,15 @@
         1.0,
         1.0,
         0.0,
-        0.0,
         0.0
       ],
       "monument_scale": 3,
-      "site_mean_productivity": 2.507858309349317,
-      "site_sd_productivity": 0.9751660121595943,
-      "cv": 0.38884414184173294,
-      "baseline_cv": 0.5591754366482156,
-      "cv_reduction": 0.30461154700835014,
-      "eps_water_route": 0.15230577350417507,
+      "site_mean_productivity": 2.519260377987398,
+      "site_sd_productivity": 0.9733880292279579,
+      "cv": 0.3863784933598583,
+      "baseline_cv": 0.5582895700147165,
+      "cv_reduction": 0.3079245715629733,
+      "eps_water_route": 0.15396228578148666,
       "independent_regimes": 4
     },
     {
@@ -30,16 +29,15 @@
         0.5,
         1.0,
         0.0,
-        0.0,
         0.0
       ],
       "monument_scale": 0,
-      "site_mean_productivity": 1.753148794298713,
-      "site_sd_productivity": 0.7017696914735551,
-      "cv": 0.4002910042523082,
-      "baseline_cv": 0.5591754366482156,
-      "cv_reduction": 0.2841405791146431,
-      "eps_water_route": 0.14207028955732154,
+      "site_mean_productivity": 1.7645165767941982,
+      "site_sd_productivity": 0.6990169023157177,
+      "cv": 0.39615207445979495,
+      "baseline_cv": 0.5582895700147165,
+      "cv_reduction": 0.29041827801054493,
+      "eps_water_route": 0.14520913900527246,
       "independent_regimes": 4
     },
     {
@@ -51,16 +49,15 @@
         0.0,
         1.0,
         1.0,
-        0.0,
         0.0
       ],
       "monument_scale": 2,
-      "site_mean_productivity": 1.0056353238423181,
-      "site_sd_productivity": 0.434553905809553,
-      "cv": 0.43211877656526143,
-      "baseline_cv": 0.5591754366482156,
-      "cv_reduction": 0.22722146173757468,
-      "eps_water_route": 0.11361073086878734,
+      "site_mean_productivity": 1.0064166498008296,
+      "site_sd_productivity": 0.43208174130857885,
+      "cv": 0.4293269009352022,
+      "baseline_cv": 0.5582895700147165,
+      "cv_reduction": 0.23099602071397252,
+      "eps_water_route": 0.11549801035698626,
       "independent_regimes": 2
     },
     {
@@ -72,16 +69,15 @@
         0.0,
         1.0,
         1.0,
-        0.0,
         0.0
       ],
-      "monument_scale": 1,
-      "site_mean_productivity": 1.0056353238423181,
-      "site_sd_productivity": 0.434553905809553,
-      "cv": 0.43211877656526143,
-      "baseline_cv": 0.5591754366482156,
-      "cv_reduction": 0.22722146173757468,
-      "eps_water_route": 0.11361073086878734,
+      "monument_scale": 2,
+      "site_mean_productivity": 1.0064166498008296,
+      "site_sd_productivity": 0.43208174130857885,
+      "cv": 0.4293269009352022,
+      "baseline_cv": 0.5582895700147165,
+      "cv_reduction": 0.23099602071397252,
+      "eps_water_route": 0.11549801035698626,
       "independent_regimes": 2
     },
     {
@@ -93,16 +89,15 @@
         0.0,
         1.0,
         0.0,
-        0.0,
         0.0
       ],
       "monument_scale": 2,
-      "site_mean_productivity": 0.7492603867711185,
-      "site_sd_productivity": 0.36554628996075433,
-      "cv": 0.48787617284299345,
-      "baseline_cv": 0.5591754366482156,
-      "cv_reduction": 0.12750786091857141,
-      "eps_water_route": 0.06375393045928571,
+      "site_mean_productivity": 0.7572154190330772,
+      "site_sd_productivity": 0.3635673899119909,
+      "cv": 0.4801373305052961,
+      "baseline_cv": 0.5582895700147165,
+      "cv_reduction": 0.1399851326388925,
+      "eps_water_route": 0.06999256631944625,
       "independent_regimes": 2
     },
     {
@@ -114,16 +109,15 @@
         0.0,
         1.0,
         0.0,
-        0.0,
         0.0
       ],
       "monument_scale": 2,
-      "site_mean_productivity": 0.9991063701218665,
-      "site_sd_productivity": 0.4728327271975924,
-      "cv": 0.47325564257979696,
-      "baseline_cv": 0.5591754366482156,
-      "cv_reduction": 0.15365444981531234,
-      "eps_water_route": 0.07682722490765617,
+      "site_mean_productivity": 1.00922163768024,
+      "site_sd_productivity": 0.47032264470108465,
+      "cv": 0.46602512980414396,
+      "baseline_cv": 0.5582895700147165,
+      "cv_reduction": 0.16526269729190968,
+      "eps_water_route": 0.08263134864595484,
       "independent_regimes": 2
     },
     {
@@ -133,19 +127,18 @@
         0.0,
         0.0,
         0.0,
-        0.0,
+        0.5,
         1.0,
-        0.0,
         0.0
       ],
       "monument_scale": 0,
-      "site_mean_productivity": 0.5068880112957058,
-      "site_sd_productivity": 0.2801820766822552,
-      "cv": 0.5527494642575083,
-      "baseline_cv": 0.5591754366482156,
-      "cv_reduction": 0.011491871726743897,
-      "eps_water_route": 0.005745935863371948,
-      "independent_regimes": 1
+      "site_mean_productivity": 0.7535364806474928,
+      "site_sd_productivity": 0.33597660435769083,
+      "cv": 0.44586640857652377,
+      "baseline_cv": 0.5582895700147165,
+      "cv_reduction": 0.20137069985962525,
+      "eps_water_route": 0.10068534992981262,
+      "independent_regimes": 2
     },
     {
       "site": "J.W. Copes",
@@ -156,16 +149,15 @@
         0.0,
         0.5,
         0.0,
-        0.0,
         0.0
       ],
       "monument_scale": 0,
-      "site_mean_productivity": 0.7503998047223184,
-      "site_sd_productivity": 0.3650403989831257,
-      "cv": 0.4864612126574407,
-      "baseline_cv": 0.5591754366482156,
-      "cv_reduction": 0.13003830144370293,
-      "eps_water_route": 0.06501915072185147,
+      "site_mean_productivity": 0.7557903306061443,
+      "site_sd_productivity": 0.3648494270481316,
+      "cv": 0.48273894527801403,
+      "baseline_cv": 0.5582895700147165,
+      "cv_reduction": 0.13532515883237964,
+      "eps_water_route": 0.06766257941618982,
       "independent_regimes": 2
     },
     {
@@ -177,16 +169,15 @@
         1.0,
         0.5,
         0.0,
-        0.0,
         0.0
       ],
       "monument_scale": 1,
-      "site_mean_productivity": 1.004532634697105,
-      "site_sd_productivity": 0.39450538151592296,
-      "cv": 0.3927253011893212,
-      "baseline_cv": 0.5591754366482156,
-      "cv_reduction": 0.2976706853516713,
-      "eps_water_route": 0.14883534267583565,
+      "site_mean_productivity": 1.0085842832312737,
+      "site_sd_productivity": 0.3934115343156591,
+      "cv": 0.3900631219983504,
+      "baseline_cv": 0.5582895700147165,
+      "cv_reduction": 0.301324719378031,
+      "eps_water_route": 0.1506623596890155,
       "independent_regimes": 3
     },
     {
@@ -198,17 +189,16 @@
         0.0,
         0.0,
         0.0,
-        1.0,
-        0.5
+        1.0
       ],
-      "monument_scale": 1,
-      "site_mean_productivity": 0.7438555817631987,
-      "site_sd_productivity": 0.36199108533412705,
-      "cv": 0.48664161997155575,
-      "baseline_cv": 0.5591754366482156,
-      "cv_reduction": 0.12971567047264948,
-      "eps_water_route": 0.06485783523632474,
-      "independent_regimes": 2
+      "monument_scale": 0,
+      "site_mean_productivity": 0.49684054751850437,
+      "site_sd_productivity": 0.2802482071522546,
+      "cv": 0.5640606600084649,
+      "baseline_cv": 0.5582895700147165,
+      "cv_reduction": -0.010337090828324624,
+      "eps_water_route": 0.0,
+      "independent_regimes": 1
     },
     {
       "site": "Cedarland",
@@ -219,17 +209,16 @@
         0.0,
         0.0,
         0.0,
-        1.0,
-        0.5
+        1.0
       ],
-      "monument_scale": 1,
-      "site_mean_productivity": 0.7438555817631987,
-      "site_sd_productivity": 0.36199108533412705,
-      "cv": 0.48664161997155575,
-      "baseline_cv": 0.5591754366482156,
-      "cv_reduction": 0.12971567047264948,
-      "eps_water_route": 0.06485783523632474,
-      "independent_regimes": 2
+      "monument_scale": 0,
+      "site_mean_productivity": 0.49684054751850437,
+      "site_sd_productivity": 0.2802482071522546,
+      "cv": 0.5640606600084649,
+      "baseline_cv": 0.5582895700147165,
+      "cv_reduction": -0.010337090828324624,
+      "eps_water_route": 0.0,
+      "independent_regimes": 1
     }
   ],
   "drainage_names": [
@@ -239,8 +228,7 @@
     "Yazoo",
     "Upland",
     "OuachitaSystem",
-    "PearlGulf",
-    "CoastalUpland"
+    "PearlGulf"
   ],
   "correlation_matrix": [
     [
@@ -250,7 +238,6 @@
       0.3,
       0.45,
       0.2,
-      0.0,
       0.0
     ],
     [
@@ -260,7 +247,6 @@
       0.11,
       0.1,
       0.2,
-      0.0,
       0.0
     ],
     [
@@ -270,7 +256,6 @@
       0.54,
       0.45,
       0.3,
-      0.0,
       0.0
     ],
     [
@@ -280,7 +265,6 @@
       1.0,
       0.3,
       0.15,
-      0.0,
       0.0
     ],
     [
@@ -290,7 +274,6 @@
       0.3,
       1.0,
       0.2,
-      0.0,
       0.0
     ],
     [
@@ -300,7 +283,6 @@
       0.15,
       0.2,
       1.0,
-      0.0,
       0.0
     ],
     [
@@ -310,28 +292,33 @@
       0.0,
       0.0,
       0.0,
-      1.0,
-      0.45
-    ],
-    [
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.45,
       1.0
     ]
   ],
   "spearman": {
     "eps_vs_ordinal_scale": {
-      "rho": 0.2787737868500499,
-      "p": 0.4064677867796647
+      "rho": 0.5110086975214218,
+      "p": 0.10818189544763882
     },
     "indep_regimes_vs_ordinal_scale": {
-      "rho": 0.21492905050338942,
-      "p": 0.525649495481155
+      "rho": 0.3646754834445027,
+      "p": 0.27016712951305905
     }
-  }
+  },
+  "site_inputs_file": "data/sites/table2_site_inputs.json",
+  "site_inputs_schema": "table2_site_inputs/1",
+  "site_inputs_created": "2026-09-03",
+  "site_inputs_provenance": {
+    "table2": "docs/jamt/Manuscript.md \u00a76.4 Table 2",
+    "ordinal_mapping": "Table 2 caption: very large = type-site PP, mid = WB-scale (5+ mounds), small = 1-2 mounds, minimal = no monument or single-component construction",
+    "phenology": "docs/jamt/Supplemental.md \u00a7S16 and Figure 15",
+    "water_route": "results/sensitivity/water_route_epsilon.json",
+    "H_max": 1.6094379124341003,
+    "epsilon_rubric": "epsilon = (H / ln 5) * 0.5, Supplemental \u00a7S6"
+  },
+  "site_inputs_known_issues": [
+    "n_agg values are unsourced and are withdrawn as inputs under remediation ruling R5.",
+    "observed_volume_m3 for nine of eleven sites is an unsourced rough estimate; remediation Task 4 rebuilds these from LiDAR and published figures.",
+    "Poverty Point epsilon = 0.35 used elsewhere in the manuscript is a conservative calibration value, not this rubric value (0.49); see audit finding A5."
+  ]
 }

@@ -1,0 +1,142 @@
+{
+  "core": "canonical-2026-09",
+  "git_head": "a8ec60fe2fd32a5e584fb9214f4f5751788a7e29",
+  "ruling": "R4 (blind-audit remediation 2026-09-03); audit findings A2 and C3",
+  "quantity": "C_exotic, the exotic-goods acquisition term of the analytical aggregation cost C_total = C_travel + C_opportunity + C_signal + C_exotic",
+  "single_pass_value": 0.046634,
+  "single_pass_basis": "mean exotic acquisition spend per attending band-year at the calibrated Poverty Point equilibrium, read off the calibration cache and the Figure 8 ensemble as they stand: one aggregation phase per simulated year (ruling R2, commit b9bc115) and bands a mean 100 km from the site (ruling R1), so no schedule correction is applied. This is one evaluation of the map, NOT the value to set the default to",
+  "fixed_point": {
+    "evaluations": {
+      "0.0485": 0.046502,
+      "0.0469": 0.046634
+    },
+    "slope": -0.0825,
+    "fixed_point": 0.046654,
+    "note": "a full evaluation regenerates the calibration cache and the Figure 8 ensemble at one C_exotic and re-runs this script against both; iterating the calibration alone holds the attendance denominator fixed and converges on the wrong value"
+  },
+  "value_used": {
+    "C_exotic": 0.0469,
+    "residual_from_single_pass": -0.000266,
+    "residual_from_fixed_point": -0.000246,
+    "why": "AggregationParams.C_exotic carries 0.0469, which is what every committed simulation and every analytical threshold was computed at, so the agent-based crossover and the mean-field threshold are comparable. The fixed point of the full map is about 0.04666. Moving the default there would put the analytical layer at a value no simulation ran at, reintroducing the mismatch ruling R14 exists to remove, and would buy nothing: sigma* is 0.48681 at 0.0469 against 0.48654 at the fixed point, identical at the three decimals everything is reported to, and the two flip points that carry the conclusions (0.0341 and 0.0147) are properties of the threshold function and do not move at all."
+  },
+  "re_derive_after_rerun": false,
+  "re_derive_note": "Re-derive only if the calibration run, the Figure 8 ensemble, the exotic cost function or the source distances change. Re-deriving means iterating the FULL map to a fixed point, not running this script once: regenerate the calibration cache and the Figure 8 ensemble at a candidate C_exotic, run this script, set the default, repeat. Iterating the calibration step alone holds the attendance denominator fixed and converges on the wrong value; that error produced the superseded 0.0469 iterate table.",
+  "supersedes": {
+    "interim_value": 0.0485,
+    "interim_basis": "pre-rerun cache under the three-calls-per-year seasonal loop, cached spend divided by three (audit finding A21)",
+    "interim_derived": "2026-09-03",
+    "withdrawn_iterate_table": {
+      "sequence": [
+        0.0485,
+        0.046745,
+        0.046962,
+        0.046896
+      ],
+      "why_withdrawn": "passes 2 and 3 reran the calibration while holding the Figure 8 attendance denominator at 36.714, so they iterated a partial map whose apparent contraction of -0.12 was an artifact. The full map has slope +0.047."
+    }
+  },
+  "source": {
+    "calibration_cache": "results/calibration_replicates/calibration_replicates.json",
+    "calibration_cache_metadata": {
+      "core": "canonical-2026-09",
+      "git_head": "3240697222d3e1256885a9099c55560afc8352bf",
+      "n_replicates": 8,
+      "duration": 200,
+      "epsilon": 0.35,
+      "epsilon_applied": 0.35,
+      "signal_conditional_partners": true
+    },
+    "calibration_cache_provenance": {
+      "producing_commit": "3240697222d3e1256885a9099c55560afc8352bf",
+      "descends_from_loop_fix": true,
+      "loop_fix_commit": "b9bc115",
+      "aggregation_calls_per_band_year": 1
+    },
+    "realized_travel_distance_km": {
+      "mean_km": 100.0246,
+      "min_km": 100.0246,
+      "max_km": 100.0246,
+      "n_replicates_reporting": 8,
+      "reference_km": 100.0
+    },
+    "scenario": "poverty_point",
+    "n_replicates": 8,
+    "duration_years": 200,
+    "epsilon_applied": 0.35,
+    "per_acquisition_cost_function": "poverty_point.signaling_core.exotic_signaling_cost(d) = 0.05 * sqrt(d / 250), deducted from band.resources in poverty_point.agents.Band.acquire_exotic",
+    "source_distances_km": {
+      "novaculite": 250.0,
+      "crystal_quartz": 300.0,
+      "galena": 800.0,
+      "steatite": 900.0,
+      "copper": 1600.0
+    },
+    "per_acquisition_cost": {
+      "novaculite": 0.05,
+      "crystal_quartz": 0.054772,
+      "galena": 0.089443,
+      "steatite": 0.094868,
+      "copper": 0.126491
+    }
+  },
+  "derivation": {
+    "step_1": "spend_run = sum_m count_m * exotic_signaling_cost(d_m), per replicate",
+    "spend_per_run_mean": 344.3832,
+    "spend_per_run_sd": 3.8633,
+    "exotics_total_mean": 6137.75,
+    "mean_cost_per_acquisition": 0.056109,
+    "material_share_of_acquisitions": {
+      "novaculite": 0.597,
+      "crystal_quartz": 0.2978,
+      "galena": 0.0574,
+      "steatite": 0.0391,
+      "copper": 0.0087
+    },
+    "step_2": "denominators: attending band-years (the anchor) and all band-years",
+    "mean_attending_bands": {
+      "mean": 36.924,
+      "sd_across_replicates": 0.16775726511838443,
+      "n_replicates": 5,
+      "years_used": 200,
+      "epsilon_applied": 0.35,
+      "source_file": "results/analysis/figure_8_ensemble.json"
+    },
+    "attending_band_years": 7384.8,
+    "all_band_years": 10000,
+    "n_bands_nominal": 50,
+    "step_3": "divide by CALLS_PER_YEAR_IN_CACHE = 1: the cache runs one aggregation phase per simulated year, so the cached spend is already a once-per-year spend and no correction is applied",
+    "acquisitions_per_attending_band_year_cached": 0.8311,
+    "acquisitions_per_attending_band_year_once": 0.8311,
+    "step_4": "check the implied rate against what one call to acquire_exotic can deliver",
+    "per_call_ceiling_check": {
+      "base_prob": 0.5,
+      "per_material_probability": {
+        "novaculite": 0.5,
+        "crystal_quartz": 0.5,
+        "galena": 0.201897,
+        "steatite": 0.165299,
+        "copper": 0.040762
+      },
+      "per_call_probability": 0.8402442535559311,
+      "implied_rate_per_attending_band_year": 0.8311,
+      "rate_exceeds_ceiling": false,
+      "implied_min_attending_bands": 36.52,
+      "attendance_shortfall_fraction": -0.0108,
+      "C_exotic_if_capped_at_ceiling": 0.047145,
+      "note": "acquire_exotic breaks on the first success, so one call delivers at most one item and its acquisition probability has the ceiling computed here from the routine's own arithmetic at the base_prob limit of 0.50, ignoring the resource guards, which only lower it. Under the once-per-year schedule the realized rate must sit at or below that ceiling. On the pre-rerun cache it did not, which showed the attendance denominator borrowed from the Figure 8 ensemble to be about 3 percent low; on the post-rerun cache the check is informational."
+    }
+  },
+  "values": {
+    "per_attending_band_year_cached_loop": 0.046634,
+    "per_attending_band_year_once_per_year": 0.046634,
+    "per_band_year_cached_loop": 0.034438,
+    "per_band_year_once_per_year": 0.034438
+  },
+  "caveats": [
+    "exotics_total is the stock held by surviving bands at the end of the run, not a cumulative acquisition count; goods held by bands that died are not counted, so the derived spend is a lower bound",
+    "attendance is read from the Figure 8 ensemble, the same PP scenario at the same epsilon; its ShortfallParams differ from the calibration cache's only in magnitude_std (0.15 against 0.10)",
+    "resource units and fitness units are treated as commensurate, the convention the travel term already uses (audit finding C17)",
+    "the implied acquisition rate is checked against the per-call ceiling of acquire_exotic; see derivation.per_call_ceiling_check for the margin and for what capping at the ceiling would do to C_exotic"
+  ]
+}

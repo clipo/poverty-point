@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
 """Create a Word reference template with proper styles for pandoc conversion."""
+from pathlib import Path as _Path
+_REPO_ROOT = _Path(__file__).resolve().parents[1]  # repository root, machine-independent
 
 from docx import Document
 from docx.shared import Pt, Inches, Cm, RGBColor
@@ -149,6 +151,6 @@ doc.add_paragraph('First paragraph after heading.', 'First Paragraph')
 doc.add_paragraph('Caption text.', 'Caption')
 doc.add_paragraph('Image Caption text.', 'Image Caption')
 
-output_path = '/Users/clipo/PycharmProjects/poverty-point/docs/manuscript/reference_template.docx'
+output_path = str(_REPO_ROOT / 'docs/manuscript/reference_template.docx')
 doc.save(output_path)
 print(f"Reference template saved to {output_path}")

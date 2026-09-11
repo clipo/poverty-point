@@ -6,10 +6,10 @@
       "eps_phen": 0.5,
       "peak_count": 5,
       "monument_scale": 3,
-      "sigma_star_static": 0.3570011223490067,
-      "sigma_star_phen": 0.35430023620137396,
-      "margin_static": 0.2829988776509933,
-      "margin_phen": 0.28569976379862605
+      "sigma_star_static": 0.44151728676513236,
+      "sigma_star_phen": 0.43864857738581076,
+      "margin_static": 0.19848271323486766,
+      "margin_phen": 0.20135142261418926
     },
     {
       "name": "Lower Jackson",
@@ -17,10 +17,10 @@
       "eps_phen": 0.26,
       "peak_count": 2,
       "monument_scale": 0,
-      "sigma_star_static": 0.35974350337385114,
-      "sigma_star_phen": 0.4329031582996409,
-      "margin_static": 0.2802564966261489,
-      "margin_phen": 0.20709684170035914
+      "sigma_star_static": 0.4444293882192638,
+      "sigma_star_phen": 0.5223377842653689,
+      "margin_static": 0.1955706117807362,
+      "margin_phen": 0.11766221573463109
     },
     {
       "name": "Watson Brake",
@@ -28,10 +28,21 @@
       "eps_phen": 0.18000000000000002,
       "peak_count": 1,
       "monument_scale": 2,
-      "sigma_star_static": 0.37411263743959644,
-      "sigma_star_phen": 0.46747344142925445,
-      "margin_static": 0.2658873625604036,
-      "margin_phen": 0.17252655857074556
+      "sigma_star_static": 0.4596817067606854,
+      "sigma_star_phen": 0.5597836482322569,
+      "margin_static": 0.1803182932393146,
+      "margin_phen": 0.08021635176774311
+    },
+    {
+      "name": "Frenchman's Bend",
+      "eps_static": 0.43,
+      "eps_phen": 0.18000000000000002,
+      "peak_count": 1,
+      "monument_scale": 2,
+      "sigma_star_static": 0.4596817067606854,
+      "sigma_star_phen": 0.5597836482322569,
+      "margin_static": 0.1803182932393146,
+      "margin_phen": 0.08021635176774311
     },
     {
       "name": "Caney",
@@ -39,21 +50,10 @@
       "eps_phen": 0.18000000000000002,
       "peak_count": 1,
       "monument_scale": 2,
-      "sigma_star_static": 0.37411263743959644,
-      "sigma_star_phen": 0.46747344142925445,
-      "margin_static": 0.2658873625604036,
-      "margin_phen": 0.17252655857074556
-    },
-    {
-      "name": "Frenchman's Bend",
-      "eps_static": 0.43,
-      "eps_phen": 0.18000000000000002,
-      "peak_count": 1,
-      "monument_scale": 1,
-      "sigma_star_static": 0.37411263743959644,
-      "sigma_star_phen": 0.46747344142925445,
-      "margin_static": 0.2658873625604036,
-      "margin_phen": 0.17252655857074556
+      "sigma_star_static": 0.4596817067606854,
+      "sigma_star_phen": 0.5597836482322569,
+      "margin_static": 0.1803182932393146,
+      "margin_phen": 0.08021635176774311
     },
     {
       "name": "Insley",
@@ -61,21 +61,10 @@
       "eps_phen": 0.18000000000000002,
       "peak_count": 1,
       "monument_scale": 2,
-      "sigma_star_static": 0.37411263743959644,
-      "sigma_star_phen": 0.46747344142925445,
-      "margin_static": 0.2658873625604036,
-      "margin_phen": 0.17252655857074556
-    },
-    {
-      "name": "J.W. Copes",
-      "eps_static": 0.42,
-      "eps_phen": 0.26,
-      "peak_count": 2,
-      "monument_scale": 0,
-      "sigma_star_static": 0.377125319656299,
-      "sigma_star_phen": 0.4329031582996409,
-      "margin_static": 0.26287468034370104,
-      "margin_phen": 0.20709684170035914
+      "sigma_star_static": 0.4596817067606854,
+      "sigma_star_phen": 0.5597836482322569,
+      "margin_static": 0.1803182932393146,
+      "margin_phen": 0.08021635176774311
     },
     {
       "name": "Cowpen Slough",
@@ -83,10 +72,21 @@
       "eps_phen": 0.26,
       "peak_count": 2,
       "monument_scale": 0,
-      "sigma_star_static": 0.377125319656299,
-      "sigma_star_phen": 0.4329031582996409,
-      "margin_static": 0.26287468034370104,
-      "margin_phen": 0.20709684170035914
+      "sigma_star_static": 0.46287938949941043,
+      "sigma_star_phen": 0.5223377842653689,
+      "margin_static": 0.17712061050058958,
+      "margin_phen": 0.11766221573463109
+    },
+    {
+      "name": "J.W. Copes",
+      "eps_static": 0.42,
+      "eps_phen": 0.33999999999999997,
+      "peak_count": 3,
+      "monument_scale": 0,
+      "sigma_star_static": 0.46287938949941043,
+      "sigma_star_phen": 0.49047560041376637,
+      "margin_static": 0.17712061050058958,
+      "margin_phen": 0.14952439958623365
     },
     {
       "name": "Jaketown",
@@ -94,36 +94,52 @@
       "eps_phen": 0.33999999999999997,
       "peak_count": 3,
       "monument_scale": 1,
-      "sigma_star_static": 0.3832986314066753,
-      "sigma_star_phen": 0.4030938328758156,
-      "margin_static": 0.2567013685933247,
-      "margin_phen": 0.23690616712418439
+      "sigma_star_static": 0.46943303495217586,
+      "sigma_star_phen": 0.49047560041376637,
+      "margin_static": 0.17056696504782415,
+      "margin_phen": 0.14952439958623365
     },
     {
       "name": "Claiborne",
       "eps_static": 0.4,
       "eps_phen": 0.18000000000000002,
       "peak_count": 1,
-      "monument_scale": 1,
-      "sigma_star_static": 0.3832986314066753,
-      "sigma_star_phen": 0.46747344142925445,
-      "margin_static": 0.2567013685933247,
-      "margin_phen": 0.17252655857074556
+      "monument_scale": 0,
+      "sigma_star_static": 0.46943303495217586,
+      "sigma_star_phen": 0.5597836482322569,
+      "margin_static": 0.17056696504782415,
+      "margin_phen": 0.08021635176774311
     },
     {
       "name": "Cedarland",
       "eps_static": 0.4,
       "eps_phen": 0.18000000000000002,
       "peak_count": 1,
-      "monument_scale": 1,
-      "sigma_star_static": 0.3832986314066753,
-      "sigma_star_phen": 0.46747344142925445,
-      "margin_static": 0.2567013685933247,
-      "margin_phen": 0.17252655857074556
+      "monument_scale": 0,
+      "sigma_star_static": 0.46943303495217586,
+      "sigma_star_phen": 0.5597836482322569,
+      "margin_static": 0.17056696504782415,
+      "margin_phen": 0.08021635176774311
     }
   ],
   "sigma_regional": 0.64,
   "n_agg": 25,
+  "site_inputs_file": "data/sites/table2_site_inputs.json",
+  "site_inputs_schema": "table2_site_inputs/1",
+  "site_inputs_created": "2026-09-03",
+  "site_inputs_provenance": {
+    "table2": "docs/jamt/Manuscript.md \u00a76.4 Table 2",
+    "ordinal_mapping": "Table 2 caption: very large = type-site PP, mid = WB-scale (5+ mounds), small = 1-2 mounds, minimal = no monument or single-component construction",
+    "phenology": "docs/jamt/Supplemental.md \u00a7S16 and Figure 15",
+    "water_route": "results/sensitivity/water_route_epsilon.json",
+    "H_max": 1.6094379124341003,
+    "epsilon_rubric": "epsilon = (H / ln 5) * 0.5, Supplemental \u00a7S6"
+  },
+  "site_inputs_known_issues": [
+    "n_agg values are unsourced and are withdrawn as inputs under remediation ruling R5.",
+    "observed_volume_m3 in this file is SUPERSEDED. The authority is now data/sites/monument_volumes.json, built under remediation task 4 from 1 m USGS 3DEP LiDAR and published sources with a method and a two-sided uncertainty range per site. Six of the eleven values here are wrong against it: Watson Brake 27,065 becomes 37,546; Jaketown 5,000 becomes 17,355 for two mounds only; Lower Jackson 1,000 becomes 1,182; Copes and Cowpen Slough 500 each become 0, matching Table 2's own 'none'; and Insley, Caney, Frenchman's Bend, Claiborne and Cedarland are UNVERIFIED with no number. Do not reuse the values in this file. Rewiring the consumers is task 5 and task 6 scope.",
+    "Poverty Point epsilon = 0.35 used elsewhere in the manuscript is a conservative calibration value, not this rubric value (0.49); see audit finding A5."
+  ],
   "eps_rescaling": {
     "eps_min": 0.1,
     "eps_max": 0.5,
@@ -131,28 +147,28 @@
   },
   "spearman": {
     "eps_static_vs_scale": {
-      "rho": 0.39067400380863776,
-      "p": 0.2348465093981425,
+      "rho": 0.6181674021645308,
+      "p": 0.04265179256452414,
       "n": 11
     },
     "eps_phen_vs_scale": {
-      "rho": -0.2065770748432023,
-      "p": 0.5422355793173808,
+      "rho": -0.04826587280883124,
+      "p": 0.8879318197571042,
       "n": 11
     },
     "margin_static_vs_scale": {
-      "rho": 0.39067400380863776,
-      "p": 0.2348465093981425,
+      "rho": 0.6181674021645308,
+      "p": 0.04265179256452414,
       "n": 11
     },
     "margin_phen_vs_scale": {
-      "rho": -0.2065770748432023,
-      "p": 0.5422355793173808,
+      "rho": -0.04826587280883124,
+      "p": 0.8879318197571042,
       "n": 11
     },
     "peaks_vs_scale": {
-      "rho": -0.2065770748432023,
-      "p": 0.5422355793173808,
+      "rho": -0.04826587280883124,
+      "p": 0.8879318197571042,
       "n": 11
     }
   }

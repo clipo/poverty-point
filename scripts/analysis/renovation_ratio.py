@@ -1,6 +1,9 @@
 """
 Maintenance-to-new-construction ratio R(M_g) under signal depreciation.
 
+Migrated to the canonical core 2026-09; see
+docs/superpowers/plans/2026-09-02-canonical-mls-regeneration.md Task 1.
+
 The framework's signal-half-life argument (manuscript §2.2) implies that a
 mature signaling system must devote a rising share of its labor to
 maintenance and signal-renewal events as accumulated stock approaches the
@@ -43,15 +46,15 @@ from src.poverty_point.signaling_core import (  # noqa: E402
     NetworkParams,
     ConflictParams,
     AggregationParams,
-    lambda_total_at_sigma,
+    equilibrium_state,
     monument_stock_step,
 )
 
 
 def equilibrium_I_g(sigma: float, n_bands: int) -> tuple[float, float, float]:
-    """Return (M_g*, I_g, delta) at fixed-point equilibrium for the scenario."""
+    """Return (M_g*, I_g, delta) at the canonical equilibrium for the scenario."""
     sig_params = SignalingParams()
-    eq = lambda_total_at_sigma(
+    eq = equilibrium_state(
         sigma=sigma,
         sig_params=sig_params,
         net_params=NetworkParams(),
@@ -124,10 +127,22 @@ def episodic_trajectory(
         depreciates each year. Used for the Watson Brake episodic
         interpretation (Saunders et al. 2005 documents 200+ year
         inter-stage gaps).
+
+    Labor accounting. Only labor that is actually supplied is counted.
+    In an active year the flow I_g first offsets that year's depreciation
+    (maintenance = min(I_g, delta * M)) and the remainder is net new
+    construction. In a hiatus year no labor is supplied: the stock decays,
+    and that decay is recorded separately as unpaid depreciation rather
+    than as maintenance. Until 2026-09-10 the hiatus-year decay was added
+    to cumulative maintenance and the simultaneous negative net-new value
+    was discarded, so the two components summed to more than the labor
+    supplied and the Watson Brake ratio came out at 4.06 instead of 3.06
+    (external audit finding 23). The trajectory ends with the last
+    episode; trailing decay after the last episode involves no labor.
     """
     if not episodes:
         return {"empty": True}
-    total_T = max(start + dur for start, dur in episodes) + 100
+    total_T = max(start + dur for start, dur in episodes)
     active_years = set()
     for start, dur in episodes:
         for t in range(start, start + dur):
@@ -136,25 +151,37 @@ def episodic_trajectory(
     M_series = []
     maintenance_series = []
     new_series = []
+    unpaid_decay_series = []
     R_series = []
     for t in range(total_T):
         M_series.append(M)
         I_t = I_g if t in active_years else 0.0
-        maintenance = delta * M
-        new = I_t - maintenance
+        depreciation = delta * M
+        if I_t > 0:
+            maintenance = min(I_t, depreciation)
+            new = I_t - maintenance
+            unpaid = 0.0
+        else:
+            maintenance = 0.0
+            new = 0.0
+            unpaid = depreciation
         maintenance_series.append(maintenance)
         new_series.append(new)
+        unpaid_decay_series.append(unpaid)
         if I_t > 0 and new > 0:
             R_series.append(maintenance / new)
         else:
             R_series.append(0.0 if I_t == 0 else float("inf"))
         M = monument_stock_step(M, I_t, delta)
-    cumulative_maintenance = float(sum(max(0.0, x) for x in maintenance_series))
-    cumulative_new = float(sum(max(0.0, x) for x in new_series))
+    cumulative_maintenance = float(sum(maintenance_series))
+    cumulative_new = float(sum(new_series))
+    cumulative_unpaid_decay = float(sum(unpaid_decay_series))
     cumulative_R = (
         cumulative_maintenance / cumulative_new
         if cumulative_new > 0 else float("inf")
     )
+    labor_supplied = I_g * len(active_years)
+    assert abs(cumulative_maintenance + cumulative_new - labor_supplied) < 1e-9
     return {
         "total_T_years": total_T,
         "I_g_active": I_g,
@@ -164,6 +191,8 @@ def episodic_trajectory(
         "M_g_at_T": float(M),
         "cumulative_maintenance_units": cumulative_maintenance,
         "cumulative_new_units": cumulative_new,
+        "cumulative_unpaid_decay_units": cumulative_unpaid_decay,
+        "labor_supplied_units": labor_supplied,
         "cumulative_R": cumulative_R,
         "maintenance_share": (
             cumulative_maintenance / (cumulative_maintenance + cumulative_new)
@@ -214,7 +243,10 @@ def main() -> None:
     # WB episodic interpretation: 4 episodes spread over 700 years
     # Saunders et al. 2005: WB construction proceeded in episodes
     # separated by 200+ year hiatuses. We model 4 episodes of 50 yr each.
-    wb_episodes = [(0, 50), (250, 50), (450, 50), (650, 50)]
+    # Four 50-year episodes separated by three 200-year hiatuses span 800
+    # years (0-49, 250-299, 500-549, 750-799). The schedule used until
+    # 2026-09-10, (0, 250, 450, 650), had gaps of 200, 150 and 150 years.
+    wb_episodes = [(0, 50), (250, 50), (500, 50), (750, 50)]
     wb_traj_epi = episodic_trajectory(
         I_g=wb_I_g, delta=wb_delta, episodes=wb_episodes
     )
@@ -245,18 +277,31 @@ def main() -> None:
     #     -> event density ~ 0.02-0.03/yr
     #
     # Ratio: PP event density / WB event density ~ 50-100x.
+    # Manuscript section 6.8 reports the contrast across every pairing of
+    # denominators: PP over its 75-year construction window or over the
+    # 164- and 397-year occupation spans; WB over 500 or 700 years.
     pp_event_count_lower = 100
     wb_event_count_lower = 11
     wb_event_count_upper = 20
+    pp_durations = [75, 164, 397]
+    wb_durations = [500, 700]
     pp_density = pp_event_count_lower / 75.0
     wb_density_low = wb_event_count_lower / 700.0
     wb_density_high = wb_event_count_upper / 700.0
+    ratio_grid = {
+        f"PP/{dpp}yr vs WB{nwb}/{dwb}yr": (pp_event_count_lower / dpp) / (nwb / dwb)
+        for dpp in pp_durations for nwb in (wb_event_count_lower, wb_event_count_upper)
+        for dwb in wb_durations
+    }
+    ratio_min = min(ratio_grid.values())
+    ratio_max = max(ratio_grid.values())
     print(f"\nEvent-density operationalization:")
     print(f"  PP (>=100 events / 75 yr)  = {pp_density:.3f} events/yr")
     print(f"  WB (11-20 events / 700 yr) = {wb_density_low:.4f}-"
           f"{wb_density_high:.4f} events/yr")
-    print(f"  PP/WB ratio                = "
+    print(f"  PP/WB ratio (75 vs 700 yr) = "
           f"{pp_density/wb_density_high:.1f}x to {pp_density/wb_density_low:.1f}x")
+    print(f"  PP/WB ratio, all pairings  = {ratio_min:.1f}x to {ratio_max:.1f}x")
 
     # --- Save JSON -------------------------------------------------------
     output = {
@@ -332,31 +377,44 @@ def main() -> None:
                 pp_density / wb_density_high,
                 pp_density / wb_density_low,
             ],
+            "PP_to_WB_density_ratio_all_pairings": ratio_grid,
+            "PP_to_WB_density_ratio_all_pairings_range": [ratio_min, ratio_max],
             "framework_prediction": (
-                "PP/WB event-density ratio should be substantially > 1 "
-                "(framework predicts ~10x or more given the M_g and "
-                "active-interval contrasts). Observed ratio of ~50-100x "
-                "is qualitatively consistent. The prediction is "
-                "structural rather than precise because the model's "
-                "I_g and the archaeological event count are not "
-                "calibrated to a common unit; what is tested is the "
-                "direction and order of magnitude of the contrast."
+                "PP/WB event-density ratio should exceed 1: PP operated "
+                "near saturation, where the recurrence assigns most labor "
+                "to renewal, and WB far from it. The recurrence fixes an "
+                "investment amount per year, not a count or size "
+                "distribution of construction events, so the magnitude of "
+                "the count contrast is not derived from it and the test "
+                "is directional. Observed ratio: 33-85x on the like-for-"
+                "like 75-year window, 6-85x across every pairing of "
+                "denominators; the lower bound is below an order of "
+                "magnitude before any recoding uncertainty."
             ),
         },
         "caveats": [
             "R is derived under constant-I_g assumption; PP's active "
             "interval may have been compressed with peak labor at the "
             "start and gradual tail (Kidder et al. 2021), which the "
-            "constant-I_g approximation does not capture.",
+            "constant-I_g approximation does not capture. The cumulative "
+            "maintenance/new split is not invariant to the timing of "
+            "investment: for a fixed labor total, front-loaded input "
+            "raises the split and back-loaded input lowers it, because "
+            "older inputs are depreciated for longer.",
+            "The recurrence determines an annual investment amount, not "
+            "the number or size of construction events; event density "
+            "is an interpretive mapping that requires an event-partition "
+            "assumption the model does not supply.",
             "Archaeological event counts include both maintenance/renewal "
             "(prepared surfaces, post-circle rebuilds, re-cappings) and "
             "new-construction (initial mound stages, new ridges) events; "
             "the framework's maintenance-vs-new split is not directly "
             "separable in the published archaeology.",
             "WB episodic structure is approximated as 4 x 50 yr blocks "
-            "with 200 yr gaps; the published WB chronology (Saunders et "
-            "al. 2005) shows actual episode timing differing from this "
-            "simplification.",
+            "with 200 yr gaps (800 yr span); the published WB chronology "
+            "(Saunders et al. 2005) shows actual episode timing differing "
+            "from this simplification. Hiatus-year depreciation is unpaid "
+            "and is not counted as maintenance labor.",
             "The prediction is structural (R rises with stock; PP > WB) "
             "rather than quantitative; precise R values would require "
             "labor-resolved chronology not currently available.",

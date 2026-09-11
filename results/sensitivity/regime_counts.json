@@ -1,0 +1,467 @@
+{
+  "generated_by": "scripts/analysis/regime_counts.py",
+  "audit_finding_addressed": "A10",
+  "source_file": "results/sensitivity/water_route_epsilon.json",
+  "rule": {
+    "access_threshold": 0.5,
+    "rho_threshold": 0.6,
+    "clustering": "connected components (single linkage) among accessible drainages at rho >= rho_threshold",
+    "stated_as": "rho >= 0.6 clustering at access >= 0.5 (Figure 14 caption)"
+  },
+  "correlation_caveat": "Only the Mississippi, Yazoo, Tensas and Bayou Macon pairs come from the \u00a7S15 USGS gauge analysis. The Upland, OuachitaSystem and PearlGulf rows are stipulated in water_route_catchment_epsilon.py, whose own comment calls them interpolated, and there is no upland gauge in the repository (audit A11). The Upland row is what raises Poverty Point and Lower Jackson to four.",
+  "drainage_names": [
+    "BayouMacon",
+    "Mississippi",
+    "Tensas",
+    "Yazoo",
+    "Upland",
+    "OuachitaSystem",
+    "PearlGulf"
+  ],
+  "correlation_matrix": [
+    [
+      1.0,
+      0.11,
+      0.9,
+      0.3,
+      0.45,
+      0.2,
+      0.0
+    ],
+    [
+      0.11,
+      1.0,
+      0.34,
+      0.11,
+      0.1,
+      0.2,
+      0.0
+    ],
+    [
+      0.9,
+      0.34,
+      1.0,
+      0.54,
+      0.45,
+      0.3,
+      0.0
+    ],
+    [
+      0.3,
+      0.11,
+      0.54,
+      1.0,
+      0.3,
+      0.15,
+      0.0
+    ],
+    [
+      0.45,
+      0.1,
+      0.45,
+      0.3,
+      1.0,
+      0.2,
+      0.0
+    ],
+    [
+      0.2,
+      0.2,
+      0.3,
+      0.15,
+      0.2,
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "sites": [
+    {
+      "site": "Poverty Point",
+      "access_vector": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      "accessible_drainages": [
+        "BayouMacon",
+        "Mississippi",
+        "Tensas",
+        "Yazoo",
+        "Upland"
+      ],
+      "independent_regimes": 4,
+      "regime_clusters": [
+        [
+          "BayouMacon",
+          "Tensas"
+        ],
+        [
+          "Mississippi"
+        ],
+        [
+          "Yazoo"
+        ],
+        [
+          "Upland"
+        ]
+      ],
+      "regime_label": "BayouMacon+Tensas; Mississippi; Yazoo; Upland",
+      "eps_water_route": 0.15396228578148666,
+      "stored_independent_regimes_before_rule": 4,
+      "published_figure_14B": 4,
+      "published_S17_4": 4,
+      "s17_4_label": "BMacon + Tensas clustered, Mississippi, Yazoo, Upland"
+    },
+    {
+      "site": "Lower Jackson",
+      "access_vector": [
+        1.0,
+        0.5,
+        0.5,
+        0.5,
+        1.0,
+        0.0,
+        0.0
+      ],
+      "accessible_drainages": [
+        "BayouMacon",
+        "Mississippi",
+        "Tensas",
+        "Yazoo",
+        "Upland"
+      ],
+      "independent_regimes": 4,
+      "regime_clusters": [
+        [
+          "BayouMacon",
+          "Tensas"
+        ],
+        [
+          "Mississippi"
+        ],
+        [
+          "Yazoo"
+        ],
+        [
+          "Upland"
+        ]
+      ],
+      "regime_label": "BayouMacon+Tensas; Mississippi; Yazoo; Upland",
+      "eps_water_route": 0.14520913900527246,
+      "stored_independent_regimes_before_rule": 4,
+      "published_figure_14B": 4,
+      "published_S17_4": 4,
+      "s17_4_label": "BMacon + Tensas clustered, Mississippi, Yazoo, Upland (partial access)"
+    },
+    {
+      "site": "Watson Brake",
+      "access_vector": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        1.0,
+        0.0
+      ],
+      "accessible_drainages": [
+        "Upland",
+        "OuachitaSystem"
+      ],
+      "independent_regimes": 2,
+      "regime_clusters": [
+        [
+          "Upland"
+        ],
+        [
+          "OuachitaSystem"
+        ]
+      ],
+      "regime_label": "Upland; OuachitaSystem",
+      "eps_water_route": 0.11549801035698626,
+      "stored_independent_regimes_before_rule": 2,
+      "published_figure_14B": 2,
+      "published_S17_4": 2,
+      "s17_4_label": "OuachitaSystem, Upland"
+    },
+    {
+      "site": "Frenchman's Bend",
+      "access_vector": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        1.0,
+        0.0
+      ],
+      "accessible_drainages": [
+        "Upland",
+        "OuachitaSystem"
+      ],
+      "independent_regimes": 2,
+      "regime_clusters": [
+        [
+          "Upland"
+        ],
+        [
+          "OuachitaSystem"
+        ]
+      ],
+      "regime_label": "Upland; OuachitaSystem",
+      "eps_water_route": 0.11549801035698626,
+      "stored_independent_regimes_before_rule": 2,
+      "published_figure_14B": 2,
+      "published_S17_4": 2,
+      "s17_4_label": "OuachitaSystem, Upland"
+    },
+    {
+      "site": "Caney",
+      "access_vector": [
+        0.0,
+        0.0,
+        0.5,
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      "accessible_drainages": [
+        "Tensas",
+        "Upland"
+      ],
+      "independent_regimes": 2,
+      "regime_clusters": [
+        [
+          "Tensas"
+        ],
+        [
+          "Upland"
+        ]
+      ],
+      "regime_label": "Tensas; Upland",
+      "eps_water_route": 0.06999256631944625,
+      "stored_independent_regimes_before_rule": 2,
+      "published_figure_14B": 2,
+      "published_S17_4": 2,
+      "s17_4_label": "Tensas, Upland"
+    },
+    {
+      "site": "Insley",
+      "access_vector": [
+        0.5,
+        0.0,
+        0.5,
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      "accessible_drainages": [
+        "BayouMacon",
+        "Tensas",
+        "Upland"
+      ],
+      "independent_regimes": 2,
+      "regime_clusters": [
+        [
+          "BayouMacon",
+          "Tensas"
+        ],
+        [
+          "Upland"
+        ]
+      ],
+      "regime_label": "BayouMacon+Tensas; Upland",
+      "eps_water_route": 0.08263134864595484,
+      "stored_independent_regimes_before_rule": 2,
+      "published_figure_14B": 2,
+      "published_S17_4": 2,
+      "s17_4_label": "BMacon + Tensas clustered, Upland"
+    },
+    {
+      "site": "Cowpen Slough",
+      "access_vector": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.5,
+        1.0,
+        0.0
+      ],
+      "accessible_drainages": [
+        "Upland",
+        "OuachitaSystem"
+      ],
+      "independent_regimes": 2,
+      "regime_clusters": [
+        [
+          "Upland"
+        ],
+        [
+          "OuachitaSystem"
+        ]
+      ],
+      "regime_label": "Upland; OuachitaSystem",
+      "eps_water_route": 0.10068534992981262,
+      "stored_independent_regimes_before_rule": 2,
+      "published_figure_14B": 1,
+      "published_S17_4": 2,
+      "s17_4_label": "OuachitaSystem, Upland"
+    },
+    {
+      "site": "J.W. Copes",
+      "access_vector": [
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.5,
+        0.0,
+        0.0
+      ],
+      "accessible_drainages": [
+        "Tensas",
+        "Upland"
+      ],
+      "independent_regimes": 2,
+      "regime_clusters": [
+        [
+          "Tensas"
+        ],
+        [
+          "Upland"
+        ]
+      ],
+      "regime_label": "Tensas; Upland",
+      "eps_water_route": 0.06766257941618982,
+      "stored_independent_regimes_before_rule": 2,
+      "published_figure_14B": 2,
+      "published_S17_4": 2,
+      "s17_4_label": "Tensas, Upland"
+    },
+    {
+      "site": "Jaketown",
+      "access_vector": [
+        0.0,
+        0.5,
+        0.0,
+        1.0,
+        0.5,
+        0.0,
+        0.0
+      ],
+      "accessible_drainages": [
+        "Mississippi",
+        "Yazoo",
+        "Upland"
+      ],
+      "independent_regimes": 3,
+      "regime_clusters": [
+        [
+          "Mississippi"
+        ],
+        [
+          "Yazoo"
+        ],
+        [
+          "Upland"
+        ]
+      ],
+      "regime_label": "Mississippi; Yazoo; Upland",
+      "eps_water_route": 0.1506623596890155,
+      "stored_independent_regimes_before_rule": 3,
+      "published_figure_14B": 3,
+      "published_S17_4": 3,
+      "s17_4_label": "Mississippi, Yazoo, Upland"
+    },
+    {
+      "site": "Claiborne",
+      "access_vector": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "accessible_drainages": [
+        "PearlGulf"
+      ],
+      "independent_regimes": 1,
+      "regime_clusters": [
+        [
+          "PearlGulf"
+        ]
+      ],
+      "regime_label": "PearlGulf",
+      "eps_water_route": 0.0,
+      "stored_independent_regimes_before_rule": 1,
+      "published_figure_14B": 2,
+      "published_S17_4": 1,
+      "s17_4_label": "PearlGulf only"
+    },
+    {
+      "site": "Cedarland",
+      "access_vector": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "accessible_drainages": [
+        "PearlGulf"
+      ],
+      "independent_regimes": 1,
+      "regime_clusters": [
+        [
+          "PearlGulf"
+        ]
+      ],
+      "regime_label": "PearlGulf",
+      "eps_water_route": 0.0,
+      "stored_independent_regimes_before_rule": 1,
+      "published_figure_14B": 2,
+      "published_S17_4": 1,
+      "s17_4_label": "PearlGulf only"
+    }
+  ],
+  "changes_against_published": [
+    {
+      "site": "Cowpen Slough",
+      "location": "Figure 14B and \u00a76.5",
+      "published": 1,
+      "under_rule": 2
+    },
+    {
+      "site": "Claiborne",
+      "location": "Figure 14B and \u00a76.5",
+      "published": 2,
+      "under_rule": 1
+    },
+    {
+      "site": "Cedarland",
+      "location": "Figure 14B and \u00a76.5",
+      "published": 2,
+      "under_rule": 1
+    }
+  ]
+}

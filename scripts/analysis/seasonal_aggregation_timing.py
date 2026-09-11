@@ -1,6 +1,14 @@
 """
 Extension 8 (minimal): Monthly phenology-coupled aggregation timing.
 
+Migrated to the canonical core 2026-09; see
+docs/superpowers/plans/2026-09-02-canonical-mls-regeneration.md Task 1.
+No threshold comparison is performed in this script (no critical_threshold
+or fitness_advantage call); sigma_site = sigma * (1 - epsilon) is used
+only as a heuristic input to the within-year aggregation-cost-threshold
+sigmoid below, so the only change here is a sigma_eff -> sigma_site
+rename for consistency with scripts/analysis/axis_convention.py.
+
 Tests whether the framework's seasonality predictions match the
 published archaeological record (Thomas and Campbell 1978; Jackson
 1986: PP populations peak in fall and winter, tied to the nut-mast
@@ -68,7 +76,7 @@ def monthly_resource_availability(site_flags: dict) -> np.ndarray:
     return avail
 
 
-def aggregation_share_per_month(site_flags: dict, sigma_eff: float,
+def aggregation_share_per_month(site_flags: dict, sigma_site: float,
                                 aggregation_cost: float = 0.18) -> np.ndarray:
     """Predicted aggregation share per month under the framework.
 
@@ -79,16 +87,16 @@ def aggregation_share_per_month(site_flags: dict, sigma_eff: float,
     (availability - cost_threshold) where cost_threshold parameterizes
     how much resource concentration is needed to trigger aggregation.
 
-    The cost_threshold depends on sigma_eff: at higher sigma_eff,
+    The cost_threshold depends on sigma_site: at higher sigma_site,
     bands are more risk-averse and willing to aggregate at lower
     monthly availability.
     """
     avail = monthly_resource_availability(site_flags)
     # Sub-threshold: cost_threshold high; bands stay dispersed
     # Above threshold: cost_threshold lower; bands more willing to aggregate
-    # Calibration: at sigma_eff = 0.40 (PP threshold), threshold = 0.5;
-    # higher sigma_eff drops threshold linearly.
-    cost_threshold = max(0.1, 0.5 - 0.5 * (sigma_eff - 0.40))
+    # Calibration: at sigma_site = 0.40 (PP threshold), threshold = 0.5;
+    # higher sigma_site drops threshold linearly.
+    cost_threshold = max(0.1, 0.5 - 0.5 * (sigma_site - 0.40))
     # Sigmoid response
     score = avail - cost_threshold
     share = 1.0 / (1.0 + np.exp(-3.0 * score))
@@ -100,10 +108,10 @@ def main():
     eps_pp = 0.49
     n_agg = 25
     sigma_pp = 0.64
-    sigma_eff = sigma_pp * (1.0 - eps_pp)  # ~ 0.326
+    sigma_site = sigma_pp * (1.0 - eps_pp)  # ~ 0.326
 
     pp_avail = monthly_resource_availability(PP_FLAGS)
-    pp_share = aggregation_share_per_month(PP_FLAGS, sigma_eff)
+    pp_share = aggregation_share_per_month(PP_FLAGS, sigma_site)
 
     months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
               'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
@@ -146,7 +154,7 @@ def main():
                 'eps_PP': eps_pp,
                 'n_agg': n_agg,
                 'sigma_PP': sigma_pp,
-                'sigma_eff_PP': float(sigma_eff),
+                'sigma_site_PP': float(sigma_site),
             },
             'monthly_resource_availability': pp_avail.tolist(),
             'monthly_aggregation_share': pp_share.tolist(),

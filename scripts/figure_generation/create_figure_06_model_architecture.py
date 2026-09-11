@@ -22,19 +22,25 @@ from matplotlib.patches import FancyBboxPatch, FancyArrowPatch, Circle, Wedge
 from matplotlib.gridspec import GridSpec
 import numpy as np
 
-from src.poverty_point.parameters import (
-    W_aggregator, W_independent, critical_threshold, default_parameters,
+from src.poverty_point.signaling_core import (
+    AggregationParams, ConflictParams, NetworkParams, SignalingParams,
+    critical_threshold, fitness_advantage, independent_expected_fitness,
 )
 
 # Project paths
 PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-OUTPUT_DIR = os.path.join(PROJECT_ROOT, 'figures', 'final')
+OUTPUT_DIR = os.path.join(PROJECT_ROOT, 'figures', 'manuscript')
 os.makedirs(OUTPUT_DIR, exist_ok=True)
 
-# Colorblind-safe palette
+# Colorblind-safe palette.
+#
+# 'agg' and 'ind' carry the manuscript-wide strategy convention: aggregator
+# orange (#D55E00) and independent purple (#5E3C99), the same two hues used
+# in Figures 3, 5, 7, 9 and S07. Do not swap them here; the schematic is
+# read alongside those panels.
 CB_COLORS = {
-    'blue': '#0173B2',       # Aggregators
-    'red': '#D55E00',        # Independents
+    'agg': '#D55E00',        # Aggregators (orange)
+    'ind': '#5E3C99',        # Independents (purple)
     'green': '#029E73',      # Resources/positive
     'orange': '#DE8F05',     # Costs/stress
     'purple': '#CC78BC',     # Neutral/balance
@@ -44,12 +50,24 @@ CB_COLORS = {
     'light_gray': '#E5E5E5',
 }
 
+# Resource-zone hues, held identical to Figure 4 (create_figure_04_
+# ecotone_seasonal.py) so the same four zones read the same way in both
+# figures. Panel A tints these with alpha, so the fills are pale versions
+# of the Figure 4 line colors rather than new hues.
 ZONE_COLORS = {
-    'aquatic': '#a6cee3',
-    'terrestrial': '#b15928',
-    'mast': '#33a02c',
-    'ecotone': '#ffff99',
+    'aquatic': '#0072B2',
+    'terrestrial': '#009E73',
+    'mast': '#D55E00',
+    'ecotone': '#E69F00',
 }
+
+# Reference one-way travel distance to the gathering, matching the value the
+# canonical core and the results manifest use for the cost decomposition.
+REFERENCE_TRAVEL_KM = 100.0
+
+# Zone boxes are filled at low alpha so the black labels on top stay legible
+# against the saturated Figure 4 hues.
+ZONE_FILL_ALPHA = 0.45
 
 # Font settings (sans-serif per CLAUDE.md)
 plt.rcParams['font.family'] = 'sans-serif'
@@ -92,7 +110,7 @@ def draw_panel_a_environment(ax):
     aquatic = FancyBboxPatch((0.02, 0.55), 0.22, 0.35,
                               boxstyle='round,pad=0.01',
                               facecolor=ZONE_COLORS['aquatic'],
-                              edgecolor='black', alpha=0.8, linewidth=1)
+                              edgecolor='black', alpha=ZONE_FILL_ALPHA, linewidth=1)
     ax.add_patch(aquatic)
     ax.text(0.13, 0.72, 'AQUATIC', ha='center', va='center', fontsize=9, fontweight='bold')
     ax.text(0.13, 0.62, 'Fish, waterfowl\nPeak: Summer', ha='center', va='center', fontsize=7)
@@ -101,7 +119,7 @@ def draw_panel_a_environment(ax):
     mast = FancyBboxPatch((0.26, 0.55), 0.22, 0.35,
                            boxstyle='round,pad=0.01',
                            facecolor=ZONE_COLORS['mast'],
-                           edgecolor='black', alpha=0.8, linewidth=1)
+                           edgecolor='black', alpha=ZONE_FILL_ALPHA, linewidth=1)
     ax.add_patch(mast)
     ax.text(0.37, 0.72, 'MAST', ha='center', va='center', fontsize=9, fontweight='bold')
     ax.text(0.37, 0.62, 'Nuts, acorns\nPeak: Fall', ha='center', va='center', fontsize=7)
@@ -110,7 +128,7 @@ def draw_panel_a_environment(ax):
     terr = FancyBboxPatch((0.50, 0.55), 0.22, 0.35,
                            boxstyle='round,pad=0.01',
                            facecolor=ZONE_COLORS['terrestrial'],
-                           edgecolor='black', alpha=0.8, linewidth=1)
+                           edgecolor='black', alpha=ZONE_FILL_ALPHA, linewidth=1)
     ax.add_patch(terr)
     ax.text(0.61, 0.72, 'TERRESTRIAL', ha='center', va='center', fontsize=9, fontweight='bold')
     ax.text(0.61, 0.62, 'Deer, game\nPeak: Winter', ha='center', va='center', fontsize=7)
@@ -119,7 +137,7 @@ def draw_panel_a_environment(ax):
     ecotone = FancyBboxPatch((0.74, 0.55), 0.24, 0.35,
                               boxstyle='round,pad=0.01',
                               facecolor=ZONE_COLORS['ecotone'],
-                              edgecolor=CB_COLORS['orange'], alpha=0.9, linewidth=2.5)
+                              edgecolor=CB_COLORS['orange'], alpha=ZONE_FILL_ALPHA, linewidth=2.5)
     ax.add_patch(ecotone)
     ax.text(0.86, 0.75, 'ECOTONE', ha='center', va='center', fontsize=9, fontweight='bold')
     ax.text(0.86, 0.65, 'Multi-zone\naccess', ha='center', va='center', fontsize=7)
@@ -144,8 +162,8 @@ def draw_panel_a_environment(ax):
                              edgecolor=CB_COLORS['orange'], alpha=0.9, linewidth=1.5)
     ax.add_patch(eq_box)
     ax.text(0.79, 0.38, 'Ecotone Effect:', fontsize=9, fontweight='bold', ha='center')
-    ax.text(0.79, 0.26, r'$\sigma_{eff} = \sigma(1-\varepsilon)$', fontsize=11, ha='center')
-    ax.text(0.79, 0.14, 'Reduces effective\nuncertainty', fontsize=8, ha='center')
+    ax.text(0.79, 0.32, r'$\sigma_{site} = \sigma(1-\varepsilon)$', fontsize=11, ha='center')
+    ax.text(0.79, 0.13, 'Site-axis\nuncertainty', fontsize=8, ha='center')
 
 
 def draw_panel_b_agents(ax):
@@ -158,11 +176,11 @@ def draw_panel_b_agents(ax):
     # AGGREGATOR box (left)
     agg_box = FancyBboxPatch((0.02, 0.45), 0.45, 0.50,
                               boxstyle='round,pad=0.02',
-                              facecolor=CB_COLORS['blue'],
+                              facecolor=CB_COLORS['agg'],
                               edgecolor='black', alpha=0.3, linewidth=1.5)
     ax.add_patch(agg_box)
     ax.text(0.245, 0.90, 'AGGREGATOR', ha='center', va='center',
-            fontsize=10, fontweight='bold', color=CB_COLORS['blue'])
+            fontsize=10, fontweight='bold', color=CB_COLORS['agg'])
 
     # Aggregator attributes
     agg_text = [
@@ -174,17 +192,23 @@ def draw_panel_b_agents(ax):
     for i, txt in enumerate(agg_text):
         ax.text(0.05, 0.80 - i*0.09, f'• {txt}', fontsize=8, va='center')
 
-    ax.text(0.245, 0.48, r'Cost: $C_{total} = 0.42$', ha='center', fontsize=8,
-            color=CB_COLORS['blue'], fontstyle='italic')
+    # C_total is read from the live AggregationParams at the reference travel
+    # distance rather than hardcoded, so the schematic cannot drift from the
+    # cost the canonical core actually charges (manifest cost_components).
+    agg_p = AggregationParams()
+    c_total = (agg_p.C_travel_per_km * REFERENCE_TRAVEL_KM
+               + agg_p.C_opportunity + agg_p.C_signal + agg_p.C_exotic)
+    ax.text(0.245, 0.44, rf'Cost: $C_{{total}} = {c_total:.3f}$', ha='center', fontsize=8,
+            color=CB_COLORS['agg'], fontstyle='italic')
 
     # INDEPENDENT box (right)
     ind_box = FancyBboxPatch((0.53, 0.45), 0.45, 0.50,
                               boxstyle='round,pad=0.02',
-                              facecolor=CB_COLORS['red'],
+                              facecolor=CB_COLORS['ind'],
                               edgecolor='black', alpha=0.3, linewidth=1.5)
     ax.add_patch(ind_box)
     ax.text(0.755, 0.90, 'INDEPENDENT', ha='center', va='center',
-            fontsize=10, fontweight='bold', color=CB_COLORS['red'])
+            fontsize=10, fontweight='bold', color=CB_COLORS['ind'])
 
     # Independent attributes
     ind_text = [
@@ -196,8 +220,12 @@ def draw_panel_b_agents(ax):
     for i, txt in enumerate(ind_text):
         ax.text(0.56, 0.80 - i*0.09, f'• {txt}', fontsize=8, va='center')
 
-    ax.text(0.755, 0.48, r'Advantage: $R_{ind} = 1.10$', ha='center', fontsize=8,
-            color=CB_COLORS['red'], fontstyle='italic')
+    # The independent strategy's asymmetry in the canonical form is simply
+    # that it pays none of the aggregation cost. An older draft of this panel
+    # carried "Advantage: R_ind = 1.10", a parameter that no longer exists
+    # anywhere in src/poverty_point; it is not reintroduced here.
+    ax.text(0.755, 0.44, r'Cost: $C_{total} = 0$', ha='center', fontsize=8,
+            color=CB_COLORS['ind'], fontstyle='italic')
 
     # Band attributes box (bottom)
     attr_box = FancyBboxPatch((0.02, 0.02), 0.96, 0.38,
@@ -236,12 +264,15 @@ def draw_panel_c_annual_cycle(ax):
         'winter': (cx - radius * 1.1, cy),
     }
 
-    # Season colors
+    # Season colors: a neutral four-step sequence. These deliberately avoid
+    # CB_COLORS['agg'] and CB_COLORS['ind'], which carry the strategy meaning
+    # in panels B and D; an earlier version drew WINTER in the aggregator
+    # orange, which read as a strategy label rather than a season.
     colors = {
-        'spring': CB_COLORS['green'],
-        'summer': CB_COLORS['orange'],
-        'fall': ZONE_COLORS['terrestrial'],
-        'winter': CB_COLORS['blue'],
+        'spring': '#8FD1C0',
+        'summer': '#F2D399',
+        'fall': '#C9A98B',
+        'winter': '#A9C4DC',
     }
 
     # Season content
@@ -297,56 +328,85 @@ def draw_panel_c_annual_cycle(ax):
                 arrowprops=arrow_props)
 
     # Center label
-    center_box = FancyBboxPatch((cx - 0.10, cy - 0.06), 0.20, 0.12,
+    center_box = FancyBboxPatch((cx - 0.13, cy - 0.07), 0.26, 0.14,
                                  boxstyle='round,pad=0.01',
                                  facecolor='white',
                                  edgecolor=CB_COLORS['gray'], alpha=0.9, linewidth=1)
     ax.add_patch(center_box)
-    ax.text(cx, cy + 0.02, '500 years', ha='center', va='center', fontsize=9, fontweight='bold')
-    ax.text(cx, cy - 0.04, '(1700-1100 BCE)', ha='center', va='center', fontsize=7)
+    # 500 is the simulated run length; 1700-1100 BCE is the ~600-year
+    # occupation the run stands in for. An earlier version set the two
+    # equal, which read as though 1700-1100 BCE spanned 500 years.
+    ax.text(cx, cy + 0.025, '500 simulated years', ha='center', va='center',
+            fontsize=8, fontweight='bold')
+    ax.text(cx, cy - 0.035, 'PP occupation ca. 1700-1100 BCE', ha='center', va='center',
+            fontsize=6)
 
 
 def draw_panel_d_fitness(ax):
     """Panel D: Fitness Functions - W_agg vs W_ind with critical threshold."""
     ax.set_title('D. Fitness Functions', fontweight='bold', fontsize=12, loc='left')
 
-    params = default_parameters()
+    sig_p = SignalingParams()
+    net_p = NetworkParams()
+    conf_p = ConflictParams()
+    agg_p = AggregationParams()
     n = 25
     epsilon = 0.35
 
-    # Compute sigma* from the model
-    sigma_star = critical_threshold(epsilon, n, params)
+    # Compute sigma* (regional axis) from the canonical core
+    ct = critical_threshold(
+        epsilon=epsilon, n_agg=n,
+        sig_params=sig_p, net_params=net_p, conf_params=conf_p, agg_params=agg_p,
+    )
+    sigma_star = ct['sigma_star']
 
-    # Generate fitness curves
-    sigma = np.linspace(0, 0.8, 100)
-    w_agg_vals = np.array([W_aggregator(s, epsilon, n, params) for s in sigma])
-    w_ind_vals = np.array([W_independent(s, params) for s in sigma])
+    # Generate fitness curves on the regional sigma axis
+    sigma = np.linspace(0.01, 0.8, 100)
+    diff = np.array([
+        fitness_advantage(
+            s, epsilon=epsilon, n_agg=n, travel_distance=100.0,
+            sig_params=sig_p, net_params=net_p, conf_params=conf_p, agg_params=agg_p,
+        )
+        for s in sigma
+    ])
+    w_ind_vals = np.array([
+        independent_expected_fitness(s, net_params=net_p, conf_params=conf_p)
+        for s in sigma
+    ])
+    w_agg_vals = w_ind_vals + diff
 
-    # Find crossing index
-    diff = w_agg_vals - w_ind_vals
     idx = np.argmin(np.abs(diff))
 
     # Plot
-    ax.plot(sigma, w_agg_vals, color=CB_COLORS['blue'], linewidth=2.5, label='Aggregator')
-    ax.plot(sigma, w_ind_vals, color=CB_COLORS['red'], linewidth=2.5, label='Independent')
+    ax.plot(sigma, w_agg_vals, color=CB_COLORS['agg'], linewidth=2.5, label='Aggregator')
+    ax.plot(sigma, w_ind_vals, color=CB_COLORS['ind'], linewidth=2.5, label='Independent')
 
-    # Critical threshold
+    # Critical threshold: strategy crossover at sigma*. Label placed near
+    # the bottom of the panel (not the top, which collides with the
+    # upper-right curve legend) and right-aligned so it reads cleanly
+    # against the axvline without overlapping the "Independent favored" /
+    # "Aggregation favored" region labels at mid-height.
     ax.axvline(x=sigma_star, color=CB_COLORS['gray'], linestyle='--', linewidth=1.5)
-    ax.text(sigma_star + 0.02, 0.95, f'$\\sigma^* \\approx {sigma_star:.2f}$', fontsize=9,
-            transform=ax.get_xaxis_transform())
+    ax.text(sigma_star - 0.02, 0.06,
+            f'strategy crossover\nat $\\sigma^* = {sigma_star:.3f}$', fontsize=8,
+            ha='right', va='bottom', transform=ax.get_xaxis_transform())
 
     # Shaded regions
-    ax.fill_between(sigma[:idx], 0.2, 1.1, alpha=0.1, color=CB_COLORS['red'])
-    ax.fill_between(sigma[idx:], 0.2, 1.1, alpha=0.1, color=CB_COLORS['blue'])
+    ax.fill_between(sigma[:idx], 0.2, 1.1, alpha=0.1, color=CB_COLORS['ind'])
+    ax.fill_between(sigma[idx:], 0.2, 1.1, alpha=0.1, color=CB_COLORS['agg'])
 
-    # Region labels
-    ax.text(sigma_star / 2, 0.50, 'Independent\nfavored', ha='center', fontsize=8,
-            color=CB_COLORS['red'])
-    ax.text(sigma_star + (0.8 - sigma_star) / 2, 0.50, 'Aggregation\nfavored', ha='center', fontsize=8,
-            color=CB_COLORS['blue'])
+    # Region labels. Placed in axis-fraction height (x still in data units)
+    # in the part of each region the two curves leave empty: below both
+    # curves on the left, above both on the right. Fixing them at data
+    # y = 0.50 put the left label on top of the aggregator line.
+    ax.text(sigma_star / 2, 0.28, 'Independent\nfavored', ha='center', va='center',
+            fontsize=8, color=CB_COLORS['ind'], transform=ax.get_xaxis_transform())
+    ax.text(sigma_star + (0.8 - sigma_star) / 2, 0.70, 'Aggregation\nfavored',
+            ha='center', va='center', fontsize=8, color=CB_COLORS['agg'],
+            transform=ax.get_xaxis_transform())
 
-    ax.set_xlabel(r'Environmental Uncertainty ($\sigma$)', fontsize=10)
-    ax.set_ylabel('Expected Fitness (W)', fontsize=10)
+    ax.set_xlabel(r'Environmental uncertainty $\sigma$ (regional)', fontsize=10)
+    ax.set_ylabel('Expected fitness $W$', fontsize=10)
     ax.set_xlim(0, 0.8)
     y_min = min(w_agg_vals.min(), w_ind_vals.min()) - 0.05
     y_max = max(w_agg_vals.max(), w_ind_vals.max()) + 0.05
@@ -371,20 +431,24 @@ def draw_panel_e_outputs(ax):
     ax.add_patch(out_box)
     ax.text(0.50, 0.92, 'Model Outputs', ha='center', fontsize=10, fontweight='bold')
 
+    # The caption for this figure lists obligation network density among the
+    # outputs, so it is drawn here too; an earlier version described five
+    # outputs in the caption and drew four.
     outputs = [
         'Strategy dominance: (n_agg - n_ind) / n_total',
         'Monument accumulation: Cumulative investment',
         'Exotic goods: Total across bands',
         'Population dynamics: Size over time',
+        'Obligation network: Tie density and strength',
     ]
     for i, txt in enumerate(outputs):
-        ax.text(0.06, 0.82 - i*0.08, f'• {txt}', fontsize=8)
+        ax.text(0.06, 0.84 - i*0.065, f'• {txt}', fontsize=8)
 
     # Predictions box (bottom)
     pred_box = FancyBboxPatch((0.02, 0.02), 0.96, 0.48,
                                boxstyle='round,pad=0.02',
                                facecolor=ZONE_COLORS['ecotone'],
-                               edgecolor=CB_COLORS['orange'], alpha=0.5, linewidth=1.5)
+                               edgecolor=CB_COLORS['orange'], alpha=0.30, linewidth=1.5)
     ax.add_patch(pred_box)
     ax.text(0.50, 0.46, 'Key Predictions', ha='center', fontsize=10, fontweight='bold')
 
@@ -401,29 +465,29 @@ def draw_panel_e_outputs(ax):
 def create_figure():
     """Create the complete 5-panel model architecture figure."""
     # Create figure with GridSpec layout
-    fig = plt.figure(figsize=(14, 12))
-    gs = GridSpec(3, 2, figure=fig, height_ratios=[1, 0.9, 1],
-                  hspace=0.35, wspace=0.25,
-                  left=0.05, right=0.95, top=0.95, bottom=0.05)
+    # One panel per row at the full 7 in page width. The panels' contents are
+    # laid out in axes fractions at fixed point sizes, so halving the canvas
+    # width from 14 in while keeping the 3x2 grid overflowed every text box
+    # (the zone labels in A collided, the bullet lines in B ran outside the
+    # panel). Stacked full width, each of A, B, D and E is 7 in across rather
+    # than the 6.5 in they had at 14 in wide, so their text fits unchanged;
+    # only C, which used to span the full 14 in, is narrower than before.
+    fig = plt.figure(figsize=(7.0, 12.6), layout="constrained")
+    gs = GridSpec(5, 1, figure=fig, height_ratios=[1.15, 1.15, 1.15, 1.25, 1.0])
 
-    # Panel A: Environment (top left)
     ax_a = fig.add_subplot(gs[0, 0])
     draw_panel_a_environment(ax_a)
 
-    # Panel B: Agents (top right)
-    ax_b = fig.add_subplot(gs[0, 1])
+    ax_b = fig.add_subplot(gs[1, 0])
     draw_panel_b_agents(ax_b)
 
-    # Panel C: Annual Cycle (middle, spanning both columns)
-    ax_c = fig.add_subplot(gs[1, :])
+    ax_c = fig.add_subplot(gs[2, 0])
     draw_panel_c_annual_cycle(ax_c)
 
-    # Panel D: Fitness Functions (bottom left)
-    ax_d = fig.add_subplot(gs[2, 0])
+    ax_d = fig.add_subplot(gs[3, 0])
     draw_panel_d_fitness(ax_d)
 
-    # Panel E: Outputs (bottom right)
-    ax_e = fig.add_subplot(gs[2, 1])
+    ax_e = fig.add_subplot(gs[4, 0])
     draw_panel_e_outputs(ax_e)
 
     return fig
@@ -439,8 +503,8 @@ def main():
     png_path = os.path.join(OUTPUT_DIR, 'figure_06_model_architecture.png')
     pdf_path = os.path.join(OUTPUT_DIR, 'figure_06_model_architecture.pdf')
 
-    fig.savefig(png_path, dpi=300, bbox_inches='tight', facecolor='white')
-    fig.savefig(pdf_path, bbox_inches='tight', facecolor='white')
+    fig.savefig(png_path, dpi=300, facecolor='white')
+    fig.savefig(pdf_path, facecolor='white')
 
     print(f"Saved: {png_path}")
     print(f"Saved: {pdf_path}")

@@ -1,5 +1,9 @@
 {
-  "multiplicative": 0.399653889132082,
-  "additive": 1.5,
-  "hazard": 0.8749729309941888
+  "multiplicative": 0.48681439977555924,
+  "additive": null,
+  "hazard": 0.9576321304796865,
+  "substitution": "aggregator shortfall factor only; W_ind keeps the canonical (1 - beta sigma)(1 - w0 sigma) form",
+  "notes": {
+    "additive": "no strict sign change of W_agg - W_ind on [0.05, 1.5]; the difference is negative below sigma = 1.0150 and identically zero above it because both fitness functions are floored at zero there"
+  }
 }

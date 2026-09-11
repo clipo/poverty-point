@@ -45,10 +45,10 @@ class SeasonalProfile:
 # Seasonal profiles based on archaeological evidence
 SEASONAL_PROFILES = {
     ResourceZone.AQUATIC: SeasonalProfile(
-        spring=1.5,  # Fish runs, spawning; spring flyway migration peak
-        summer=1.2,  # Sustained aquatic productivity, summer waterfowl
-        fall=1.3,    # Fall flyway migration peak
-        winter=0.7   # Overwintering waterfowl (Nov-Mar) keep winter moderate
+        spring=1.5,  # Fish runs, spawning
+        summer=1.3,  # Peak aquatic productivity
+        fall=0.8,    # Declining
+        winter=0.5   # Low aquatic activity
     ),
     ResourceZone.TERRESTRIAL: SeasonalProfile(
         spring=0.7,  # Lean season for deer
@@ -91,6 +91,7 @@ class EcologicalPatch:
     # State
     current_productivity: float = 0.0
     annual_shock: float = 0.0  # Year-specific deviation
+    shortfall_factor: float = 1.0  # Multiplier while a shortfall is active
 
     def update_annual_shock(self, rng: np.random.Generator) -> None:
         """Set the annual productivity shock for this patch."""
@@ -101,7 +102,7 @@ class EcologicalPatch:
         seasonal_mult = SEASONAL_PROFILES[self.zone_type].get_multiplier(month)
         self.current_productivity = max(0.0,
             self.base_productivity * seasonal_mult + self.annual_shock
-        )
+        ) * self.shortfall_factor
         return self.current_productivity
 
 
@@ -238,6 +239,56 @@ class Environment:
 
         return patches
 
+    def zone_correlation(self, zone_i: ResourceZone,
+                         zone_j: ResourceZone) -> float:
+        """Correlation between the annual productivity drivers of two zones.
+
+        Negative values mean buffering: when one zone fails the other tends
+        not to. Zero means the two zones have independent drivers. The
+        values come from ``EnvironmentConfig``; the ecotone zone's
+        correlation with the others is a slight positive.
+        """
+        zones = {zone_i, zone_j}
+
+        if zones == {ResourceZone.AQUATIC, ResourceZone.TERRESTRIAL}:
+            return self.config.aquatic_terrestrial_cov
+        if zones == {ResourceZone.AQUATIC, ResourceZone.MAST}:
+            return self.config.aquatic_mast_cov
+        if zones == {ResourceZone.TERRESTRIAL, ResourceZone.MAST}:
+            return self.config.terrestrial_mast_cov
+        if zone_i == zone_j:
+            return 0.5
+        return 0.1
+
+    def apply_shortfall(self, origin: ResourceZone, magnitude: float) -> None:
+        """Propagate a shortfall event of a given magnitude into the zones.
+
+        The event originates in one zone, whose productivity is reduced by
+        the full magnitude. Every other zone is reduced in proportion to the
+        correlation between its driver and the origin's, so zones with
+        independent drivers are unaffected and negatively correlated zones
+        buffer the event rather than sharing it:
+
+            factor(z) = 1 - m                        if z is the origin
+            factor(z) = 1 - m * max(0, rho(origin, z))   otherwise
+
+        The reduction holds until ``clear_shortfall`` is called, which the
+        simulation does when the event's duration expires. Calling this
+        replaces any factor a previous call set.
+        """
+        m = float(np.clip(magnitude, 0.0, 1.0))
+        for patch in self.patches:
+            if patch.zone_type == origin:
+                share = 1.0
+            else:
+                share = max(0.0, self.zone_correlation(origin, patch.zone_type))
+            patch.shortfall_factor = 1.0 - m * share
+
+    def clear_shortfall(self) -> None:
+        """Return every patch to unreduced productivity."""
+        for patch in self.patches:
+            patch.shortfall_factor = 1.0
+
     def _build_covariance_matrix(self) -> np.ndarray:
         """
         Build covariance matrix for annual productivity shocks.
@@ -254,20 +305,9 @@ class Environment:
                     continue
 
                 # Base covariance on zone types
-                zones = {patch_i.zone_type, patch_j.zone_type}
-
-                if zones == {ResourceZone.AQUATIC, ResourceZone.TERRESTRIAL}:
-                    cov_val = self.config.aquatic_terrestrial_cov
-                elif zones == {ResourceZone.AQUATIC, ResourceZone.MAST}:
-                    cov_val = self.config.aquatic_mast_cov
-                elif zones == {ResourceZone.TERRESTRIAL, ResourceZone.MAST}:
-                    cov_val = self.config.terrestrial_mast_cov
-                elif patch_i.zone_type == patch_j.zone_type:
-                    # Same zone type: positive correlation
-                    cov_val = 0.5
-                else:
-                    # Ecotone with others: slight positive
-                    cov_val = 0.1
+                cov_val = self.zone_correlation(
+                    patch_i.zone_type, patch_j.zone_type
+                )
 
                 # Scale by variance
                 var_i = patch_i.variability ** 2

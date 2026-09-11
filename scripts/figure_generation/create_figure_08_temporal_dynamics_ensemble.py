@@ -9,38 +9,44 @@ by `scripts/analysis/run_figure_8_ensemble.py` and plots:
   - Aggregation size over 500 yr with replicate envelope
   - Shortfall years as light vertical bars
 
-Input: results/analysis/figure_8_ensemble_*.json (latest)
+Input: results/analysis/figure_8_ensemble.json (stable path; produced by
+    scripts/analysis/run_figure_8_ensemble.py under the canonical core).
+    Schema: {core, git_head, n_reps, duration, scenario, results: [...]},
+    the per-replicate records are under the "results" key.
 Output: figures/manuscript/figure_08_temporal_dynamics.{png,pdf}
 """
+from pathlib import Path as _Path
+_REPO_ROOT = _Path(__file__).resolve().parents[2]  # repository root, machine-independent
 import json
-import glob
 from pathlib import Path
 
 import numpy as np
 import matplotlib.pyplot as plt
 
-PROJECT_ROOT = Path('/Users/clipo/PycharmProjects/poverty-point')
+PROJECT_ROOT = _REPO_ROOT
 OUTPUT_DIR = PROJECT_ROOT / 'figures' / 'manuscript'
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
+ENSEMBLE_PATH = PROJECT_ROOT / 'results' / 'analysis' / 'figure_8_ensemble.json'
 
-def load_latest_ensemble():
-    files = sorted(glob.glob(str(PROJECT_ROOT / 'results' / 'analysis'
-                                 / 'figure_8_ensemble_*.json')))
-    if not files:
-        raise SystemExit('No figure_8_ensemble_*.json found; run scripts/analysis/run_figure_8_ensemble.py first.')
-    with open(files[-1]) as f:
-        return json.load(f), files[-1]
+
+def load_ensemble():
+    if not ENSEMBLE_PATH.exists():
+        raise SystemExit(f'{ENSEMBLE_PATH} not found; run '
+                          f'scripts/analysis/run_figure_8_ensemble.py first.')
+    with open(ENSEMBLE_PATH) as f:
+        data = json.load(f)
+    return data['results'], str(ENSEMBLE_PATH), data
 
 
 def main():
-    ensemble, fname = load_latest_ensemble()
+    ensemble, fname, meta = load_ensemble()
     print(f'Loaded {fname}: {len(ensemble)} replicates')
 
     plt.rcParams['font.family'] = 'sans-serif'
     plt.rcParams['font.size'] = 10
 
-    # Stack trajectories — assume all reps have same year length
+    # Stack trajectories: assume all reps have same year length
     years = np.array(ensemble[0]['years'])
     dom = np.array([r['dominance'] for r in ensemble])
     mon = np.array([r['monument'] for r in ensemble])
@@ -63,7 +69,10 @@ def main():
     # Fraction of replicates in shortfall, per year
     short_frac = short.mean(axis=0)
 
-    fig, axes = plt.subplots(3, 1, figsize=(11, 9), sharex=True)
+    # constrained_layout, not bbox_inches='tight', so the saved canvas is
+    # exactly the declared 7 in (2100 px at 300 dpi).
+    fig, axes = plt.subplots(3, 1, figsize=(7.0, 8.5), sharex=True,
+                             constrained_layout=True)
     ax_dom, ax_mon, ax_agg = axes
 
     # Strategy dominance
@@ -79,8 +88,8 @@ def main():
             ax_dom.axvspan(y - 0.5, y + 0.5, color='#D55E00', alpha=0.08)
     ax_dom.set_ylabel('Strategy dominance\n(aggregator - independent)',
                       fontsize=10)
-    ax_dom.set_title('(A) Strategy dominance — Poverty Point scenario (5-replicate ensemble)',
-                     fontsize=11, loc='left', pad=4)
+    ax_dom.text(0.01, 0.97, '(A)', transform=ax_dom.transAxes, fontsize=10,
+                fontweight='bold', va='top')
     ax_dom.legend(fontsize=9, loc='lower right')
     ax_dom.grid(True, alpha=0.3)
 
@@ -92,8 +101,8 @@ def main():
     ax_mon.plot(years, mon_med, color='#009E73', linewidth=2.0, label='median')
     ax_mon.set_ylabel('Cumulative monument\ninvestment (units)',
                       fontsize=10)
-    ax_mon.set_title('(B) Cumulative monument investment (5-replicate ensemble)',
-                     fontsize=11, loc='left', pad=4)
+    ax_mon.text(0.01, 0.97, '(B)', transform=ax_mon.transAxes, fontsize=10,
+                fontweight='bold', va='top')
     ax_mon.legend(fontsize=9, loc='lower right')
     ax_mon.grid(True, alpha=0.3)
 
@@ -106,16 +115,15 @@ def main():
     ax_agg.set_ylabel('Aggregation size\n(bands per gathering)',
                       fontsize=10)
     ax_agg.set_xlabel('Simulated year', fontsize=10)
-    ax_agg.set_title('(C) Aggregation size (5-replicate ensemble)',
-                     fontsize=11, loc='left', pad=4)
+    ax_agg.text(0.01, 0.97, '(C)', transform=ax_agg.transAxes, fontsize=10,
+                fontweight='bold', va='top')
     ax_agg.legend(fontsize=9, loc='lower right')
     ax_agg.grid(True, alpha=0.3)
 
-    plt.tight_layout()
     out_png = OUTPUT_DIR / 'figure_08_temporal_dynamics.png'
     out_pdf = OUTPUT_DIR / 'figure_08_temporal_dynamics.pdf'
-    plt.savefig(out_png, dpi=300, bbox_inches='tight')
-    plt.savefig(out_pdf, bbox_inches='tight')
+    plt.savefig(out_png, dpi=300)
+    plt.savefig(out_pdf)
     print(f'Saved: {out_png}')
     print(f'Saved: {out_pdf}')
 
@@ -126,11 +134,18 @@ def main():
               f"dominance={r['dominance'][-1]:+.3f}, "
               f"monument={r['monument'][-1]:.0f}, "
               f"agg_size={r['agg_size'][-1]:.1f}")
-    print(f"\nPost-burn-in (year>=100) median dominance:")
     post = years >= 100
-    print(f"  median across reps: {np.median(dom[:, post]):+.3f}")
-    print(f"  10/90 percentile: {np.percentile(dom[:, post], 10):+.3f} to "
+    print(f"\nPost-burn-in (year >= 100), pooled over replicate-years:")
+    print(f"  median dominance: {np.median(dom[:, post]):+.3f}")
+    print(f"  10-90 percentile: {np.percentile(dom[:, post], 10):+.3f} to "
           f"{np.percentile(dom[:, post], 90):+.3f}")
+    print(f"  minimum single replicate-year: {dom[:, post].min():+.3f}")
+    print(f"  final-year monument stock: {mon[:, -1].min():,.0f} to "
+          f"{mon[:, -1].max():,.0f}")
+    print(f"  final-year aggregation size: {agg[:, -1].min():.0f} to "
+          f"{agg[:, -1].max():.0f}")
+    print(f"  epsilon_applied = {meta.get('epsilon_applied')}, "
+          f"signal_conditional = {meta.get('signal_conditional_partners')}")
 
 
 if __name__ == '__main__':

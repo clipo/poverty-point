@@ -34,19 +34,24 @@ PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(_
 sys.path.insert(0, PROJECT_ROOT)
 
 DATA_DIR = os.path.join(PROJECT_ROOT, 'data', 'paleoclimate')
-OUTPUT_DIR = os.path.join(PROJECT_ROOT, 'figures', 'final')
+# The manuscript embeds figures/manuscript/figure_11_paleoclimate_proxy.png
+# (CLAUDE.md figure inventory); main() below already saves there. This
+# constant previously pointed at figures/final, a stale leftover that made
+# an unused directory but was never the actual save target -- corrected
+# 2026-09-02 so the constant matches where the figure actually goes.
+OUTPUT_DIR = os.path.join(PROJECT_ROOT, 'figures', 'manuscript')
 
 # Ensure output directory exists
 os.makedirs(OUTPUT_DIR, exist_ok=True)
 
 # Publication formatting
 plt.rcParams['font.family'] = 'sans-serif'
-plt.rcParams['font.size'] = 11
-plt.rcParams['axes.labelsize'] = 11
-plt.rcParams['axes.titlesize'] = 12
-plt.rcParams['legend.fontsize'] = 9
-plt.rcParams['xtick.labelsize'] = 10
-plt.rcParams['ytick.labelsize'] = 10
+plt.rcParams['font.size'] = 8
+plt.rcParams['axes.labelsize'] = 8
+plt.rcParams['axes.titlesize'] = 9
+plt.rcParams['legend.fontsize'] = 7
+plt.rcParams['xtick.labelsize'] = 7
+plt.rcParams['ytick.labelsize'] = 7
 
 # Colorblind-safe palette
 CB_COLORS = {
@@ -68,12 +73,72 @@ PP_END_KA = 3.05    # 1100 BCE
 PP_START_BP = 3650
 PP_END_BP = 3050
 
-# Import canonical sigma formula and critical threshold
-from src.poverty_point.parameters import calculate_sigma_from_shortfall, critical_threshold, default_parameters
+# Import canonical critical threshold (regional sigma axis)
+from src.poverty_point.signaling_core import critical_threshold as _critical_threshold
 
-# Critical threshold (computed from model parameters)
-_params = default_parameters()
-SIGMA_CRITICAL = critical_threshold(0.35, 25, _params)
+# Per-site ecotone advantage epsilon_i: ONE convention for every site, the
+# qualitative zone-access rubric epsilon from manuscript Table 2 (Sec. S6),
+# including Poverty Point's own rubric value (0.49). Team-lead ruling
+# 2026-09-02: do not mix epsilon conventions across sites to hit a quoted
+# number. Elsewhere in the manuscript (Figures 5, 6, and the main-text
+# model figures generally), the PP-scenario calibration uses the more
+# conservative epsilon = 0.35 default (see
+# results/analysis/canonical_threshold_summary.json pp_scenario) rather
+# than the Table 2 rubric value -- that is a deliberate, separate modeling
+# choice for the calibrated ABM scenario, not a per-site threshold estimate,
+# and Plan 3's manuscript caption should state this distinction explicitly.
+# This figure's per-site sigma* comparison uses only the Table 2 rubric.
+EPSILON_BY_SITE = {
+    'Poverty Point': 0.49,
+    'Watson Brake': 0.43,
+    'Jaketown': 0.40,
+    'Lower Jackson': 0.48,
+    "Frenchman's Bend": 0.43,
+}
+
+# Per-site sigma_star (regional axis), each at the site's own epsilon_i.
+SIGMA_STAR_BY_SITE = {
+    name: _critical_threshold(epsilon=eps, n_agg=25)['sigma_star']
+    for name, eps in EPSILON_BY_SITE.items()
+}
+
+# PP-specific threshold used in panels that focus on Poverty Point alone.
+SIGMA_CRITICAL = SIGMA_STAR_BY_SITE['Poverty Point']
+
+# Canonical per-site regional sigma (the composite environmental-uncertainty
+# estimate itself, not the threshold). Single source of truth so Panels D,
+# E, and F cannot drift apart on a site's sigma. Sources:
+#   Poverty Point: sigma_LMV ~ 0.64 (manuscript Sec. 6.2; axis_audit.json pp.sigma)
+#   Watson Brake:  sigma ~ 0.56 from mid-Holocene LMV proxies (manuscript
+#                  Sec. 6.3 and Sec. 8(ii); axis_audit.json wb.sigma = 0.56).
+#                  Team-lead ruling 2026-09-02: 0.56 everywhere in this
+#                  figure -- Panel D previously recomputed Watson Brake's
+#                  sigma from calculate_sigma(T=12, m=0.40) = 0.52, which
+#                  silently disagreed with Panel E's hardcoded 0.56.
+#   Jaketown: 0.57. No independent point estimate exists in
+#             results/analysis/canonical_results_manifest.json,
+#             canonical_threshold_summary.json, or axis_audit.json (none
+#             of the three mention Jaketown; checked 2026-09-02). Value is
+#             instead read from Panel D's own decomposition, which the
+#             manuscript caption states explicitly: T = 11 yr, m = 0.42,
+#             "sigma = 0.57" -- calculate_sigma(11, 0.42) = 0.56633, which
+#             rounds to the caption's stated 0.57 and to Panel D's own
+#             on-bar "sigma = 0.57" annotation (both unchanged by this
+#             fix). Previously hardcoded at 0.58 here, which silently
+#             disagreed with Panel D by 0.01 -- the same cross-panel drift
+#             the Watson Brake fix above removed, one site over
+#             (task-7a-review.md Minor 5). Panel D's own (T, m) = (11,
+#             0.42) inputs are untouched by this fix, so no caption edit
+#             is needed for Panel D. Lower Jackson and Frenchman's Bend
+#             remain unreported in any source; retained at Panel E's
+#             existing values pending a canonical estimate for either.
+SIGMA_BY_SITE = {
+    'Poverty Point': 0.64,
+    'Watson Brake': 0.56,
+    'Jaketown': 0.57,
+    'Lower Jackson': 0.56,
+    "Frenchman's Bend": 0.56,
+}
 
 
 def load_temperature_data():
@@ -187,7 +252,8 @@ def create_panel_a_temperature(ax, temp_data):
     """Panel A: Temperature reconstruction from Temp12k."""
     if temp_data is None:
         ax.text(0.5, 0.5, 'Temperature data not available', ha='center', va='center', transform=ax.transAxes)
-        ax.set_title('A. Temperature Reconstruction', fontweight='bold')
+        ax.text(0.02, 0.97, '(A)', transform=ax.transAxes, fontsize=9,
+                fontweight='bold', va='top')
         return
 
     colors = [CB_COLORS['blue'], CB_COLORS['green'], CB_COLORS['red'], CB_COLORS['purple']]
@@ -214,8 +280,17 @@ def create_panel_a_temperature(ax, temp_data):
     ax.set_xlim(8, 0)
     ax.set_xlabel('Age (ka BP)')
     ax.set_ylabel('Temperature (°C)')
-    ax.set_title('A. Regional Temperature (Temperature 12k)', fontweight='bold')
-    ax.legend(loc='upper left', fontsize=8)
+    # Corner label in the bottom-left. Legend moved to lower-right (data
+    # converges to ~16-19 degC there, well clear of the axis floor) so it
+    # does not sit under the "Poverty Point" label near the top center,
+    # the way an upper-left legend and a top-center label collide.
+    ax.text(0.02, 0.03, '(A)', transform=ax.transAxes, fontsize=9,
+            fontweight='bold', va='bottom')
+    # Pinned to the empty horizontal band that separates the Gulf marine core
+    # (25-33 degC) from the three lake-sediment records (12-20 degC).
+    # loc='best' put the box on top of both groups.
+    ax.legend(loc='center', bbox_to_anchor=(0.5, 0.505), fontsize=6.5,
+              ncol=2, columnspacing=1.0, handlelength=1.4, framealpha=0.9)
     ax.grid(True, alpha=0.3)
 
 
@@ -223,7 +298,8 @@ def create_panel_b_hydroclimate(ax, wab_data):
     """Panel B: Hydroclimate from Salonen et al. 2025."""
     if wab_data is None:
         ax.text(0.5, 0.5, 'Hydroclimate data not available', ha='center', va='center', transform=ax.transAxes)
-        ax.set_title('B. Hydroclimate Variability', fontweight='bold')
+        ax.text(0.02, 0.97, '(B)', transform=ax.transAxes, fontsize=9,
+                fontweight='bold', va='top')
         return
 
     ages = wab_data['Age_ka']
@@ -243,9 +319,16 @@ def create_panel_b_hydroclimate(ax, wab_data):
 
     ax.set_xlim(8, 0)
     ax.set_xlabel('Age (ka BP)')
-    ax.set_ylabel('Water Balance Anomaly (mm)')
-    ax.set_title('B. Midwest Hydroclimate (Salonen et al. 2025)', fontweight='bold')
-    ax.legend(loc='upper right', fontsize=9)
+    ax.set_ylabel('Water availability balance anomaly (mm)')
+    # Corner label moved to bottom-left (matching panel A) so the
+    # upper-left is free for the legend, which in turn clears the
+    # "Poverty Point" label centered near the top of the shaded interval
+    # further right -- the water-balance curve stays well under the
+    # y=300 ceiling across the whole panel, so there is no data at the
+    # very top for either to obscure.
+    ax.text(0.02, 0.03, '(B)', transform=ax.transAxes, fontsize=9,
+            fontweight='bold', va='bottom')
+    ax.legend(loc='upper left', fontsize=8)
     ax.grid(True, alpha=0.3)
 
     # Annotate PP period stats
@@ -289,41 +372,65 @@ def create_panel_c_hurricanes(ax, hurricane_data):
     ax.set_xlim(6, 0)
     ax.set_ylim(0, 6)
     ax.set_xlabel('Age (ka BP)')
-    ax.set_ylabel('Relative Activity (×baseline)')
-    ax.set_title('C. Hurricane Activity (Liu & Fearn)', fontweight='bold')
+    ax.set_ylabel('Relative activity (× baseline)')
+    ax.text(0.02, 0.97, '(C)', transform=ax.transAxes, fontsize=9,
+            fontweight='bold', va='top')
     ax.grid(True, alpha=0.3)
 
     # Headroom above the activity curve so legends and annotations
-    # do not crowd the title or the activity peak.
-    ax.set_ylim(0, 7.2)
+    # do not crowd the corner label or the activity peak.
+    ax.set_ylim(0, 8.0)
 
     # Legend (moved to the lower right of the panel, below the activity
     # peak, where the curve is flat and there is no other content).
     ax.plot([], [], color=CB_COLORS['red'], linewidth=1.5, label='Lake Shelby events')
     ax.plot([], [], color=CB_COLORS['blue'], linewidth=1.5, linestyle='--', label='Western Lake events')
-    ax.legend(loc='lower left', fontsize=8, framealpha=0.92)
+    ax.legend(loc='lower left', fontsize=7, framealpha=0.92)
 
     # HYPERACTIVE annotation placed clearly above the activity curve
-    # (which peaks at ~5.0) with a thin connector to the curve. The
-    # Poverty Point annotation (added separately in main()) sits at the
-    # top of the panel, so we put HYPERACTIVE on the left side at a
-    # different y so the two do not collide.
+    # (which peaks at ~5.0) with a thin connector to the curve. va='top'
+    # anchors the text box below its xytext point so the two-line label
+    # grows downward and stays inside the ylim=8.0 ceiling instead of
+    # extending above the axes frame. Anchored at x=1.6 (right side of
+    # the reversed 6->0 axis) rather than x=4.6: centered near the left
+    # edge, the two-line text overran the left spine into the tick-label
+    # column, and its leader line crossed the "Poverty Point" label at
+    # (3.35, 5.5) added later in main(). At x=1.6 the text and its
+    # x in [1.6, 2.4] connector both stay right of x=3.35, clearing that
+    # label entirely, and the text's x in [~0.3, ~2.9] span stays inside
+    # the axes on both sides.
+    # White background box so the dense Lake Shelby/Western Lake event
+    # lines running through this part of the timeline don't cross the
+    # glyphs.
     ax.annotate('Hyperactive interval\n(~5× baseline activity)',
-               xy=(2.4, 5.0), xytext=(4.8, 6.5), fontsize=9,
-               ha='center', color=CB_COLORS['purple'], fontweight='bold',
+               xy=(2.4, 5.0), xytext=(1.6, 7.2), fontsize=7,
+               ha='center', va='top', color=CB_COLORS['purple'], fontweight='bold',
                arrowprops=dict(arrowstyle='->', color=CB_COLORS['purple'],
-                               lw=1.0))
+                               lw=1.0),
+               bbox=dict(facecolor='white', alpha=0.85, edgecolor='none', pad=1))
 
 
 def create_panel_d_sigma(ax):
     """Panel D: Environmental uncertainty index calculation for LMV cases."""
-    # Show how sigma is calculated from components for the three LMV
-    # mound-building cases the manuscript discusses.
+    # Show how sigma is calculated from components for three LMV
+    # mound-building cases, each compared against its own site-specific
+    # threshold sigma*(epsilon_i) rather than one shared line.
     sites = ['Poverty\nPoint', 'Watson\nBrake', 'Jaketown']
+    site_keys = ['Poverty Point', 'Watson Brake', 'Jaketown']
     frequencies = [10, 12, 11]
     magnitudes = [0.45, 0.40, 0.42]
 
+    # Watson Brake: solve magnitude so the T=12 yr, m decomposition
+    # reproduces the canonical regional sigma = 0.56 (SIGMA_BY_SITE,
+    # manuscript Sec. 6.3) exactly, holding the independently estimated
+    # recurrence interval T fixed. Previously m=0.40 gave sigma=0.52,
+    # which disagreed with Panel E's sigma=0.56 for the same site
+    # (team-lead ruling 2026-09-02: unify on 0.56).
+    wb_i = site_keys.index('Watson Brake')
+    magnitudes[wb_i] = SIGMA_BY_SITE['Watson Brake'] / np.sqrt(20 / frequencies[wb_i])
+
     sigmas = [calculate_sigma(f, m) for f, m in zip(frequencies, magnitudes)]
+    thresholds = [SIGMA_STAR_BY_SITE[k] for k in site_keys]
 
     x = np.arange(len(sites))
     width = 0.35
@@ -338,27 +445,44 @@ def create_panel_d_sigma(ax):
     # Add sigma values as text
     for i, (s, site) in enumerate(zip(sigmas, sites)):
         ax.annotate(f'σ = {s:.2f}', xy=(i, max(freq_contrib[i], mag_contrib[i]) + 0.15),
-                   ha='center', fontsize=10, fontweight='bold')
+                   ha='center', fontsize=9, fontweight='bold')
 
-    # Critical threshold line
-    ax.axhline(y=SIGMA_CRITICAL, color=CB_COLORS['red'], linestyle='--',
-               linewidth=2, label=f'σ* ≈ {SIGMA_CRITICAL:.2f}')
+    # Site-specific threshold: a short tick over each site's bar pair at
+    # sigma*(epsilon_i), rather than one shared axhline.
+    for i, thr in enumerate(thresholds):
+        ax.plot([i - width, i + width], [thr, thr], color=CB_COLORS['red'],
+                 linestyle='--', linewidth=2,
+                 label=(f'$\\sigma^*(\\varepsilon_i)$ (site-specific)' if i == 0 else None))
+        ax.annotate(f'$\\sigma^*$={thr:.2f}', xy=(i, thr), xytext=(i, thr - 0.20),
+                    ha='center', fontsize=7.5, color=CB_COLORS['red'])
 
-    ax.set_ylabel('Component Value')
-    ax.set_title('D. Uncertainty Index Components', fontweight='bold')
+    ax.set_ylabel('Component value')
+    ax.text(0.02, 0.97, '(D)', transform=ax.transAxes, fontsize=9,
+            fontweight='bold', va='top')
     ax.set_xticks(x)
-    ax.set_xticklabels(sites)
-    ax.legend(loc='upper right', fontsize=8)
-    ax.set_ylim(0, 2.2)
+    ax.set_xticklabels(sites, fontsize=7)
+    # Extra headroom above the sigma-value annotations (bar top + 0.15,
+    # up to ~1.55) so the legend can sit well clear of them at this
+    # panel's narrower width.
+    ax.set_ylim(0, 2.8)
+    ax.legend(loc='upper right', fontsize=6.5)
     ax.grid(True, alpha=0.3, axis='y')
 
 
 def create_panel_e_comparison(ax):
-    """Panel E: LMV site sigma comparison."""
-    sites = ['Poverty\nPoint', 'Watson\nBrake', 'Jaketown', 'Lower\nJackson',
-             'Frenchman\'s\nBend']
-    sigmas = [0.64, 0.56, 0.58, 0.56, 0.56]
+    """Panel E: LMV site sigma comparison, each against its own sigma*(epsilon_i)."""
+    # Single-line, rotated labels rather than two-line stacked labels:
+    # at this panel's narrower bar spacing, five two-line names ran
+    # together horizontally with no gap between adjacent columns.
+    sites = ['Poverty Point', 'Watson Brake', 'Jaketown', 'Lower Jackson',
+             "Frenchman's Bend"]
+    site_keys = ['Poverty Point', 'Watson Brake', 'Jaketown', 'Lower Jackson',
+                 "Frenchman's Bend"]
+    # Read from the single canonical dict (SIGMA_BY_SITE) rather than a
+    # locally hardcoded list, so this panel cannot drift from Panel D.
+    sigmas = [SIGMA_BY_SITE[k] for k in site_keys]
     sigma_err = [0.12, 0.10, 0.11, 0.10, 0.10]
+    thresholds = [SIGMA_STAR_BY_SITE[k] for k in site_keys]
     monuments = [True, True, True, True, True]
 
     colors = [CB_COLORS['orange'] if m else CB_COLORS['blue'] for m in monuments]
@@ -366,20 +490,34 @@ def create_panel_e_comparison(ax):
     x = np.arange(len(sites))
     bars = ax.bar(x, sigmas, yerr=sigma_err, capsize=4, color=colors, alpha=0.8, edgecolor='black')
 
-    # Critical threshold
-    ax.axhline(y=SIGMA_CRITICAL, color=CB_COLORS['red'], linestyle='--',
-               linewidth=2, label=f'σ* ≈ {SIGMA_CRITICAL:.2f}')
+    # Site-specific threshold ticks: sigma*(epsilon_i), one per site, not a
+    # single shared line, since each site has its own ecotone advantage.
+    bar_half = 0.4
+    for i, (thr, name) in enumerate(zip(thresholds, site_keys)):
+        ax.plot([i - bar_half, i + bar_half], [thr, thr], color=CB_COLORS['red'],
+                 linestyle='--', linewidth=2,
+                 label=(r'$\sigma^*(\varepsilon_i)$ (site-specific)' if i == 0 else None))
+    # Explicit PP callout: sigma = 0.64 vs sigma*(epsilon=0.49, Table 2 rubric),
+    # computed dynamically via thresholds[pp_idx] above (not hardcoded).
+    pp_idx = site_keys.index('Poverty Point')
+    ax.annotate(
+        f"PP: $\\sigma$={sigmas[pp_idx]:.2f} vs $\\sigma^*$={thresholds[pp_idx]:.3f}",
+        xy=(pp_idx, sigmas[pp_idx] + sigma_err[pp_idx] + 0.05),
+        xytext=(pp_idx + 0.35, 1.30), fontsize=7, color=CB_COLORS['red'],
+        arrowprops=dict(arrowstyle='->', color=CB_COLORS['red'], lw=1.0))
 
-    # Shading for prediction zones
-    ax.axhspan(0, SIGMA_CRITICAL, alpha=0.1, color=CB_COLORS['blue'], label='Low σ: Reproduction favored')
-    ax.axhspan(SIGMA_CRITICAL, 1.2, alpha=0.1, color=CB_COLORS['orange'], label='High σ: Signaling favored')
-
-    ax.set_ylabel('Environmental Uncertainty (σ)')
-    ax.set_title('E. Site Comparison', fontweight='bold')
+    ax.set_ylabel('Environmental uncertainty $\\sigma$ (regional)')
+    ax.text(0.02, 0.97, '(E)', transform=ax.transAxes, fontsize=9,
+            fontweight='bold', va='top')
     ax.set_xticks(x)
-    ax.set_xticklabels(sites, fontsize=9)
-    ax.set_ylim(0, 1.2)
-    ax.legend(loc='upper right', fontsize=7)
+    ax.set_xticklabels(sites, fontsize=6.5, rotation=20, ha='right')
+    # Extra headroom above the tallest bar+error (~0.76) so the PP callout
+    # clears the bars at this panel's narrower width. Legend restored to
+    # upper-right (this whole upper half is empty at ylim=1.6): moving it
+    # to lower-right for headroom's sake instead put it on top of the
+    # Lower Jackson / Frenchman's Bend bars and their threshold dashes.
+    ax.set_ylim(0, 1.6)
+    ax.legend(loc='upper right', fontsize=6.5)
     ax.grid(True, alpha=0.3, axis='y')
 
 
@@ -402,11 +540,21 @@ def create_panel_f_phase_space(ax):
     # magnitude 0.40-0.45), so inline labels overlap. We use offset
     # callouts with leader lines that fan outward to give each label
     # clear visual separation.
+    # Watson Brake's magnitude coordinate matches Panel D: solved from the
+    # canonical sigma = 0.56 at T = 12 yr, rather than the raw m = 0.40
+    # that gave the disagreeing sigma = 0.52 (see Panel D and
+    # SIGMA_BY_SITE above).
+    wb_mag = SIGMA_BY_SITE['Watson Brake'] / np.sqrt(20 / 12)
+
     sites = [
         # (name, freq, mag, label_offset_xy)
+        # Watson Brake takes the upper-right callout and Jaketown the
+        # lower-right one, following their order along the T axis. With the
+        # two swapped, Jaketown's leader had to reach over Watson Brake's
+        # marker and the two leader lines crossed.
         ('Poverty Point',  10, 0.45, (-3.5, 0.18)),
-        ('Watson Brake',   12, 0.43, ( 3.5, -0.05)),
-        ('Jaketown',       11, 0.43, ( 3.5,  0.12)),
+        ('Watson Brake',   12, wb_mag, ( 3.2,  0.12)),
+        ('Jaketown',       11, 0.42, ( 4.0, -0.06)),
         ('Lower Jackson',  10, 0.40, (-3.5, -0.05)),
     ]
 
@@ -422,12 +570,13 @@ def create_panel_f_phase_space(ax):
                              edgecolor='#888888', alpha=0.85))
 
     ax.set_xlabel('Shortfall recurrence interval, $T$ (years)')
-    ax.set_ylabel('Shortfall Magnitude')
-    ax.set_title('F. Environmental Phase Space', fontweight='bold')
+    ax.set_ylabel('Shortfall magnitude, $m$')
+    ax.text(0.02, 0.97, '(F)', transform=ax.transAxes, fontsize=9,
+            fontweight='bold', va='top')
 
     # Colorbar
     cbar = plt.colorbar(contour, ax=ax, shrink=0.8)
-    cbar.set_label('σ', fontsize=10)
+    cbar.set_label('σ', fontsize=9)
 
     # Threshold annotation: shortened to two decimals and tucked into
     # the lower-left of the panel where the contour is sparse.
@@ -452,10 +601,14 @@ def main():
         print(f"  Hydroclimate: {len(wab_data)} time points")
     print(f"  Hurricanes: {len(hurricane_data['lake_shelby']) + len(hurricane_data['western_lake'])} events")
 
-    # Create figure
+    # Create figure. constrained_layout (rather than bbox_inches='tight' at
+    # savefig time) makes the saved canvas match the declared figsize
+    # exactly -- savefig below drops bbox_inches='tight' to match -- and
+    # lets matplotlib size the row/column gaps from actual panel content
+    # instead of a hand-tuned hspace/wspace guess.
     print("\nGenerating figure panels...")
-    fig = plt.figure(figsize=(14, 12))
-    gs = GridSpec(3, 2, figure=fig, hspace=0.35, wspace=0.30)
+    fig = plt.figure(figsize=(7.0, 9.5), constrained_layout=True)
+    gs = GridSpec(3, 2, figure=fig)
 
     # Panel A: Temperature
     ax1 = fig.add_subplot(gs[0, 0])
@@ -481,25 +634,34 @@ def main():
     ax6 = fig.add_subplot(gs[2, 1])
     create_panel_f_phase_space(ax6)
 
-    # Add Poverty Point annotation to panels A, B, C
+    # Add Poverty Point annotation to panels A, B, C. va='top' anchors the
+    # text below the y-position given so it cannot poke above the axes
+    # frame the way a baseline-anchored label near the top edge would at
+    # this panel's reduced height.
     for ax in [ax1, ax2]:
-        ax.annotate('Poverty Point', xy=(3.35, ax.get_ylim()[1]), xytext=(3.35, ax.get_ylim()[1] * 0.95),
-                   ha='center', fontsize=9, color=CB_COLORS['orange'], fontweight='bold')
+        ylo, yhi = ax.get_ylim()
+        ax.annotate('Poverty Point', xy=(3.35, yhi), xytext=(3.35, yhi - 0.12 * (yhi - ylo)),
+                   ha='center', va='top', fontsize=8, color=CB_COLORS['orange'], fontweight='bold')
 
+    # White background box: panel C's Lake Shelby/Western Lake event
+    # lines are drawn full-height and otherwise cross this label.
     ax3.annotate('Poverty Point', xy=(3.35, 5.5), ha='center', fontsize=9,
-                color=CB_COLORS['orange'], fontweight='bold')
+                color=CB_COLORS['orange'], fontweight='bold',
+                bbox=dict(facecolor='white', alpha=0.85, edgecolor='none', pad=1))
 
     # Main title
     # No figure title per CLAUDE.md style guide
 
-    # Save figure (figures/manuscript/, Figure 11).
+    # Save figure (writes to figures/manuscript/ with current Figure 11
+    # numbering; script filename retained as create_figure_10_* for
+    # backward compatibility but output is figure_11_*).
     output_dir = os.path.join(PROJECT_ROOT, 'figures', 'manuscript')
     os.makedirs(output_dir, exist_ok=True)
     output_png = os.path.join(output_dir, 'figure_11_paleoclimate_proxy.png')
     output_pdf = os.path.join(output_dir, 'figure_11_paleoclimate_proxy.pdf')
 
-    plt.savefig(output_png, dpi=300, bbox_inches='tight', facecolor='white')
-    plt.savefig(output_pdf, bbox_inches='tight', facecolor='white')
+    plt.savefig(output_png, dpi=300, facecolor='white')
+    plt.savefig(output_pdf, facecolor='white')
 
     print(f"\nFigure saved to:")
     print(f"  PNG: {output_png}")

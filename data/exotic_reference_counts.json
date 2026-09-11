@@ -1,0 +1,45 @@
+{
+  "_description": "Published exotic-material counts at Poverty Point and their source distances. Single source of record for every figure that compares model output with the archaeological inventory (ruling P2-14). Read by scripts/figure_generation/create_figure_12_calibration.py (Panel C) and create_figure_S09_exotic_distance_decay.py (Panel C).",
+  "_ruling": "P2-14, 2026-09-03. The audited set is Gibson and Griffing 1994 plus Webb 1982, as used by Figure 12 Panel C. The approximate counts previously hard-coded in the S09 script and attributed to Hill et al. 2016 and Webb 1968 (novaculite 1200, crystal quartz 800, galena 450, steatite 350, copper 78) are superseded and are not to be used.",
+  "_distance_note": "distance_km is the source distance used everywhere: the archaeological comparison, the analytic decay curve, and the model's own acquisition submodel (src/poverty_point/agents.py EXOTIC_SOURCES). The two now agree for all five materials. Steatite was briefly recorded here at 850 km, a midpoint with no source behind it; ruling P2-15 (2026-09-03) sets it to 900 km, the distance the calibrated model actually acquires at and the upper end of the 800-900 km range the manuscript gives.",
+  "materials": {
+    "novaculite": {
+      "count": 101,
+      "distance_km": 250,
+      "source_region": "Ouachita Mountains, Arkansas",
+      "citation": "Gibson and Griffing 1994:Table 2",
+      "note": "101 chipped-stone items within a 3,046-item sample. The only published total novaculite count at Poverty Point; Webb 1982:Table 9 reports novaculite only as a percentage within microflint and projectile-point classes and gives no site total."
+    },
+    "crystal_quartz": {
+      "count": 395,
+      "distance_km": 300,
+      "source_region": "Arkansas",
+      "citation": "Webb 1982:Table 17",
+      "note": "Raw crystals."
+    },
+    "galena": {
+      "count": 740,
+      "distance_km": 800,
+      "source_region": "Missouri and Illinois",
+      "citation": "Webb 1982",
+      "note": "702 raw masses plus 38 finished objects."
+    },
+    "steatite": {
+      "count": 2221,
+      "distance_km": 900,
+      "source_region": "Appalachian region",
+      "citation": "Webb 1982",
+      "note": "Fragments, described by Webb as representing several hundred vessels, so the count is on a finer unit than the model's per-acquisition events and the steatite point is expected to plot above a strict count-based model curve."
+    },
+    "copper": {
+      "count": 155,
+      "distance_km": 1600,
+      "source_region": "Great Lakes",
+      "citation": "Webb 1982",
+      "note": "Objects."
+    }
+  },
+  "decay_lambda_km": 500.0,
+  "three_material_published_total": 3116,
+  "_three_material_note": "155 copper + 2,221 steatite + 740 galena, the three quantitatively documented materials. Used as the reference line in Figure 12 Panel B."
+}

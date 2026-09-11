@@ -16,15 +16,17 @@ with distance from source. This script:
 
 Output:
   - figures/final/figure_distance_decay_test.png
-  - docs/manuscript/distance_decay_results.md
+  - results/analysis/distance_decay_results.md
 """
+from pathlib import Path as _Path
+_REPO_ROOT = _Path(__file__).resolve().parents[2]  # repository root, machine-independent
 
 import numpy as np
 import matplotlib.pyplot as plt
 from scipy import stats
 from pathlib import Path
 
-PROJECT_ROOT = Path('/Users/clipo/PycharmProjects/poverty-point')
+PROJECT_ROOT = _REPO_ROOT
 OUTPUT_DIR = PROJECT_ROOT / 'figures' / 'final'
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -344,7 +346,10 @@ def write_results_md(materials_all, materials_midden):
         fit_distance_decay(d_mid, c_mid)
     t_mid, p_mid, rej_mid = test_lambda_500(sl_mid, slse_mid, len(d_mid))
 
-    md_path = PROJECT_ROOT / 'docs' / 'manuscript' / 'distance_decay_results.md'
+    # docs/manuscript/ was archived in 2026-05; the summary now sits beside the
+    # JSON output so `make analyses` does not depend on a retired directory.
+    md_path = PROJECT_ROOT / 'results' / 'analysis' / 'distance_decay_results.md'
+    md_path.parent.mkdir(parents=True, exist_ok=True)
 
     lines = []
     lines.append("# Distance-Decay Test Results")

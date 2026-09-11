@@ -1,0 +1,161 @@
+{
+  "generated_by": "scripts/analysis/event_density.py",
+  "audit_findings_addressed": [
+    "C8",
+    "A12"
+  ],
+  "inputs": {
+    "Poverty Point": {
+      "events": {
+        "low": 100,
+        "high": 100,
+        "source": "At least 100 documented construction events: 64 distinct ridge construction components (Hargrave et al. 2021), 16 sequential prepared activity surfaces beneath Mound C (Ortmann 2010), the build-decommission-rebuild cycles in the 36 plaza post circles (Clay 2023), and Mound A (Ortmann and Kidder 2013). The manuscript states only the 'at least 100' lower bound, so 100 is used as both ends here and every Poverty Point density and every ratio below is a lower bound on the event side.",
+        "caveat": "None of these components is independently dated into the 3300-3225 cal BP earthwork window (audit C8)."
+      },
+      "construction_window_years": {
+        "low": 75,
+        "high": 75,
+        "source": "Active earthwork construction compressed into roughly 75 years, 3300-3225 cal BP (Kidder and Grooms 2024), from Bayesian modeling of 157 radiocarbon dates."
+      },
+      "occupation_span_years": {
+        "low": 164,
+        "high": 397,
+        "source": "Occupation of 164-397 years, 95.4% hpd, 3535-3135 cal BP (Kidder and Grooms 2024)."
+      }
+    },
+    "Watson Brake": {
+      "events": {
+        "low": 11,
+        "high": 20,
+        "source": "11 mounds with episodic construction and 200-plus-year inter-stage gaps (Saunders et al. 2005b); the manuscript's 11-20 range counts mound stages. Both the 11-mound count and the inter-stage gaps are verified against the source."
+      },
+      "construction_window_years": {
+        "low": 500,
+        "high": 700,
+        "source": "At least 500 years: Saunders et al. 2005b put minor earthworks at ca. 3500 B.C., substantial mound-raising from ca. 3350 B.C., and abandonment some time after 3000 B.C. The 700-year figure the manuscript uses is its own 5400-4700 cal BP occupation bracket applied to construction (audit A12), so it is carried here as the upper end of the span, not as the cited value."
+      },
+      "occupation_span_years": {
+        "low": 700,
+        "high": 700,
+        "source": "5400-4700 cal BP occupation bracket as stated in \u00a75.1. Watson Brake has no Bayesian occupation model comparable to Poverty Point's, so the occupation and the upper construction span coincide."
+      }
+    }
+  },
+  "densities": {
+    "Poverty Point": {
+      "construction_window": {
+        "denominator": "dated construction window per site",
+        "events": [
+          100,
+          100
+        ],
+        "years": [
+          75,
+          75
+        ],
+        "density_per_year": [
+          1.3333333333333333,
+          1.3333333333333333
+        ]
+      },
+      "occupation_span": {
+        "denominator": "full occupation span per site",
+        "events": [
+          100,
+          100
+        ],
+        "years": [
+          164,
+          397
+        ],
+        "density_per_year": [
+          0.2518891687657431,
+          0.6097560975609756
+        ]
+      }
+    },
+    "Watson Brake": {
+      "construction_window": {
+        "denominator": "dated construction window per site",
+        "events": [
+          11,
+          20
+        ],
+        "years": [
+          500,
+          700
+        ],
+        "density_per_year": [
+          0.015714285714285715,
+          0.04
+        ]
+      },
+      "occupation_span": {
+        "denominator": "full occupation span per site",
+        "events": [
+          11,
+          20
+        ],
+        "years": [
+          700,
+          700
+        ],
+        "density_per_year": [
+          0.015714285714285715,
+          0.02857142857142857
+        ]
+      }
+    }
+  },
+  "ratios": {
+    "PP_construction_window_over_WB_construction_window": {
+      "poverty_point_denominator": "dated construction window per site",
+      "watson_brake_denominator": "dated construction window per site",
+      "ratio_range": [
+        33.33333333333333,
+        84.84848484848484
+      ]
+    },
+    "PP_construction_window_over_WB_occupation_span": {
+      "poverty_point_denominator": "dated construction window per site",
+      "watson_brake_denominator": "full occupation span per site",
+      "ratio_range": [
+        46.666666666666664,
+        84.84848484848484
+      ]
+    },
+    "PP_occupation_span_over_WB_construction_window": {
+      "poverty_point_denominator": "full occupation span per site",
+      "watson_brake_denominator": "dated construction window per site",
+      "ratio_range": [
+        6.297229219143577,
+        38.80266075388026
+      ]
+    },
+    "PP_occupation_span_over_WB_occupation_span": {
+      "poverty_point_denominator": "full occupation span per site",
+      "watson_brake_denominator": "full occupation span per site",
+      "ratio_range": [
+        8.816120906801007,
+        38.80266075388026
+      ]
+    }
+  },
+  "like_for_like_ratio_range": [
+    33.33333333333333,
+    84.84848484848484
+  ],
+  "full_ratio_range": [
+    6.297229219143577,
+    84.84848484848484
+  ],
+  "published_headline": {
+    "ratio_range": [
+      47,
+      85
+    ],
+    "watson_brake_span_years": 700,
+    "poverty_point_window_years": 75,
+    "note": "The 700-year Watson Brake span is the manuscript's own occupation bracket, not the span Saunders et al. 2005b gives, which is at least 500 years (audit A12). The 75-year Poverty Point window is chosen rather than argued, and the occupation span of 164-397 years cuts the density by a factor of two to five (audit C8)."
+  }
+}

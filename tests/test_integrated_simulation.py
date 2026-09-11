@@ -6,6 +6,7 @@ import pytest
 from src.poverty_point.integrated_simulation import (
     IntegratedSimulation, IntegratedResults, Season, month_to_season,
 )
+from src.poverty_point.agents import Strategy
 from src.poverty_point.parameters import default_parameters, critical_threshold
 from src.poverty_point.environmental_scenarios import (
     ShortfallParams, create_poverty_point_scenario,
@@ -101,6 +102,36 @@ class TestIntegratedSimulation:
         assert len(sim.bands) == self.params.population.n_bands
         assert sim.aggregation_site.name == "Poverty Point"
 
+    def test_initial_aggregator_fraction_low(self):
+        """A low initial_aggregator_fraction should give few AGGREGATOR bands at year 0."""
+        params = default_parameters(seed=42)
+        params.duration = 50
+        params.burn_in = 10
+        params.population.initial_aggregator_fraction = 0.1
+        sim = IntegratedSimulation(params=params, seed=42)
+        n_agg = sum(1 for b in sim.bands if b.strategy == Strategy.AGGREGATOR)
+        frac = n_agg / len(sim.bands)
+        # Binomial(n_bands, 0.1): expect roughly 10%, well below a 50/50 split.
+        assert frac < 0.3
+
+    def test_initial_aggregator_fraction_high(self):
+        """A high initial_aggregator_fraction should give many AGGREGATOR bands at year 0."""
+        params = default_parameters(seed=42)
+        params.duration = 50
+        params.burn_in = 10
+        params.population.initial_aggregator_fraction = 0.9
+        sim = IntegratedSimulation(params=params, seed=42)
+        n_agg = sum(1 for b in sim.bands if b.strategy == Strategy.AGGREGATOR)
+        frac = n_agg / len(sim.bands)
+        # Binomial(n_bands, 0.9): expect roughly 90%, well above a 50/50 split.
+        assert frac > 0.7
+
+    def test_initial_aggregator_fraction_default_preserves_behavior(self):
+        """Default (unset) initial_aggregator_fraction is 0.4, matching the
+        model's original hardcoded split."""
+        params = default_parameters(seed=42)
+        assert params.population.initial_aggregator_fraction == 0.4
+
     def test_step_year(self):
         sim = IntegratedSimulation(params=self.params, seed=42)
         state = sim.step_year()
@@ -143,6 +174,29 @@ class TestIntegratedSimulation:
         assert state.mean_productivity >= 0
         assert len(state.productivity_by_zone) > 0
 
+    def test_expected_n_uses_prior_attendance(self):
+        """Regression test: expected_n (the analytical stock's n, used in
+        the strategy-decision step) must be computed from attendance
+        registered BEFORE reset_annual_state() empties attending_bands,
+        not after. Computing it after the reset pins expected_n at the
+        floor of 5 every call regardless of realized attendance, which
+        silently disables the ABM's declared implementation of phi
+        (partner availability tracking simulation state).
+        core_simulation.py's equivalent computation already orders this
+        correctly; this test guards integrated_simulation.py's
+        _run_summer_aggregation against the same ordering bug.
+        """
+        params = default_parameters(sigma=0.65, epsilon=0.35, seed=42)
+        params.duration = 12
+        params.burn_in = 2
+        sim = IntegratedSimulation(params=params, seed=42)
+        sim.run()
+        # sigma=0.65 is well above the maintenance threshold, so
+        # aggregation dominance is established well before year 12 and
+        # realized attendance is well above the floor of 5.
+        assert sim.aggregation_site.n_attending > 5
+        assert sim.last_expected_n > 5
+
 
 class TestScenarioComparison:
     """Verify that different scenarios produce qualitatively different outcomes."""
@@ -160,21 +214,10 @@ class TestScenarioComparison:
         return sim.run()
 
     def test_high_uncertainty_more_aggregation(self):
-        """High uncertainty should produce a larger aggregating fraction.
-
-        Compared as the fraction of bands attending rather than the raw
-        attendance count, because extreme-uncertainty scenarios also
-        shrink the band population demographically.
-        """
+        """High uncertainty should produce more aggregation than low."""
         high = self._run_short(create_high_sigma_scenario())
         low = self._run_short(create_low_sigma_scenario())
-
-        def attend_fraction(res):
-            post = [s for s in res.yearly_states if s.year >= 20]
-            return sum(s.aggregation_size / max(1, s.n_bands) for s in post) \
-                / len(post)
-
-        assert attend_fraction(high) > attend_fraction(low)
+        assert high.mean_aggregation_size > low.mean_aggregation_size
 
     def test_high_uncertainty_more_dominance(self):
         """High uncertainty should shift strategy toward aggregation."""

@@ -1,0 +1,301 @@
+{
+  "canonical": {
+    "lam": 0.34323913781971316,
+    "ex": 0.6282146368035052,
+    "I": 15.70536592008763,
+    "M": 196.31707400109536,
+    "k": 6.224553763426187,
+    "ke": 4.447187634398331,
+    "alpha": 0.8180900109695672,
+    "r": 0.849205576990665
+  },
+  "polynomial": [
+    -0.3869,
+    0.9314649159312034,
+    -0.2808178515218694
+  ],
+  "threshold": 0.48681439977555974,
+  "core_errors": {
+    "lambda_W": 5.551115123125783e-17,
+    "I_g": -6.927791673660977e-14,
+    "M_g": -8.810729923425242e-13,
+    "k_agg": 0.0,
+    "k_eff": 0.0,
+    "r": -3.3306690738754696e-16
+  },
+  "root_error": -1.4142030324570953e-09,
+  "quadrature": {
+    "mean_cost": 0.17999999999999997,
+    "mean_x": 0.628214636803508
+  },
+  "max_type_optimization_error": 3.9239182125783145e-08,
+  "thresholds": {
+    "0": 0.6775503761902818,
+    "0.1": 0.604865577463956,
+    "0.35": 0.48681439977555974,
+    "0.43": 0.45968170676291936,
+    "0.49": 0.4415172866990443,
+    "0.5": 0.4386485754053862,
+    "1": 0.33387913575619343
+  },
+  "ablations": {
+    "war_off": 0.5869230681006166,
+    "recruitment_off": 0.5415649187868038,
+    "exotics_off": 0.4342569474130767,
+    "five_bands": 0.5106461608581073,
+    "zero_ecotone_five": 0.7149712711488213,
+    "WB": 0.47344041785895197
+  },
+  "invasion": {
+    "0": 0.6528899307547152,
+    "0.05": 0.6423701350794528,
+    "0.5": 0.5588245435047421,
+    "1": 0.48681439977555974
+  },
+  "adoption": {
+    "0.5": 0.8978580204569026,
+    "0.6": 0.26497272939505007,
+    "0.64": 0.06143273209788892
+  },
+  "war": {
+    "factor_gain": 0.1630474707822077,
+    "fitness_gain": 0.06594397399021834
+  },
+  "alternative_couplings": {
+    "additive": {
+      "True": {
+        "crossings": [],
+        "gap_at_0": 0.09675068915140574,
+        "gap_at_064": 0
+      },
+      "False": {
+        "crossings": [],
+        "gap_at_0": -0.8884709857254417,
+        "gap_at_064": -0.2985221674876847
+      }
+    },
+    "hazard": {
+      "True": {
+        "crossings": [],
+        "gap_at_0": 0.09675068915140574,
+        "gap_at_064": 0.05894846165058065
+      },
+      "False": {
+        "crossings": [
+          0.9576321304797007
+        ],
+        "gap_at_0": -0.8884709857254417,
+        "gap_at_064": -0.2352749866252814
+      }
+    }
+  },
+  "additive_zero_plateau_start": 0.27986152158528116,
+  "bernoulli_variance_examples": {
+    "20": {
+      "paper": 0.25,
+      "exact": 0.2375
+    },
+    "5": {
+      "paper": 0.25,
+      "exact": 0.2
+    },
+    "1": {
+      "paper": 4.050000000000001,
+      "exact": 0.0
+    },
+    "10": {
+      "paper": 0.4050000000000001,
+      "exact": 0.3645000000000001
+    }
+  },
+  "normalization_untransformed_ratio_T5": 0.6573347052748078,
+  "r_negative_example": -3.887357607149511,
+  "mortality": {
+    "exponential_bracket": 0.40760261273417275,
+    "linear_survival": 0.47642239297947697,
+    "per_event": 0.05535243480930066,
+    "annual_one_year_events": 0.005535243480930067
+  },
+  "demography": {
+    "continuous_additive_equilibrium": 25.0,
+    "sequential_equilibrium": 24.84264616695897,
+    "wrong_b_symbol_K": 31.479481641468684,
+    "derivative_at_25": 0.992
+  },
+  "price": {
+    "p_max_for_wa2_wi1": 0.4142135623730951,
+    "S_at_half": 0.16666666666666666,
+    "S_at_max": 0.17157287525380988
+  },
+  "exotic_secant": {
+    "slope": 0.04687499999999905,
+    "affine_fixed_point": 0.04665868852459017,
+    "quoted_quotient": 0.04667000975821317
+  },
+  "exotic_counterexample": {
+    "coefficient": -33.14297593425948,
+    "fixed_point": 0.02,
+    "F_at_02": 0.019999999999999997
+  },
+  "renewal": {
+    "t95": 36,
+    "half_life": 8.31295041412083,
+    "cumulative_ratio_75": 5.011563104785868,
+    "cumulative_ratio_50": 3.062837782369722,
+    "cumulative_ratio_700": 55.0,
+    "frontloaded_same_total_ratio": 477.30043563752383,
+    "backloaded_same_total_ratio": 0,
+    "episodic_correct_ratio": 3.0628452391353016,
+    "episodic_code_ratio": 4.0627854360534545,
+    "labor_total": 200.0,
+    "code_component_total": 249.22364195841106
+  },
+  "labor": {
+    "WB_linear": 240000.0,
+    "WB_alpha1": 76800.0,
+    "WB_alpha15": 43444.64063610148,
+    "WB_alpha2": 24576.000000000004,
+    "continuous_best_alpha": 1.4034519000980894,
+    "grid_log10_mean_alpha15": -0.05763052756835252
+  },
+  "independent_mc": {
+    "rubric": {
+      "probability": 0.84699,
+      "sigma_mean": 0.6014304545099096,
+      "threshold_mean": 0.44186180074237535
+    },
+    "flat": {
+      "probability": 0.68799,
+      "sigma_mean": 0.6014304545099096,
+      "threshold_mean": 0.5111302388284688
+    },
+    "mixture": {
+      "probability": 0.762235,
+      "sigma_mean": 0.6014304545099096,
+      "threshold_mean": 0.4788698643910512
+    }
+  },
+  "restructured": {
+    "marginal": 5.374358661638774e-06,
+    "using_defined_survival": 0.12525390872774192,
+    "using_code_buffering_benefit": 0.023037426810095758
+  },
+  "finite_positional_optimum_type": 0.96,
+  "regime_switch": {
+    "0.075": {
+      "1": {
+        "engaged_fraction": 0.8757761034497584,
+        "flips_century": 21.758464015223293,
+        "volume": 200882.01950489185
+      },
+      "2": {
+        "engaged_fraction": 0.7669837833736419,
+        "flips_century": 19.055542832304038,
+        "volume": 175927.67229511254
+      },
+      "3": {
+        "engaged_fraction": 0.6717060692121217,
+        "flips_century": 16.688389050795205,
+        "volume": 154073.25133159966
+      },
+      "5": {
+        "engaged_fraction": 0.5151876622793505,
+        "flips_century": 12.799723772590168,
+        "volume": 118171.68522298834
+      }
+    },
+    "0.1": {
+      "1": {
+        "engaged_fraction": 0.8066440760501772,
+        "flips_century": 31.19388212466663,
+        "volume": 185024.7915880855
+      },
+      "2": {
+        "engaged_fraction": 0.650674665426844,
+        "flips_century": 25.162360224869854,
+        "volume": 149249.15205694782
+      },
+      "3": {
+        "engaged_fraction": 0.5248628643024947,
+        "flips_century": 20.29706881483187,
+        "volume": 120390.94436224907
+      },
+      "5": {
+        "engaged_fraction": 0.3415149686250008,
+        "flips_century": 13.206788460236357,
+        "volume": 78335.3374433282
+      }
+    },
+    "0.125": {
+      "1": {
+        "engaged_fraction": 0.7556809799229128,
+        "flips_century": 36.92544730113181,
+        "volume": 173335.0804507981
+      },
+      "2": {
+        "engaged_fraction": 0.5710537434172538,
+        "flips_century": 27.903858200611165,
+        "volume": 130986.02345007604
+      },
+      "3": {
+        "engaged_fraction": 0.43153445241419797,
+        "flips_century": 21.08641490866785,
+        "volume": 98983.6465569591
+      },
+      "5": {
+        "engaged_fraction": 0.24642936446464253,
+        "flips_century": 12.041476168844166,
+        "volume": 56524.98190344186
+      }
+    },
+    "0.15": {
+      "1": {
+        "engaged_fraction": 0.718051848627202,
+        "flips_century": 40.49067826205196,
+        "volume": 164703.86083071312
+      },
+      "2": {
+        "engaged_fraction": 0.5155984573169421,
+        "flips_century": 29.07440637823567,
+        "volume": 118265.91174553095
+      },
+      "3": {
+        "engaged_fraction": 0.3702264254257638,
+        "flips_century": 20.876931247630633,
+        "volume": 84921.05655846001
+      },
+      "5": {
+        "engaged_fraction": 0.19088817380748974,
+        "flips_century": 10.76411354479022,
+        "volume": 43785.165755266775
+      }
+    },
+    "0.2": {
+      "1": {
+        "engaged_fraction": 0.6674192043385012,
+        "flips_century": 44.39416200373264,
+        "volume": 153089.9474143481
+      },
+      "2": {
+        "engaged_fraction": 0.445448394319838,
+        "flips_century": 29.62951628180576,
+        "volume": 102175.1708955072
+      },
+      "3": {
+        "engaged_fraction": 0.29730081291080923,
+        "flips_century": 19.775308181737465,
+        "volume": 68193.6712622298
+      },
+      "5": {
+        "engaged_fraction": 0.13243216974110256,
+        "flips_century": 8.808879276734912,
+        "volume": 30376.76136653515
+      }
+    }
+  },
+  "source_sha256": {
+    "docs/jamt/Manuscript.md": "5a2e26b176eb1084d3d75be1a69261b7b62dd0973ffb0fc7f9e0601666a9407a",
+    "docs/jamt/Manuscript.docx": "13148aebea7503c3db86833e8cd9c29f4a3acf04e824c499c49993f36bb5f573",
+    "docs/jamt/Supplemental.md": "9d471029b9a12bf1fdcda5160d3001a5ff8e26808189e39e99ffafb3542b2d0e"
+  }
+}

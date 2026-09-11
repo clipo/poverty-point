@@ -7,6 +7,8 @@ Steps:
 2. Convert via pandoc with reference template (proper equation rendering)
 3. Post-process with python-docx (formatting, image sizing, caption styling)
 """
+from pathlib import Path as _Path
+_REPO_ROOT = _Path(__file__).resolve().parents[1]  # repository root, machine-independent
 
 import os
 import re
@@ -20,7 +22,7 @@ from docx.oxml.ns import qn
 from docx.enum.text import WD_ALIGN_PARAGRAPH
 
 # Paths
-PROJECT_ROOT = Path('/Users/clipo/PycharmProjects/poverty-point')
+PROJECT_ROOT = _REPO_ROOT
 MANUSCRIPT_DIR = PROJECT_ROOT / 'docs' / 'manuscript'
 FIGURES_DIR = PROJECT_ROOT / 'figures'
 MD_SOURCE = MANUSCRIPT_DIR / 'Poverty_Point_JAS_Manuscript.md'

@@ -38,25 +38,21 @@ import sys
 import numpy as np
 from scipy.stats import spearmanr
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import site_inputs as si
+
 
 N_YEARS = 1000
 RNG_SEED = 42
 
-# Site access flags (from §S7.6 phenology figure)
-# (name, [HM, SFS, SA, FWA, WF], n_agg, observed_scale_ordinal)
-SITES = [
-    ('Poverty Point',    [1.0, 1.0, 1.0, 1.0, 1.0], 25, 3),
-    ('Lower Jackson',    [1.0, 0.5, 0.5, 0.5, 1.0],  1, 0),
-    ('Watson Brake',     [1.0, 0.5, 0.5, 0.5, 0.5],  8, 2),
-    ("Frenchman's Bend", [1.0, 0.5, 0.5, 0.0, 0.5],  5, 1),
-    ('Caney',            [1.0, 0.0, 0.5, 0.0, 0.5],  5, 2),
-    ('Insley',           [1.0, 0.5, 0.5, 0.0, 0.5],  6, 2),
-    ('Cowpen Slough',    [0.0, 1.0, 1.0, 0.5, 0.5],  3, 0),
-    ('J.W. Copes',       [1.0, 1.0, 1.0, 0.5, 0.5],  3, 0),
-    ('Jaketown',         [1.0, 1.0, 0.5, 0.5, 1.0],  8, 1),
-    ('Claiborne',        [0.0, 0.5, 0.5, 0.0, 1.0],  4, 1),
-    ('Cedarland',        [0.0, 0.5, 0.5, 0.0, 1.0],  4, 1),
-]
+# Per-site inputs from data/sites/table2_site_inputs.json via
+# scripts/analysis/site_inputs.py. The [HM, SFS, SA, FWA, WF] access flags are
+# the published §S16 / Figure 15 coding; the vectors formerly hardcoded here
+# gave Cowpen Slough and J.W. Copes the same flags, which contradicts both
+# Figure 15 as drawn and its caption's weighted sums. The ordinal monument-scale
+# codes are Table 2's published classes (audit A8).
+SITES = list(zip(si.site_order(), si.phenology_access(), si.n_agg(),
+                 si.ordinal_scale()))
 
 
 def build_correlated_shortfall(n_years: int, n_categories: int,
@@ -184,6 +180,7 @@ def main():
             },
             'n_years': N_YEARS,
             'rng_seed': RNG_SEED,
+            **si.provenance_block(),
         }, f, indent=2)
     print(f'\nWrote {out_file}')
 

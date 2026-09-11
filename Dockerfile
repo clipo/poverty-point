@@ -45,13 +45,6 @@ RUN pip install --no-cache-dir --upgrade pip && \
 # --- Project files ----------------------------------------------------------
 COPY . /opt/poverty-point
 
-# Compatibility shim: several scripts still reference the author's absolute path.
-# Symlink it onto the canonical /opt project root so they resolve unchanged.
-# (create_figure_13 is already path-relative; making the rest relative is a
-# tracked follow-up. Removing this line once that is done is harmless.)
-RUN mkdir -p /Users/clipo/PycharmProjects && \
-    ln -sfn /opt/poverty-point /Users/clipo/PycharmProjects/poverty-point
-
 ENV MPLBACKEND=Agg \
     PYTHONUNBUFFERED=1
 

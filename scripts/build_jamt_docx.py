@@ -11,6 +11,8 @@ Steps per file:
 2. Convert via pandoc with the reference template (equation rendering)
 3. Post-process with python-docx (fonts, heading styles, caption styling, image sizing)
 """
+from pathlib import Path as _Path
+_REPO_ROOT = _Path(__file__).resolve().parents[1]  # repository root, machine-independent
 
 import re
 import subprocess
@@ -21,7 +23,7 @@ from docx import Document
 from docx.shared import Pt, Inches, RGBColor
 from docx.oxml.ns import qn
 
-PROJECT_ROOT = Path('/Users/clipo/PycharmProjects/poverty-point')
+PROJECT_ROOT = _REPO_ROOT
 JAMT_DIR = PROJECT_ROOT / 'docs' / 'jamt'
 FIGURES_DIR = PROJECT_ROOT / 'figures'
 REFERENCE_TEMPLATE = JAMT_DIR / 'reference_template.docx'

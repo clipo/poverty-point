@@ -52,6 +52,8 @@
   ],
   "mean_offdiag_pearson": 0.3301466888324129,
   "mean_offdiag_spearman": 0.3550165595168518,
+  "n_drainages_in_aligned_record": 3,
+  "independence_null": "Binomial(3, 0.25)",
   "low_coincidence_observed": {
     "0": 0.5423728813559322,
     "1": 0.2542372881355932,
@@ -59,12 +61,19 @@
     "3": 0.1016949152542373
   },
   "low_coincidence_independent": {
-    "0": 0.31640625,
+    "0": 0.421875,
     "1": 0.421875,
-    "2": 0.2109375,
-    "3": 0.046875,
-    "4": 0.00390625
+    "2": 0.140625,
+    "3": 0.015625
   },
+  "low_coincidence_ratio_observed_over_independent": {
+    "0": 1.285624607658506,
+    "1": 0.6026365348399246,
+    "2": 0.7231638418079096,
+    "3": 6.508474576271187
+  },
+  "all_drainages_low_ratio": 6.508474576271187,
+  "superseded_null_note": "The published \u00a7S15 table used a hardcoded Binomial(4, 0.25) null against a three-gauge aligned record (audit A4), which reported the all-three-low ratio as 2.17x. Against the correct Binomial(3, 0.25) null it is 6.5x, so simultaneous shortfall across the three regimes occurs far more often than independence would produce, not less.",
   "pairwise_overlaps": [
     {
       "a": "Mississippi River at Vicksburg, MS",

@@ -70,3 +70,8 @@ data/lidar/**/*.tif
 data/lidar/**/*.tiff
 data/lidar/**/*.las
 data/lidar/**/*.laz
+
+# LiDAR working products (regenerable from scripts/lidar/*)
+data/lidar/**/*.aux.xml
+figures/lidar/*_hillshade.png
+figures/lidar/*_lrm.png

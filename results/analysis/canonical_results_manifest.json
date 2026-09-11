@@ -1,0 +1,1178 @@
+{
+  "generated_by": "scripts/analysis/build_results_manifest.py",
+  "git_head": "a8ec60fe2fd32a5e584fb9214f4f5751788a7e29",
+  "entries": {
+    "sigma_star_by_epsilon": {
+      "status": "ok",
+      "value": {
+        "0.0": 0.677550378670874,
+        "0.1": 0.6048655812944067,
+        "0.15": 0.5756494875092091,
+        "0.25": 0.5266799448333191,
+        "0.35": 0.48681440118976277,
+        "0.49": 0.44151728676513236
+      },
+      "source_file": "results/analysis/canonical_threshold_summary.json",
+      "source_key_or_method": "sigma_star_by_epsilon",
+      "axis": "regional"
+    },
+    "sigma_site_star_by_epsilon": {
+      "status": "ok",
+      "value": {
+        "0.0": 0.677550378670874,
+        "0.1": 0.544379023164966,
+        "0.15": 0.4893020643828277,
+        "0.25": 0.39500995862498933,
+        "0.35": 0.3164293607733458,
+        "0.49": 0.2251738162502175
+      },
+      "source_file": "results/analysis/canonical_threshold_summary.json",
+      "source_key_or_method": "sigma_site_star_by_epsilon",
+      "axis": "site"
+    },
+    "sigma_star_inv_by_phi": {
+      "status": "ok",
+      "value": {
+        "0.05": 0.6423701109780381,
+        "0.1": 0.6321015142656762,
+        "0.25": 0.6028021047776851,
+        "0.5": 0.5588245934853667,
+        "0.75": 0.5204020113653881,
+        "1.0": 0.48681440118976277
+      },
+      "source_file": "results/analysis/canonical_threshold_summary.json",
+      "source_key_or_method": "invasion_threshold_by_phi",
+      "axis": "regional"
+    },
+    "phi_star_by_sigma": {
+      "status": "ok",
+      "value": {
+        "0.45": null,
+        "0.5": 0.8978578006662107,
+        "0.55": 0.5544934841277303,
+        "0.6": 0.26497272939605115,
+        "0.64": 0.06143273512720024
+      },
+      "source_file": "results/analysis/canonical_threshold_summary.json",
+      "source_key_or_method": "critical_adoption_fraction_by_sigma",
+      "axis": "n/a"
+    },
+    "lambda_W_pp": {
+      "status": "ok",
+      "value": 0.3432391378197131,
+      "source_file": "results/analysis/canonical_threshold_summary.json",
+      "source_key_or_method": "pp_scenario_equilibrium.lambda_W",
+      "axis": "n/a"
+    },
+    "C_model_pp": {
+      "status": "ok",
+      "value": 0.17999999999999997,
+      "source_file": "results/analysis/canonical_threshold_summary.json",
+      "source_key_or_method": "pp_scenario_equilibrium.C_model",
+      "axis": "n/a"
+    },
+    "pp_equilibrium_M_g": {
+      "status": "ok",
+      "value": 196.31707400109624,
+      "source_file": "results/analysis/canonical_threshold_summary.json",
+      "source_key_or_method": "pp_scenario_equilibrium.M_g",
+      "axis": "n/a"
+    },
+    "pp_equilibrium_k_agg": {
+      "status": "ok",
+      "value": 6.224553763426187,
+      "source_file": "results/analysis/canonical_threshold_summary.json",
+      "source_key_or_method": "pp_scenario_equilibrium.k_agg",
+      "axis": "n/a"
+    },
+    "pp_equilibrium_k_eff": {
+      "status": "ok",
+      "value": 4.447187634398331,
+      "source_file": "results/analysis/canonical_threshold_summary.json",
+      "source_key_or_method": "pp_scenario_equilibrium.k_eff",
+      "axis": "n/a"
+    },
+    "pp_equilibrium_alpha_eff": {
+      "status": "ok",
+      "value": 0.8180900109695672,
+      "source_file": "results/analysis/canonical_threshold_summary.json",
+      "source_key_or_method": "pp_scenario_equilibrium.alpha_eff",
+      "axis": "n/a"
+    },
+    "pp_equilibrium_beta_eff": {
+      "status": "ok",
+      "value": 0.9852216748768474,
+      "source_file": "results/analysis/canonical_threshold_summary.json",
+      "source_key_or_method": "pp_scenario_equilibrium.beta_eff",
+      "axis": "n/a"
+    },
+    "pp_equilibrium_r": {
+      "status": "ok",
+      "value": 0.8492055769906653,
+      "source_file": "results/analysis/canonical_threshold_summary.json",
+      "source_key_or_method": "pp_scenario_equilibrium.r",
+      "axis": "n/a"
+    },
+    "sigma_star_w0_zero": {
+      "status": "ok",
+      "value": 0.5869230681006166,
+      "source_file": "computed",
+      "source_key_or_method": "critical_threshold(epsilon=0.35, n_agg=25, conf_params=ConflictParams(w0=0.0))['sigma_star']",
+      "axis": "regional"
+    },
+    "war_avoidance_advantage_pp": {
+      "status": "ok",
+      "value": 0.16304747078220774,
+      "source_file": "computed",
+      "source_key_or_method": "w0 * sigma * r, sigma=0.64, w0=ConflictParams().w0=0.30, r=equilibrium_state(0.64, n_bands=25)['r']",
+      "axis": "n/a"
+    },
+    "composite_vs_lambda_W": {
+      "status": "ok",
+      "value": {
+        "lambda_W": 0.3432391378197131,
+        "lambda_composite": 0.3432453632341431,
+        "relative_difference": 1.813725110009623e-05,
+        "converged": true,
+        "iterations": 3
+      },
+      "source_file": "computed",
+      "source_key_or_method": "composite_lambda_fixed_point(0.64); relative_difference = (lambda_composite - lambda_W) / lambda_W",
+      "axis": "n/a"
+    },
+    "pp_ratio_regional": {
+      "status": "ok",
+      "value": 1.3146694067304814,
+      "source_file": "results/analysis/axis_audit.json",
+      "source_key_or_method": "pp.ratio_regional",
+      "axis": "regional"
+    },
+    "wb_sigma_star_eps043_n8": {
+      "status": "ok",
+      "value": 0.4734404178547917,
+      "source_file": "results/analysis/axis_audit.json",
+      "source_key_or_method": "wb.sigma_star",
+      "axis": "regional"
+    },
+    "wb_sigma_site_star_eps043_n8": {
+      "status": "ok",
+      "value": 0.2698610381772313,
+      "source_file": "results/analysis/axis_audit.json",
+      "source_key_or_method": "wb.sigma_site_star",
+      "axis": "site"
+    },
+    "wb_ratio_regional": {
+      "status": "ok",
+      "value": 1.1828309938923656,
+      "source_file": "results/analysis/axis_audit.json",
+      "source_key_or_method": "wb.ratio_regional",
+      "axis": "regional"
+    },
+    "abm_crossover_regional_signal": {
+      "status": "ok",
+      "value": 0.4740692857327312,
+      "source_file": "results/ablation/phase_transition_sweep.json",
+      "source_key_or_method": "crossover(mean(mean_sigma_regional_signal[t]), mean(dominance_signal[t]))",
+      "axis": "regional"
+    },
+    "abm_crossover_site_signal": {
+      "status": "ok",
+      "value": 0.3081450357262753,
+      "source_file": "results/ablation/phase_transition_sweep.json",
+      "source_key_or_method": "regional crossover on realized mean_sigma_regional \u00d7 (1 - epsilon)",
+      "axis": "site"
+    },
+    "abm_crossover_site_nominal_signal": {
+      "status": "ok",
+      "value": 0.31775507608833875,
+      "source_file": "results/ablation/phase_transition_sweep.json",
+      "source_key_or_method": "DIAGNOSTIC ONLY: crossover(sigma_site_targets, mean(dominance_signal[t])); interpolates against the nominal sweep target rather than realized regional sigma * (1-eps); prefer abm_crossover_site_signal",
+      "axis": "site"
+    },
+    "abm_saturation_dominance_signal": {
+      "status": "ok",
+      "value": 0.7897333333333332,
+      "source_file": "results/ablation/phase_transition_sweep.json",
+      "source_key_or_method": "mean(dominance_signal[0.55])",
+      "axis": "site"
+    },
+    "abm_crossover_regional_random": {
+      "status": "ok",
+      "value": 0.4934307762483057,
+      "source_file": "results/ablation/phase_transition_sweep.json",
+      "source_key_or_method": "crossover(mean(mean_sigma_regional_random[t]), mean(dominance_random[t]))",
+      "axis": "regional"
+    },
+    "abm_crossover_site_random": {
+      "status": "ok",
+      "value": 0.3207300045613987,
+      "source_file": "results/ablation/phase_transition_sweep.json",
+      "source_key_or_method": "regional crossover on realized mean_sigma_regional \u00d7 (1 - epsilon)",
+      "axis": "site"
+    },
+    "abm_crossover_site_nominal_random": {
+      "status": "ok",
+      "value": 0.329546887966805,
+      "source_file": "results/ablation/phase_transition_sweep.json",
+      "source_key_or_method": "DIAGNOSTIC ONLY: crossover(sigma_site_targets, mean(dominance_random[t])); interpolates against the nominal sweep target rather than realized regional sigma * (1-eps); prefer abm_crossover_site_random",
+      "axis": "site"
+    },
+    "abm_saturation_dominance_random": {
+      "status": "ok",
+      "value": 0.7845866666666665,
+      "source_file": "results/ablation/phase_transition_sweep.json",
+      "source_key_or_method": "mean(dominance_random[0.55])",
+      "axis": "site"
+    },
+    "abm_sigma_star_regional_reference": {
+      "status": "ok",
+      "value": 0.48681440118976277,
+      "source_file": "results/ablation/phase_transition_sweep.json",
+      "source_key_or_method": "sigma_star_regional",
+      "axis": "regional"
+    },
+    "abm_memory_probe": {
+      "status": "ok",
+      "value": {
+        "crossover_regional_memory_off": 0.48754865981104173,
+        "crossover_site_memory_off": 0.31690662887717713,
+        "crossover_regional_memory_on": 0.4740692857327312,
+        "crossover_site_memory_on": 0.3081450357262753,
+        "sigma_star_regional": 0.48681440118976277,
+        "sigma_site_star": 0.3164293607733458,
+        "shift_vs_memory_on": 0.013479374078310513,
+        "shift_site_vs_memory_on": 0.008761593150901859,
+        "shift_vs_analytical": 0.0007342586212789604,
+        "shift_site_vs_analytical": 0.0004772681038313076,
+        "crossover_regional_ci95": [
+          0.4856959156969847,
+          0.4894109118534561
+        ],
+        "crossover_site_ci95": [
+          0.3157023452030401,
+          0.3181170927047465
+        ],
+        "shift_regional_ci95": [
+          0.010985562180467293,
+          0.015858415021274413
+        ],
+        "p_shift_le_0": 0.0,
+        "n_replicates_memory_off": 10,
+        "n_replicates_memory_on": 20,
+        "note": "bootstrap (full_series_all_cells_resampled): 20000 resamples, seed 20260902; every one of the ten cells is resampled and the crossover is located by scanning the whole resampled series (not a fixed bracket pair; see Ruling P2-9, task-9-review.md Re-review 1); memory-off n=10 reps/cell vs memory-on n=20 reps/cell (M4) -- the memory-off crossover's bootstrap sd (0.00095) is about 1.2x the memory-on sweep's (0.00081), so the shift's CI is dominated by the smaller-n probe, not by any real effect. Crossings were counted in all 20000 resamples of both series: every one crossed zero exactly once, so nothing was excluded and no first-crossing choice was needed."
+      },
+      "source_file": "results/ablation/memory_probe.json",
+      "source_key_or_method": "crossover(mean(mean_sigma_regional[t]), mean(dominance[t])) recomputed from memory_probe.json's raw per-cell arrays; CI/shift fields read verbatim from memory_probe.json's bootstrap_crossover_shift() output; comparators are abm_crossover_regional_signal/abm_crossover_site_signal (memory-on, computed above in this same build()) and sigma_star_regional/sigma_site_star",
+      "axis": "regional"
+    },
+    "ablation_shift_abs": {
+      "status": "ok",
+      "value": -0.16607553009864878,
+      "source_file": "results/sensitivity/near_threshold_ablation.json",
+      "source_key_or_method": "threshold_shift",
+      "axis": "regional"
+    },
+    "ablation_sigma_star_full": {
+      "status": "ok",
+      "value": 0.48681440118976277,
+      "source_file": "results/sensitivity/near_threshold_ablation.json",
+      "source_key_or_method": "sigma_star_full",
+      "axis": "regional"
+    },
+    "ablation_sigma_star_nostock": {
+      "status": "ok",
+      "value": 0.6528899312884116,
+      "source_file": "results/sensitivity/near_threshold_ablation.json",
+      "source_key_or_method": "sigma_star_nostock",
+      "axis": "regional"
+    },
+    "ablation_shift_pct": {
+      "status": "ok",
+      "value": -34.114752910506375,
+      "source_file": "results/sensitivity/restructured_saturation_test.json",
+      "source_key_or_method": "rows[0].threshold_shift_pct",
+      "axis": "regional"
+    },
+    "phase_space_boundary_by_epsilon": {
+      "status": "ok",
+      "value": {
+        "0.05": 0.6148013046010413,
+        "0.1": 0.5860969079231013,
+        "0.15000000000000002": 0.5547446143775234,
+        "0.2": 0.5351453908190166,
+        "0.25": 0.5123138243162794,
+        "0.3": 0.49204122954376084,
+        "0.35000000000000003": 0.47482621588901835,
+        "0.4": 0.4581323215698664,
+        "0.45": 0.4423029355948999,
+        "0.5": 0.43017494842604237
+      },
+      "source_file": "results/analysis/phase_space_replicated.json",
+      "source_key_or_method": "axis_convention.phase_space_boundary_by_epsilon(results): per-epsilon crossover of mean(dominance) against the realized regional sigma of each target_sigma column (mean of mean_sigma_regional over all epsilon rows and replicates), identical to Figure 9's plotted boundary",
+      "axis": "regional"
+    },
+    "phase_space_fine_boundary_by_epsilon": {
+      "status": "ok",
+      "value": {
+        "0.05": 0.6191984719401671,
+        "0.1": 0.5863970765688586,
+        "0.15000000000000002": 0.5621023647105805,
+        "0.2": 0.5334936032658888,
+        "0.25": 0.5083437681607967,
+        "0.3": 0.4931780939357107,
+        "0.35000000000000003": 0.4782919044224555,
+        "0.4": 0.45953125173584974,
+        "0.45": 0.44395361256335414,
+        "0.5": 0.4306769152503946
+      },
+      "source_file": "results/analysis/phase_space_fine.json",
+      "source_key_or_method": "axis_convention.phase_space_boundary_by_epsilon(results): per-epsilon crossover of dominance against the realized regional sigma of each target_sigma column (single replicate per cell)",
+      "axis": "regional"
+    },
+    "fig8_ensemble_summary": {
+      "status": "ok",
+      "value": {
+        "n_reps": 5,
+        "dominance_median_postburn": 0.48,
+        "dominance_p10_postburn": 0.32,
+        "dominance_p90_postburn": 0.64,
+        "dominance_median_final_year": 0.48,
+        "dominance_p10_final_year": 0.376,
+        "dominance_p90_final_year": 0.5760000000000001,
+        "monument_median_final_year": 10557.380263439674,
+        "monument_p10_final_year": 10351.62059140094,
+        "monument_p90_final_year": 11073.180359513364,
+        "agg_size_median_final_year": 37.0,
+        "agg_size_p10_final_year": 34.4,
+        "agg_size_p90_final_year": 39.4,
+        "dominance_min_postburn": 0.08,
+        "monument_final_year_min": 10301.88406224544,
+        "monument_final_year_max": 11230.860328428078,
+        "agg_size_final_year_min": 34.0,
+        "agg_size_final_year_max": 41.0,
+        "epsilon_applied": 0.35
+      },
+      "source_file": "results/analysis/figure_8_ensemble.json",
+      "source_key_or_method": "median/10th/90th percentile across reps of results[*].dominance, .monument, .agg_size at year>=100 (post-burn) and at the final year; dominance_min_postburn = min single replicate-year at year>=100; monument/agg_size _final_year_min/_max = min-to-max across reps at the final year, matching the Figure 8 script's printout",
+      "axis": "n/a"
+    },
+    "factorial_main_effects": {
+      "status": "ok",
+      "value": {
+        "S": {
+          "mean_dominance_on": -0.08404999999999999,
+          "mean_dominance_off": 0.05200833333333335,
+          "main_effect": -0.13605833333333334,
+          "meaning": "monument stock: off -> agg.C_signal = 0.0 (no recruitment beyond k_0, no deterrence; also removes signaling cost)"
+        },
+        "C": {
+          "mean_dominance_on": 0.06357499999999999,
+          "mean_dominance_off": -0.09561666666666663,
+          "main_effect": 0.15919166666666662,
+          "meaning": "war avoidance: off -> conf.w0 = 0.0"
+        },
+        "X": {
+          "mean_dominance_on": 0.050058333333333344,
+          "mean_dominance_off": -0.08209999999999998,
+          "main_effect": 0.13215833333333332,
+          "meaning": "network buffering: off -> net.k_max = 0.0"
+        },
+        "E": {
+          "mean_dominance_on": 0.3637166666666667,
+          "mean_dominance_off": -0.3957583333333333,
+          "main_effect": 0.759475,
+          "meaning": "ecotone buffering: off -> epsilon = 0.0"
+        }
+      },
+      "source_file": "results/ablation/factorial_channel_ablation.json",
+      "source_key_or_method": "mean(dominance | channel on) - mean(dominance | channel off), averaged over the other three channels (full 2^4 design)",
+      "axis": "n/a"
+    },
+    "price_S_by_scenario": {
+      "status": "ok",
+      "value": {
+        "low_sigma": {
+          "sigma_target": 0.2,
+          "mean_sigma_regional": 0.18395342190114303,
+          "mean_S_person": 4.8287842711754986e-05,
+          "sd_S_person": 6.873480507673151e-05,
+          "mean_T_person": -0.0024313252927079605,
+          "median_cum_S_person": 0.004483180310846607,
+          "mean_selection_post_burn": -0.020210905062766384,
+          "sd_selection_post_burn": 0.0011824804003594486,
+          "n_reps": 5
+        },
+        "near_threshold": {
+          "sigma_target": 0.487,
+          "mean_sigma_regional": 0.47290211581211417,
+          "mean_S_person": 0.00048094925811599754,
+          "sd_S_person": 0.0003355283147374328,
+          "mean_T_person": -0.00028088286196919723,
+          "median_cum_S_person": 0.049407232568479675,
+          "mean_selection_post_burn": 0.018669512581579593,
+          "sd_selection_post_burn": 0.0014885138488372359,
+          "n_reps": 5
+        },
+        "pp_scenario": {
+          "sigma_target": 0.64,
+          "mean_sigma_regional": 0.6269889237349597,
+          "mean_S_person": 0.00046006714052893244,
+          "sd_S_person": 0.0003540161719708734,
+          "mean_T_person": 0.00011603799401302673,
+          "median_cum_S_person": 0.04826412761683555,
+          "mean_selection_post_burn": 0.06300865637514992,
+          "sd_selection_post_burn": 0.0017615231980792085,
+          "n_reps": 5
+        }
+      },
+      "source_file": "results/analysis/price_decomposition.json",
+      "source_key_or_method": "mean over reps of scenarios[name].reps[*].mean_selection_post_burn",
+      "axis": "n/a"
+    },
+    "oat_top_swings": {
+      "status": "ok",
+      "value": {
+        "baseline_sigma_star": 0.48681440118976277,
+        "baseline_sigma_site_star": 0.3164293607733458,
+        "top_four": [
+          {
+            "param": "C_signal (labor anchor; lambda_W follows)",
+            "low_label": "-50%",
+            "low_sigma_star": 0.3879970652618673,
+            "low_sigma_site_star": 0.25219809242021374,
+            "high_label": "+50%",
+            "high_sigma_star": 0.5807723454553794,
+            "high_sigma_site_star": 0.37750202454599663,
+            "delta_low": -0.09881733592789549,
+            "delta_high": 0.0939579442656166,
+            "swing": 0.1927752801935121
+          },
+          {
+            "param": "epsilon (ecotone advantage)",
+            "low_label": "0.10",
+            "low_sigma_star": 0.6048655812944067,
+            "low_sigma_site_star": 0.544379023164966,
+            "high_label": "0.50",
+            "high_sigma_star": 0.43864857738581076,
+            "high_sigma_site_star": 0.21932428869290538,
+            "delta_low": 0.11805118010464394,
+            "delta_high": -0.04816582380395201,
+            "swing": 0.16621700390859595
+          },
+          {
+            "param": "C_opportunity (opportunity cost)",
+            "low_label": "-50%",
+            "low_sigma_star": 0.4192552857833159,
+            "low_sigma_site_star": 0.27251593575915534,
+            "high_label": "+50%",
+            "high_sigma_star": 0.5514307474722054,
+            "high_sigma_site_star": 0.35842998585693353,
+            "delta_low": -0.06755911540644688,
+            "delta_high": 0.06461634628244267,
+            "swing": 0.13217546168888955
+          },
+          {
+            "param": "w0 (war-cost scale)",
+            "low_label": "-50%",
+            "low_sigma_star": 0.5374591502958151,
+            "low_sigma_site_star": 0.34934844769227985,
+            "high_label": "+50%",
+            "high_sigma_star": 0.4381464477427192,
+            "high_sigma_site_star": 0.2847951910327675,
+            "delta_low": 0.05064474910605238,
+            "delta_high": -0.048667953447043555,
+            "swing": 0.09931270255309593
+          }
+        ]
+      },
+      "source_file": "results/sensitivity/oat_sigma_star.json",
+      "source_key_or_method": "rows sorted by swing descending, top 4",
+      "axis": "regional"
+    },
+    "morris_top": {
+      "status": "ok",
+      "value": {
+        "C_signal": {
+          "mu": 0.030141586952462517,
+          "mu_star": 0.15742111156999683,
+          "sigma": 0.16299019323301886,
+          "n_finite": 10,
+          "n_total": 10
+        },
+        "C_opportunity": {
+          "mu": 0.01903141591976005,
+          "mu_star": 0.10729836464447202,
+          "sigma": 0.11161728951766571,
+          "n_finite": 10,
+          "n_total": 10
+        },
+        "w0": {
+          "mu": 0.05347370738153216,
+          "mu_star": 0.09246954649920651,
+          "sigma": 0.07983544439507924,
+          "n_finite": 10,
+          "n_total": 10
+        }
+      },
+      "source_file": "results/analysis/morris_sa_sigma_star.json",
+      "source_key_or_method": "summary items sorted by mu_star descending, top 3",
+      "axis": "regional"
+    },
+    "coupling_thresholds": {
+      "status": "ok",
+      "value": {
+        "multiplicative": 0.48681439977555924,
+        "additive": null,
+        "hazard": 0.9576321304796865,
+        "substitution": "aggregator shortfall factor only; W_ind keeps the canonical (1 - beta sigma)(1 - w0 sigma) form",
+        "notes": {
+          "additive": "no strict sign change of W_agg - W_ind on [0.05, 1.5]; the difference is negative below sigma = 1.0150 and identically zero above it because both fitness functions are floored at zero there"
+        }
+      },
+      "source_file": "results/sensitivity/coupling_sensitivity.json",
+      "source_key_or_method": "multiplicative / additive / hazard sigma_star",
+      "axis": "regional"
+    },
+    "threshold_posterior_by_prior": {
+      "status": "ok",
+      "value": {
+        "rubric": {
+          "P_above_threshold_regional": 0.848325,
+          "gap_regional_mean": 0.15955538311412165,
+          "gap_regional_ci95": [
+            -0.08139245966136861,
+            0.49556574146611093
+          ],
+          "gap_site_mean": 0.08155103384231231,
+          "gap_site_ci95": [
+            -0.04158631478539441,
+            0.2527809047720065
+          ]
+        },
+        "flat": {
+          "P_above_threshold_regional": 0.689225,
+          "gap_regional_mean": 0.09110647762910339,
+          "gap_regional_ci95": [
+            -0.17490464729970556,
+            0.4358294149430357
+          ],
+          "gap_site_mean": 0.058496177911715644,
+          "gap_site_ci95": [
+            -0.14370991030680197,
+            0.2952301117970224
+          ]
+        },
+        "gis_mixture": {
+          "P_above_threshold_regional": 0.7642,
+          "gap_regional_mean": 0.1225434046664876,
+          "gap_regional_ci95": [
+            -0.14039056531480934,
+            0.4650065787127512
+          ],
+          "gap_site_mean": 0.07017007090243298,
+          "gap_site_ci95": [
+            -0.10560580467595664,
+            0.27717511124254957
+          ]
+        }
+      },
+      "source_file": "results/bayesian/threshold_posterior.json",
+      "source_key_or_method": "{prior}.P_above_threshold (regional), {prior}.gap_regional, {prior}.gap_site",
+      "axis": "both"
+    },
+    "joint_parameter_uncertainty": {
+      "status": "ok",
+      "value": {
+        "P_baseline_sigma_epsilon_only": 0.861,
+        "P_joint_with_5_parameters": 0.846,
+        "gap_regional": {
+          "mean": 0.1677616708852623,
+          "q025": -0.10369293596783259,
+          "q975": 0.5213510345755147,
+          "p_above": 0.846
+        },
+        "gap_site": {
+          "mean": 0.08540483937022611,
+          "q025": -0.053027685515440924,
+          "q975": 0.26456079418005124,
+          "p_above": 0.846
+        }
+      },
+      "source_file": "results/bayesian/joint_parameter_uncertainty.json",
+      "source_key_or_method": "P_baseline_sigma_epsilon_only, P_joint_with_5_parameters, gap_regional_sigma_minus_sigma_star, gap_site_sigma_site_minus_sigma_site_star",
+      "axis": "both"
+    },
+    "wb_regime_fraction_range": {
+      "status": "ok",
+      "value": {
+        "min": 0.1346285714285714,
+        "max": 0.8757714285714284,
+        "n_cells": 20,
+        "sd_persistence_grid": [
+          "sd_0.075_persist_1",
+          "sd_0.075_persist_2",
+          "sd_0.075_persist_3",
+          "sd_0.075_persist_5",
+          "sd_0.100_persist_1",
+          "sd_0.100_persist_2",
+          "sd_0.100_persist_3",
+          "sd_0.100_persist_5",
+          "sd_0.125_persist_1",
+          "sd_0.125_persist_2",
+          "sd_0.125_persist_3",
+          "sd_0.125_persist_5",
+          "sd_0.150_persist_1",
+          "sd_0.150_persist_2",
+          "sd_0.150_persist_3",
+          "sd_0.150_persist_5",
+          "sd_0.200_persist_1",
+          "sd_0.200_persist_2",
+          "sd_0.200_persist_3",
+          "sd_0.200_persist_5"
+        ]
+      },
+      "source_file": "results/sensitivity/regime_switching_wb.json",
+      "source_key_or_method": "min/max of sweep[*].fraction_above_mean across the sd x min_persistence grid",
+      "axis": "regional"
+    },
+    "wb_regime_overpred_factor_range": {
+      "status": "ok",
+      "value": {
+        "min": 0.8224727853832633,
+        "max": 5.350262270281789
+      },
+      "source_file": "results/sensitivity/regime_switching_wb.json",
+      "source_key_or_method": "min/max of sweep[*].overpred_factor_mean across the sd x min_persistence grid",
+      "axis": "n/a"
+    },
+    "wb_per_event_scaling_closure": {
+      "status": "ok",
+      "value": {
+        "best_alpha": 1.5,
+        "mean_log_overpred_at_best_alpha": -0.05763052756835256,
+        "N_AGG_REF": 25
+      },
+      "source_file": "results/sensitivity/per_event_labor_scaling.json",
+      "source_key_or_method": "best_alpha = alpha minimizing |mean_log_overpred| across the sweep",
+      "axis": "n/a"
+    },
+    "renovation_ratio": {
+      "status": "ok",
+      "value": {
+        "pp": {
+          "cumulative_R": 5.011563104785884,
+          "maintenance_share": 0.8336539128726957
+        },
+        "wb_continuous": {
+          "cumulative_R": 54.999999999999794,
+          "maintenance_share": 0.9821428571428571
+        },
+        "wb_episodic": {
+          "cumulative_R": 3.0628379540366972,
+          "maintenance_share": 0.7538666293578276
+        }
+      },
+      "source_file": "results/sensitivity/renovation_ratio.json",
+      "source_key_or_method": "{scenario}.trajectory.cumulative_R, {scenario}.trajectory.maintenance_share",
+      "axis": "n/a"
+    },
+    "renovation_steady_stock": {
+      "status": "ok",
+      "value": 196.31707400109624,
+      "source_file": "results/sensitivity/renovation_ratio.json",
+      "source_key_or_method": "PP_scenario.M_g_steady_state (= I_g / delta)",
+      "axis": "n/a"
+    },
+    "renovation_I_g": {
+      "status": "ok",
+      "value": 15.705365920087699,
+      "source_file": "results/sensitivity/renovation_ratio.json",
+      "source_key_or_method": "PP_scenario.I_g_per_year",
+      "axis": "n/a"
+    },
+    "renovation_years_to_95pct": {
+      "status": "ok",
+      "value": 36,
+      "source_file": "results/sensitivity/renovation_ratio.json",
+      "source_key_or_method": "first index t in PP_scenario.trajectory.M_g_series where M_g_series[t] >= 0.95 * M_g_steady_state (analytic check: ln(0.05)/ln(1-delta) = 35.93 yr continuous)",
+      "axis": "n/a"
+    },
+    "renovation_maintenance_share_75yr": {
+      "status": "ok",
+      "value": 0.8336539128726957,
+      "source_file": "results/sensitivity/renovation_ratio.json",
+      "source_key_or_method": "PP_scenario.trajectory.maintenance_share (cumulative_maintenance_units / cumulative_total_units over T_years=75)",
+      "axis": "n/a"
+    },
+    "renovation_ratio_75yr": {
+      "status": "ok",
+      "value": 5.011563104785884,
+      "source_file": "results/sensitivity/renovation_ratio.json",
+      "source_key_or_method": "PP_scenario.trajectory.cumulative_R (cumulative_maintenance_units / cumulative_new_units over T_years=75)",
+      "axis": "n/a"
+    },
+    "renovation_wb_summary": {
+      "status": "ok",
+      "value": {
+        "continuous_cumulative_R": 54.999999999999794,
+        "continuous_maintenance_share": 0.9821428571428571,
+        "episodic_cumulative_R": 3.0628379540366972,
+        "episodic_maintenance_share": 0.7538666293578276,
+        "episodic_active_year_count": 200,
+        "episodic_total_T_years": 800
+      },
+      "source_file": "results/sensitivity/renovation_ratio.json",
+      "source_key_or_method": "WB_scenario_continuous.trajectory.{cumulative_R,maintenance_share}; WB_scenario_episodic.trajectory.{cumulative_R,maintenance_share,active_year_count,total_T_years} (4 x 50yr episodes, 200yr gaps)",
+      "axis": "n/a"
+    },
+    "calibration_scaling_factor_m3_per_unit": {
+      "status": "ok",
+      "value": 178.62118788040337,
+      "source_file": "results/calibration_replicates/calibration_replicates.json",
+      "source_key_or_method": "scaling_factor_m3_per_unit",
+      "axis": "n/a"
+    },
+    "calibration_exotic_totals": {
+      "status": "ok",
+      "value": {
+        "pp_exotics_total_mean": 6137.75,
+        "pp_exotics_total_sd": 70.83733882232288,
+        "pp_monument_units_mean": 4198.829987079505,
+        "pp_monument_units_sd": 178.92008372479182,
+        "n_replicates": 8,
+        "epsilon_applied": 0.35,
+        "archaeological_volume_m3": 750000,
+        "archaeological_exotics": 3116
+      },
+      "source_file": "results/calibration_replicates/calibration_replicates.json",
+      "source_key_or_method": "pp_exotics_total_mean, pp_exotics_total_sd, pp_monument_units_mean, sd over rows.poverty_point[*].monument_units, n_replicates, epsilon_applied, archaeological_volume_m3, archaeological_exotics",
+      "axis": "n/a"
+    },
+    "calibration_exotics_by_material": {
+      "status": "ok",
+      "value": {
+        "copper": {
+          "mean": 53.625,
+          "sd": 2.9246489410818914
+        },
+        "crystal_quartz": {
+          "mean": 1827.625,
+          "sd": 45.3933207799184
+        },
+        "galena": {
+          "mean": 352.5,
+          "sd": 19.97140813405862
+        },
+        "novaculite": {
+          "mean": 3664.0,
+          "sd": 45.13471897711181
+        },
+        "steatite": {
+          "mean": 240.0,
+          "sd": 15.362291495737216
+        }
+      },
+      "source_file": "results/calibration_replicates/calibration_replicates.json",
+      "source_key_or_method": "mean/sd across rows.poverty_point[*].exotics_by_material[material]",
+      "axis": "n/a"
+    },
+    "abm_bistability_test": {
+      "status": "ok",
+      "value": {
+        "0.45": {
+          "mean_final_adoption_by_phi0": {
+            "0.1": 0.39357333333333333,
+            "0.3": 0.3954933333333333,
+            "0.5": 0.39536,
+            "0.7": 0.39370666666666665,
+            "0.9": 0.39946666666666664
+          },
+          "dependence_range": 0.005893333333333306,
+          "mean_field_phi_star": null,
+          "mean_realized_sigma_regional": 0.4351231774156635,
+          "mean_field_phi_star_at_realized_sigma": null
+        },
+        "0.47": {
+          "mean_final_adoption_by_phi0": {
+            "0.1": 0.45144,
+            "0.3": 0.4520799999999999,
+            "0.5": 0.44960000000000006,
+            "0.7": 0.45413333333333333,
+            "0.9": 0.4431466666666667
+          },
+          "dependence_range": 0.010986666666666645,
+          "mean_field_phi_star": null,
+          "mean_realized_sigma_regional": 0.45548298962278977,
+          "mean_field_phi_star_at_realized_sigma": null
+        },
+        "0.49": {
+          "mean_final_adoption_by_phi0": {
+            "0.1": 0.50512,
+            "0.3": 0.5040266666666666,
+            "0.5": 0.49944,
+            "0.7": 0.49629333333333336,
+            "0.9": 0.4994666666666667
+          },
+          "dependence_range": 0.00882666666666665,
+          "mean_field_phi_star": 0.9748143393352882,
+          "mean_realized_sigma_regional": 0.47506203335050823,
+          "mean_field_phi_star_at_realized_sigma": null
+        },
+        "0.5": {
+          "mean_final_adoption_by_phi0": {
+            "0.1": 0.5291466666666667,
+            "0.3": 0.5290666666666668,
+            "0.5": 0.5270933333333334,
+            "0.7": 0.5203733333333334,
+            "0.9": 0.5326133333333333
+          },
+          "dependence_range": 0.012239999999999918,
+          "mean_field_phi_star": 0.8978578006662107,
+          "mean_realized_sigma_regional": 0.4863183231374577,
+          "mean_field_phi_star_at_realized_sigma": null
+        },
+        "0.55": {
+          "mean_final_adoption_by_phi0": {
+            "0.1": 0.6274933333333333,
+            "0.3": 0.628,
+            "0.5": 0.62232,
+            "0.7": 0.62512,
+            "0.9": 0.6221599999999999
+          },
+          "dependence_range": 0.005840000000000067,
+          "mean_field_phi_star": 0.5544934841277303,
+          "mean_realized_sigma_regional": 0.5362841578676352,
+          "mean_field_phi_star_at_realized_sigma": 0.6425255927644146
+        }
+      },
+      "source_file": "results/ablation/initial_adoption_experiment.json",
+      "source_key_or_method": "summary_by_sigma.{sigma}.mean_final_adoption_by_phi0, .dependence_range, .mean_field_phi_star, .mean_realized_sigma_regional, .mean_field_phi_star_at_realized_sigma",
+      "axis": "regional"
+    },
+    "sigma_star_eps_zero": {
+      "status": "ok",
+      "value": 0.677550378670874,
+      "source_file": "computed",
+      "source_key_or_method": "critical_threshold(epsilon=0.0, n_agg=25)['sigma_star']",
+      "axis": "regional"
+    },
+    "sigma_star_no_network": {
+      "status": "ok",
+      "value": 0.5415649222234576,
+      "source_file": "computed",
+      "source_key_or_method": "critical_threshold(epsilon=0.35, n_agg=25, net_params=NetworkParams(k_max=0.0))['sigma_star']",
+      "axis": "regional"
+    },
+    "channel_removal_effects": {
+      "status": "ok",
+      "value": {
+        "sigma_star_canonical": 0.48681440118976277,
+        "ecotone_delta": 0.1907359774811112,
+        "war_avoidance_delta": 0.1001086669108538,
+        "network_recruitment_delta": 0.05475052103369488
+      },
+      "source_file": "computed",
+      "source_key_or_method": "delta = channel-removed sigma_star - critical_threshold(epsilon=0.35, n_agg=25)['sigma_star']; ecotone removes epsilon (set to 0), war avoidance removes ConflictParams(w0=0.0) (see sigma_star_w0_zero above), network recruitment removes NetworkParams(k_max=0.0)",
+      "axis": "regional"
+    },
+    "sigma_star_n5": {
+      "status": "ok",
+      "value": 0.5106461613619133,
+      "source_file": "computed",
+      "source_key_or_method": "critical_threshold(epsilon=0.35, n_agg=5)['sigma_star']",
+      "axis": "regional"
+    },
+    "sigma_star_eps0_n5": {
+      "status": "ok",
+      "value": 0.7149712711448118,
+      "source_file": "computed",
+      "source_key_or_method": "critical_threshold(epsilon=0.0, n_agg=5)['sigma_star']",
+      "axis": "regional"
+    },
+    "bistable_band_upper": {
+      "status": "ok",
+      "value": {
+        "sigma_star": 0.48681440118976277,
+        "bistable_band_upper_phi_0.001": 0.6526770818935548,
+        "bistable_band_upper_phi_0.02": 0.648651941347299
+      },
+      "source_file": "computed",
+      "source_key_or_method": "invasion_threshold(phi, epsilon=0.35, n_agg=25) at phi=0.001 (upper edge, phi -> 0 limit) and phi=0.02; the bistable band is [sigma_star, bistable_band_upper]: below sigma_star aggregation cannot persist even at phi=1; between sigma_star and the band upper edge aggregation is stable once phi is high enough but cannot invade from near-zero adoption; above the band upper edge aggregation invades from any phi > 0",
+      "axis": "regional"
+    },
+    "sigma_star_xi_X_invariance": {
+      "status": "ok",
+      "value": {
+        "sigma_star_by_xi_X": {
+          "0.0": 0.48681440118976277,
+          "0.25": 0.48681440118976277,
+          "0.5": 0.48681440118976277
+        },
+        "lambda_X_at_equilibrium_by_xi_X": {
+          "0.0": 5.3723104592293055e-06,
+          "0.25": 0.023028647099609372,
+          "0.5": 0.04605192188875952
+        },
+        "note": "sigma_star is identical across xi_X in {0, 0.25, 0.5}; xi_X only rescales lambda_X (which grows with xi_X but remains negligible relative to lambda_W at equilibrium), so it does not shift the fitness-advantage root"
+      },
+      "source_file": "results/sensitivity/restructured_saturation_test.json",
+      "source_key_or_method": "rows[*].xi_X, rows[*].sigma_star, rows[*].lambda_X_at_equilibrium",
+      "axis": "regional"
+    },
+    "phase_space_monument_max_cell": {
+      "status": "ok",
+      "value": {
+        "epsilon": 0.5,
+        "plotted_regional_sigma": 0.7878945160847334,
+        "cell_realized_regional_sigma": 0.7876741341521761,
+        "target_sigma": 0.7954545454545454,
+        "mean_monument": 8114.493054931311,
+        "n_replicates": 5
+      },
+      "source_file": "results/analysis/phase_space_replicated.json",
+      "source_key_or_method": "argmax over (epsilon, target_sigma) cells of mean(results[*].monument_level); plotted_regional_sigma = mean(mean_sigma_regional) over the whole target_sigma column, the coordinate create_figure_09_phase_space_replicated.py plots the cell at; cell_realized_regional_sigma is the same mean restricted to this epsilon row",
+      "axis": "regional"
+    },
+    "s16_test_a_rho": {
+      "status": "ok",
+      "value": {
+        "rho_static_vs_scale": 0.6181674021645308,
+        "p_static_vs_scale": 0.04265179256452414,
+        "rho_phenology_adjusted_vs_scale": -0.04826587280883124,
+        "p_phenology_adjusted_vs_scale": 0.8879318197571042,
+        "n_sites": 11,
+        "sigma_regional": 0.64,
+        "n_agg": 25
+      },
+      "source_file": "results/phenology/phenology_epsilon_test.json",
+      "source_key_or_method": "spearman.eps_static_vs_scale.{rho,p,n}, spearman.eps_phen_vs_scale.{rho,p}",
+      "axis": "n/a"
+    },
+    "s17_3_pp_n": {
+      "status": "ok",
+      "value": 50,
+      "source_file": "results/sensitivity/regional_band_allocation.json",
+      "source_key_or_method": "sites[site='Poverty Point'].endogenized_n_agg",
+      "axis": "n/a"
+    },
+    "s17_3_jaketown_n": {
+      "status": "ok",
+      "value": 0,
+      "source_file": "results/sensitivity/regional_band_allocation.json",
+      "source_key_or_method": "sites[site='Jaketown'].endogenized_n_agg",
+      "axis": "n/a"
+    },
+    "s17_3_rho_scale": {
+      "status": "ok",
+      "value": 0.5380275868489703,
+      "source_file": "results/sensitivity/regional_band_allocation.json",
+      "source_key_or_method": "spearman.endog_vs_observed_scale.rho",
+      "axis": "n/a"
+    },
+    "s17_3_rho_lit_nagg": {
+      "status": "ok",
+      "value": 0.5046083923495819,
+      "source_file": "results/sensitivity/regional_band_allocation.json",
+      "source_key_or_method": "spearman.endog_vs_literature_nagg.rho",
+      "axis": "n/a"
+    },
+    "s17_3_rho_scale_sweep_range": {
+      "status": "ok",
+      "value": {
+        "rho_min": -0.2176428750330035,
+        "rho_median": 0.5380275868489703,
+        "rho_max": 0.5380275868489703,
+        "n_cells": 20
+      },
+      "source_file": "results/sensitivity/regional_band_allocation_sensitivity.json",
+      "source_key_or_method": "summary.{rho_min,rho_median,rho_max,n_cells} over the n_agg_threshold x network_bonus sweep",
+      "axis": "n/a"
+    },
+    "reference_travel_distance_km": {
+      "status": "ok",
+      "value": {
+        "value_km": 100.0,
+        "basis": "Rounded median great-circle distance from Poverty Point to the other ten Table 2 monument sites (data/site_coordinates.csv). The mean is pulled up by the two Gulf coastal sites, Claiborne and Cedarland, both about 320 km away, so the median is the reference and the mean is reported alongside it.",
+        "median_km": 91.38277373095673,
+        "mean_km": 121.92121140977974,
+        "n_sites": 10,
+        "per_site_km": {
+          "Lower Jackson": 2.93,
+          "Copes": 11.54,
+          "Insley": 28.32,
+          "Frenchman's Bend": 59.58,
+          "Watson Brake": 74.14,
+          "Jaketown": 108.63,
+          "Caney": 140.0,
+          "Cowpen Slough": 153.64,
+          "Cedarland": 319.89,
+          "Claiborne": 320.55
+        }
+      },
+      "source_file": "data/site_coordinates.csv",
+      "source_key_or_method": "great-circle distance from Poverty Point to each other Table 2 site; median rounded to 100 km is the analytical reference",
+      "axis": "n/a"
+    },
+    "sigma_star_at_193km": {
+      "status": "ok",
+      "value": {
+        "sigma_star": 0.5272227444612794,
+        "sigma_site_star": 0.3426947838998316,
+        "sigma_star_at_reference_distance": 0.48681440118976277,
+        "shift_from_reference": 0.0404083432715166,
+        "sigma_star_without_C_exotic": 0.4760918831965702,
+        "note": "Sensitivity of the maintenance threshold to the travel distance, at the ABM's pre-rescale mean band-to-site distance of about 193 km (audit finding A2). sigma_star_without_C_exotic is the same quantity on the pre-R4 monument-only cost, which is the 0.476 the audit reported."
+      },
+      "source_file": "computed",
+      "source_key_or_method": "critical_threshold(epsilon=0.35, n_agg=25, travel_distance=193.0)",
+      "axis": "regional"
+    },
+    "c_exotic_guard_coverage": {
+      "status": "ok",
+      "value": {
+        "expected_C_exotic": 0.0469,
+        "field": "C_exotic_applied",
+        "checked_inputs": {
+          "phase_transition_sweep": 0.0469,
+          "memory_probe": 0.0469,
+          "figure_8_ensemble": 0.0469,
+          "calibration_replicates": 0.0469,
+          "initial_adoption_experiment": 0.0469,
+          "price_decomposition": 0.0469,
+          "factorial_channel_ablation": 0.0469,
+          "phase_space_replicated": 0.0469,
+          "phase_space_fine": 0.0469
+        },
+        "pending_inputs": {},
+        "absent_inputs": {},
+        "note": "every ABM input's recorded C_exotic_applied must equal AggregationParams.C_exotic exactly; the build aborts on any mismatch. Coverage is complete when pending_inputs is empty."
+      },
+      "source_file": "computed",
+      "source_key_or_method": "audit_c_exotic_applied(): every ABM input's 'C_exotic_applied' held equal to AggregationParams.C_exotic",
+      "axis": "n/a"
+    },
+    "travel_distance_guard_coverage": {
+      "status": "ok",
+      "value": {
+        "reference_km": 100.0,
+        "tolerance_km": 5.0,
+        "field": "mean_travel_distance_km",
+        "checked_inputs": {
+          "phase_transition_sweep": {
+            "mean": 100.02458279908134,
+            "min": 100.02458279908134,
+            "max": 100.02458279908134,
+            "n_rows_with_field": 1,
+            "n_rows_missing_field": 0,
+            "scope": "top level"
+          },
+          "memory_probe": {
+            "mean": 100.02458279908136,
+            "min": 100.02458279908136,
+            "max": 100.02458279908136,
+            "n_rows_with_field": 1,
+            "n_rows_missing_field": 0,
+            "scope": "top level"
+          },
+          "figure_8_ensemble": {
+            "mean": 100.02458279908136,
+            "min": 100.02458279908136,
+            "max": 100.02458279908136,
+            "n_rows_with_field": 1,
+            "n_rows_missing_field": 0,
+            "scope": "top level"
+          },
+          "calibration_replicates": {
+            "mean": 100.02458279908134,
+            "min": 100.02458279908133,
+            "max": 100.02458279908136,
+            "n_rows_with_field": 32,
+            "n_rows_missing_field": 0,
+            "scope": "per replicate of rows"
+          },
+          "initial_adoption_experiment": {
+            "mean": 100.02458279908134,
+            "min": 100.02458279908134,
+            "max": 100.02458279908134,
+            "n_rows_with_field": 1,
+            "n_rows_missing_field": 0,
+            "scope": "top level"
+          },
+          "price_decomposition": {
+            "mean": 100.02458279908134,
+            "min": 100.02458279908134,
+            "max": 100.02458279908134,
+            "n_rows_with_field": 1,
+            "n_rows_missing_field": 0,
+            "scope": "top level"
+          },
+          "factorial_channel_ablation": {
+            "mean": 100.02458279908136,
+            "min": 100.02458279908133,
+            "max": 100.02458279908136,
+            "n_rows_with_field": 128,
+            "n_rows_missing_field": 0,
+            "scope": "per row of results"
+          },
+          "phase_space_replicated": {
+            "mean": 100.02458279908136,
+            "min": 100.02458279908132,
+            "max": 100.02458279908136,
+            "n_rows_with_field": 600,
+            "n_rows_missing_field": 0,
+            "scope": "per row of results"
+          },
+          "phase_space_fine": {
+            "mean": 100.02458279908136,
+            "min": 100.02458279908134,
+            "max": 100.02458279908134,
+            "n_rows_with_field": 120,
+            "n_rows_missing_field": 0,
+            "scope": "per row of results"
+          }
+        },
+        "pending_inputs": {},
+        "absent_inputs": {},
+        "note": "checked_inputs recorded a realized mean band-to-site distance within tolerance of the reference on every row and would have aborted the build otherwise; the check is on the furthest row, not the mean over rows. pending_inputs either predate the ruling-R1 rerun and carry no such field, or carry it on only some rows; neither is yet enforced. The guard becomes complete when pending_inputs is empty."
+      },
+      "source_file": "computed",
+      "source_key_or_method": "audit_travel_distance(): every ABM input's 'mean_travel_distance_km' held within 5 km of the 100 km reference",
+      "axis": "n/a"
+    },
+    "epsilon_guard_coverage": {
+      "status": "ok",
+      "value": {
+        "required_epsilon_applied": 0.35,
+        "guarded_inputs": {
+          "phase_transition_sweep": 0.35,
+          "memory_probe": 0.35,
+          "figure_8_ensemble": 0.35,
+          "calibration_replicates": 0.35,
+          "initial_adoption_experiment": 0.35,
+          "price_decomposition": 0.35
+        },
+        "unguarded_inputs": {
+          "factorial_channel_ablation": {
+            "source_file": "results/ablation/factorial_channel_ablation.json",
+            "git_head": "8c2af92231147ae09f4f964341bf58b22842ee60",
+            "reason": "carries epsilon_base rather than a single applied epsilon; the ablation varies channels, not epsilon"
+          },
+          "phase_space_replicated": {
+            "source_file": "results/analysis/phase_space_replicated.json",
+            "git_head": "14586d42408dc9ca158a37290ac1874cf65c3afc",
+            "reason": "sweeps epsilon across the grid; per-row 'epsilon' is the applied value for that cell"
+          },
+          "phase_space_fine": {
+            "source_file": "results/analysis/phase_space_fine.json",
+            "git_head": "a8ec60fe2fd32a5e584fb9214f4f5751788a7e29",
+            "reason": "sweeps epsilon across the grid; per-row 'epsilon' is the applied value for that cell"
+          }
+        },
+        "note": "guarded_inputs were checked by require_epsilon_applied and aborted the build on any mismatch. unguarded_inputs are exempt for the per-input reason recorded beside each, not because they lack the field: since the remediation rerun all three carry an epsilon per row, the factorial 0.35 and 0.0 for its ecotone-off cells and the two grids one value per cell. A single top-level epsilon_applied is what they do not have, and it is what this guard checks. Any input that gains one is checked here automatically."
+      },
+      "source_file": "computed",
+      "source_key_or_method": "require_epsilon_applied() results for the guarded inputs, plus the inputs that predate the epsilon_applied field and the reason each cannot be checked",
+      "axis": "n/a"
+    }
+  }
+}

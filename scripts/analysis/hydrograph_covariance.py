@@ -37,6 +37,7 @@ from io import StringIO
 
 import numpy as np
 import pandas as pd
+from scipy.special import comb
 from scipy.stats import pearsonr, spearmanr
 
 try:
@@ -257,26 +258,38 @@ def main():
         pct = count / len(lows) * 100
         print(f'  {int(n_low)} drainages low: {int(count)} months ({pct:.1f}%)')
 
-    # Independence prediction: under independent drainages with q=0.25 each,
-    # P(0 low) = 0.75^4 = 0.316; P(all 4 low) = 0.25^4 = 0.0039.
-    # Compare with observed.
+    # Independence prediction: Binomial(n_drainages, 0.25), where n_drainages is
+    # the number of gauges actually in the aligned record.
+    #
+    # Audit A4. This was hardcoded as Binomial(4, 0.25) while the aligned record
+    # carries three gauges, so the published null was computed for four
+    # drainages and applied to three. The correct null makes simultaneous
+    # shortfall across all three regimes far rarer under independence, which
+    # reverses the force of the §S15 reading: the observed co-incidence rate is
+    # a large multiple of the independent rate, not a small one.
+    n_drainages = len(cols)
     n_total = len(lows)
     p_observed = coincidence_dist / n_total
     p_indep = pd.Series({
-        0: 0.75**4,
-        1: 4 * 0.25 * 0.75**3,
-        2: 6 * 0.25**2 * 0.75**2,
-        3: 4 * 0.25**3 * 0.75,
-        4: 0.25**4,
+        k: float(comb(n_drainages, k)) * 0.25 ** k * 0.75 ** (n_drainages - k)
+        for k in range(n_drainages + 1)
     })
     print()
-    print('Observed vs independent-drainage prediction:')
+    print(f'Observed vs independent-drainage prediction '
+          f'(Binomial({n_drainages}, 0.25) over {n_total} aligned months):')
     print(f'  {"n_low":>6s} {"observed":>10s} {"independent":>14s} {"ratio":>8s}')
-    for k in range(5):
+    ratios = {}
+    for k in range(n_drainages + 1):
         obs = float(p_observed.get(k, 0))
         ind = float(p_indep[k])
         ratio = obs / ind if ind > 0 else float('inf')
+        ratios[k] = ratio
         print(f'  {k:6d} {obs:10.3f} {ind:14.3f} {ratio:8.2f}')
+    print()
+    print(f'  All {n_drainages} drainages simultaneously in the bottom quartile occurs '
+          f'{ratios[n_drainages]:.2f}x')
+    print(f'  the rate independence would produce. The superseded Binomial(4, 0.25) '
+          f'null gave 2.17x.')
 
     out_path = out_dir / 'four_drainage_covariance.json'
     with open(out_path, 'w') as f:
@@ -289,8 +302,20 @@ def main():
             'spearman_matrix': spearman_matrix.tolist(),
             'mean_offdiag_pearson': float(np.mean(off_diag_pearson)),
             'mean_offdiag_spearman': float(np.mean(off_diag_spearman)),
+            'n_drainages_in_aligned_record': int(n_drainages),
+            'independence_null': f'Binomial({n_drainages}, 0.25)',
             'low_coincidence_observed': {int(k): float(v) for k, v in p_observed.items()},
-            'low_coincidence_independent': {int(k): float(p_indep[k]) for k in range(5)},
+            'low_coincidence_independent': {int(k): float(p_indep[k])
+                                            for k in range(n_drainages + 1)},
+            'low_coincidence_ratio_observed_over_independent': {
+                int(k): float(v) for k, v in ratios.items()},
+            'all_drainages_low_ratio': float(ratios[n_drainages]),
+            'superseded_null_note': (
+                'The published §S15 table used a hardcoded Binomial(4, 0.25) null against '
+                'a three-gauge aligned record (audit A4), which reported the '
+                'all-three-low ratio as 2.17x. Against the correct Binomial(3, 0.25) null '
+                'it is 6.5x, so simultaneous shortfall across the three regimes occurs '
+                'far more often than independence would produce, not less.'),
             'pairwise_overlaps': pairwise_overlaps,
         }, f, indent=2)
     print(f'\nWrote {out_path}')

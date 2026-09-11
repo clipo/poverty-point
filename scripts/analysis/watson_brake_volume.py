@@ -49,6 +49,8 @@ Outputs (JSON): results/sensitivity/watson_brake_lidar_volume.json
 """
 
 from __future__ import annotations
+from pathlib import Path as _Path
+_REPO_ROOT = _Path(__file__).resolve().parents[2]  # repository root, machine-independent
 
 import json
 from pathlib import Path
@@ -59,7 +61,7 @@ from rasterio.mask import mask as rio_mask
 from shapely.geometry import shape, mapping, Polygon
 
 
-PROJECT_ROOT = Path("/Users/clipo/PycharmProjects/poverty-point")
+PROJECT_ROOT = _REPO_ROOT
 DEM_PATH = PROJECT_ROOT / "data" / "lidar" / "watson_brake" / "watsonbrake_tile.tif"
 POLY_PATH = PROJECT_ROOT / "data" / "lidar" / "watson_brake" / "wb_polygon.geojson"
 OUT_PATH = PROJECT_ROOT / "results" / "sensitivity" / "watson_brake_lidar_volume.json"

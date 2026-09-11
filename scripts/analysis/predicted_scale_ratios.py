@@ -33,22 +33,34 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'src'))
 from poverty_point.parameters import SimulationParameters, critical_threshold
 from poverty_point.signaling_core import critical_threshold as full_ct
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import site_inputs as si
 
-# Site parameters (per Table 1 and §5.1)
+
+# Per-site inputs come from data/sites/table2_site_inputs.json via
+# scripts/analysis/site_inputs.py. Static epsilon is Table 2's published value
+# (coastal pair 0.40, not the superseded 0.30; audit A5), the phenology peak
+# count is derived from the §S16 access flags, and the ordinal monument-scale
+# codes are Table 2's published classes (audit A8).
+#
+# Per-site regional sigma: Late Archaic PP-period sites at 0.64, Middle Archaic
+# sites at 0.56 (§4.5).
+SIGMA_REGIONAL = {
+    'Poverty Point': 0.64, 'Lower Jackson': 0.56, 'Watson Brake': 0.56,
+    'Caney': 0.56, "Frenchman's Bend": 0.56, 'Insley': 0.56,
+    'J.W. Copes': 0.64, 'Cowpen Slough': 0.64, 'Jaketown': 0.64,
+    'Claiborne': 0.64, 'Cedarland': 0.64,
+}
+
 # (name, eps_static, eps_phen_peaks, n_agg, sigma_regional, observed_scale_ordinal,
-#  observed_volume_m3 (rough estimate or None))
+#  observed_volume_m3, volume_method). The volume comes from
+# data/sites/monument_volumes.json under ruling R5 and is None where the site
+# is UNVERIFIED; the superseded column in table2_site_inputs.json is not used.
 SITES = [
-    ('Poverty Point',    0.49, 5, 25, 0.64, 3, 750000),  # very large
-    ('Lower Jackson',    0.48, 2, 1, 0.56, 0, 1000),  # minimal: single mound
-    ('Watson Brake',     0.43, 1, 8, 0.56, 2, 27065),  # 27,065 m^3 per-mound LiDAR (§5.1)
-    ('Caney',            0.43, 1, 5, 0.56, 2, 5000),  # mid (estimated)
-    ("Frenchman's Bend", 0.43, 1, 5, 0.56, 1, 2000),  # small (estimated)
-    ('Insley',           0.43, 1, 6, 0.56, 2, 14000),  # mid: 2x WB per Sassaman 2005
-    ('J.W. Copes',       0.42, 2, 3, 0.64, 0, 500),  # minimal
-    ('Cowpen Slough',    0.42, 2, 3, 0.64, 0, 500),  # minimal
-    ('Jaketown',         0.40, 3, 8, 0.64, 1, 5000),  # small (1 PP-period mound)
-    ('Claiborne',        0.40, 1, 4, 0.64, 1, 3000),  # shell ring (rough estimate)
-    ('Cedarland',        0.40, 1, 4, 0.64, 1, 1000),  # smaller paired
+    (name, eps, peaks, n, SIGMA_REGIONAL[name], scale, vol, meth)
+    for name, eps, peaks, n, scale, vol, meth in zip(
+        si.site_order(), si.epsilon_static(), si.phenology_peak_count(),
+        si.n_agg(), si.ordinal_scale(), si.observed_volume_m3(), si.volume_method())
 ]
 
 EPS_MIN_PHEN = 0.10
@@ -65,7 +77,14 @@ def main():
     params = SimulationParameters()
 
     # First pass: compute PP equilibrium to set the global m^3-per-M_g calibration
-    pp_static = full_ct(epsilon=0.49, n_agg=25,
+    # Poverty Point's static epsilon from data/sites/table2_site_inputs.json
+    # rather than a literal. Numerically identical, epsilon_static() returning
+    # Table 2's published 0.49, but the literal was a single-source-of-truth
+    # deviation in a script feeding a manifest key (final-branch-review minor
+    # 18). M_g is epsilon-independent under the canonical form, so nothing here
+    # moves either way.
+    pp_eps = si.epsilon_static(['Poverty Point'])[0]
+    pp_static = full_ct(epsilon=pp_eps, n_agg=25,
                         sig_params=params.signaling, net_params=params.network,
                         conf_params=params.conflict, agg_params=params.aggregation)
     M_g_PP = pp_static['M_g']
@@ -75,7 +94,7 @@ def main():
     print()
 
     rows = []
-    for name, eps_static, peaks, n_agg, sigma, scale, obs_vol in SITES:
+    for name, eps_static, peaks, n_agg, sigma, scale, obs_vol, vol_method in SITES:
         eps_phen = phen_eps(peaks)
 
         # Equilibrium with static eps
@@ -116,8 +135,11 @@ def main():
             'predicted_volume_phen_m3': pred_vol_phen,
             'observed_scale_ordinal': scale,
             'observed_volume_m3': obs_vol,
-            'log_overpred_static': np.log10(pred_vol_static / obs_vol) if obs_vol > 0 else np.nan,
-            'log_overpred_phen': np.log10(pred_vol_phen / obs_vol) if obs_vol > 0 else np.nan,
+            'volume_method': vol_method,
+            'log_overpred_static': (np.log10(pred_vol_static / obs_vol)
+                                    if obs_vol else np.nan),
+            'log_overpred_phen': (np.log10(pred_vol_phen / obs_vol)
+                                  if obs_vol else np.nan),
         })
 
     print(f'{"Site":22s} {"n_agg":>6s} {"eps_st":>7s} {"M_g_st":>7s} '
@@ -125,27 +147,46 @@ def main():
     print('-' * 95)
     for r in rows:
         log_str = f'{r["log_overpred_static"]:+.2f}' if not np.isnan(r["log_overpred_static"]) else '  N/A'
+        obs = r["observed_volume_m3"]
+        obs_str = 'UNVERIF' if obs is None else f'{obs:,.0f}'
         print(f'{r["name"]:22s} {r["n_agg"]:6d} {r["eps_static"]:7.3f} '
               f'{r["M_g_static"]:7.2f} {r["predicted_volume_static_m3"]:12,.0f} '
-              f'{r["observed_volume_m3"]:8,d} {log_str:>10s} {r["observed_scale_ordinal"]:6d}')
+              f'{obs_str:>8s} {log_str:>10s} {r["observed_scale_ordinal"]:6d}')
 
-    # Spearman: predicted volume (static) vs observed scale ordinal
+    # The ordinal correlation runs over all eleven sites: Table 2 publishes a
+    # monument class for every one of them. The volume correlation runs over
+    # the six with a volume under ruling R5. The five UNVERIFIED sites are
+    # dropped and named rather than zero-filled, which would have asserted an
+    # absence of earthwork that nobody has observed.
     pred_static = [r['predicted_volume_static_m3'] for r in rows]
     pred_phen = [r['predicted_volume_phen_m3'] for r in rows]
     obs_scale = [r['observed_scale_ordinal'] for r in rows]
-    obs_vol = [r['observed_volume_m3'] for r in rows]
+
+    vol_rows = [r for r in rows if r['observed_volume_m3'] is not None]
+    dropped = [r['name'] for r in rows if r['observed_volume_m3'] is None]
+    v_pred_static = [r['predicted_volume_static_m3'] for r in vol_rows]
+    v_pred_phen = [r['predicted_volume_phen_m3'] for r in vol_rows]
+    v_obs = [r['observed_volume_m3'] for r in vol_rows]
 
     rho_pv_os, p_pv_os = spearmanr(pred_static, obs_scale)
     rho_pp_os, p_pp_os = spearmanr(pred_phen, obs_scale)
-    rho_pv_ov, p_pv_ov = spearmanr(pred_static, obs_vol)
-    rho_pp_ov, p_pp_ov = spearmanr(pred_phen, obs_vol)
+    rho_pv_ov, p_pv_ov = spearmanr(v_pred_static, v_obs)
+    rho_pp_ov, p_pp_ov = spearmanr(v_pred_phen, v_obs)
 
     print()
     print('Spearman correlations:')
-    print(f'  Pred static volume   vs observed ordinal scale: rho = {rho_pv_os:+.3f}, p = {p_pv_os:.3f}')
-    print(f'  Pred phenology volume vs observed ordinal scale: rho = {rho_pp_os:+.3f}, p = {p_pp_os:.3f}')
-    print(f'  Pred static volume   vs observed m3:              rho = {rho_pv_ov:+.3f}, p = {p_pv_ov:.3f}')
-    print(f'  Pred phenology volume vs observed m3:             rho = {rho_pp_ov:+.3f}, p = {p_pp_ov:.3f}')
+    print(f'  Pred static volume    vs observed ordinal scale (n = {len(rows)}): '
+          f'rho = {rho_pv_os:+.3f}, p = {p_pv_os:.3f}')
+    print(f'  Pred phenology volume vs observed ordinal scale (n = {len(rows)}): '
+          f'rho = {rho_pp_os:+.3f}, p = {p_pp_os:.3f}')
+    print(f'  Pred static volume    vs observed m3 (n = {len(vol_rows)}): '
+          f'rho = {rho_pv_ov:+.3f}, p = {p_pv_ov:.3f}')
+    print(f'  Pred phenology volume vs observed m3 (n = {len(vol_rows)}): '
+          f'rho = {rho_pp_ov:+.3f}, p = {p_pp_ov:.3f}')
+    print(f'  Volume correlations exclude {len(dropped)} UNVERIFIED site(s): '
+          f'{", ".join(dropped)}')
+    print('  Ruling R10 withdrew the volume correlation as an empirical claim; '
+          'it is computed here for the record only.')
 
     out_dir = Path('results/sensitivity')
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -156,11 +197,36 @@ def main():
             'PP_calibration_M_g': M_g_PP,
             'PP_calibration_volume_m3': 750000.0,
             'm3_per_M_g_unit': m3_per_Mg,
+            **si.provenance_block(),
+            'volume_source': {
+                'file': 'data/sites/monument_volumes.json',
+                'ruling': 'R5 (blind-audit remediation); Task 4 rebuilt these '
+                          'from 1 m USGS 3DEP LiDAR and published sources',
+                'sites_with_volume': [r['name'] for r in vol_rows],
+                'sites_unverified_excluded': dropped,
+                'note': 'The five excluded sites have no verified volume. They '
+                        'are dropped from the volume correlations rather than '
+                        'zero-filled: a zero would assert an absence of '
+                        'earthwork that nobody has observed. J.W. Copes and '
+                        'Cowpen Slough do carry a real 0.0, which Table 2 also '
+                        'records, because their absence of earthwork is an '
+                        'observation.',
+            },
             'spearman': {
-                'pred_static_vs_ordinal': {'rho': float(rho_pv_os), 'p': float(p_pv_os)},
-                'pred_phen_vs_ordinal': {'rho': float(rho_pp_os), 'p': float(p_pp_os)},
-                'pred_static_vs_volume': {'rho': float(rho_pv_ov), 'p': float(p_pv_ov)},
-                'pred_phen_vs_volume': {'rho': float(rho_pp_ov), 'p': float(p_pp_ov)},
+                'pred_static_vs_ordinal': {
+                    'rho': float(rho_pv_os), 'p': float(p_pv_os), 'n': len(rows)},
+                'pred_phen_vs_ordinal': {
+                    'rho': float(rho_pp_os), 'p': float(p_pp_os), 'n': len(rows)},
+                'pred_static_vs_volume': {
+                    'rho': float(rho_pv_ov), 'p': float(p_pv_ov), 'n': len(vol_rows),
+                    'withdrawn': True,
+                    'why': 'ruling R10 withdrew the predicted-versus-observed '
+                           'volume correlation as an empirical claim; retained '
+                           'here for the record and not to be cited'},
+                'pred_phen_vs_volume': {
+                    'rho': float(rho_pp_ov), 'p': float(p_pp_ov), 'n': len(vol_rows),
+                    'withdrawn': True,
+                    'why': 'as above'},
             },
         }, f, indent=2)
     print(f'\nWrote {out_file}')

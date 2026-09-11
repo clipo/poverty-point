@@ -36,21 +36,22 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'src'))
 from poverty_point.parameters import SimulationParameters
 from poverty_point.signaling_core import critical_threshold as full_ct
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import site_inputs as si
 
-# 11 candidate sites. (name, lon, lat, eps_water_route, observed_scale)
-# Coords from data/sites/late_archaic_sites.csv.
+
+# 11 candidate sites: (name, lon, lat, eps_water_route, observed_scale).
+# Coordinates from data/sites/late_archaic_sites.csv; water-route epsilon from
+# results/sensitivity/water_route_epsilon.json; ordinal monument scale from
+# Table 2's published classes. All three come through
+# scripts/analysis/site_inputs.py rather than being retyped here. The block this
+# replaces carried coordinates that did not match the CSV it cited, the
+# superseded coastal epsilon, and the superseded ordinal codes (audit A5, A8).
 SITES = [
-    ('Poverty Point',    -91.4074, 32.6366, 0.154, 3),
-    ('Lower Jackson',    -91.4108, 32.6105, 0.145, 0),
-    ('Watson Brake',     -92.1311, 32.3684, 0.115, 2),
-    ('Frenchman\'s Bend',-92.1100, 32.5530, 0.115, 1),
-    ('Caney',            -92.0004, 31.4822, 0.070, 2),
-    ('Insley',           -91.4791, 32.3893, 0.083, 2),
-    ('Cowpen Slough',    -91.9346, 31.3293, 0.068, 0),
-    ('J.W. Copes',       -91.3894, 32.5339, 0.068, 0),
-    ('Jaketown',         -90.4872, 33.2349, 0.151, 1),
-    ('Claiborne',        -89.5758, 30.2141, 0.050, 1),
-    ('Cedarland',        -89.5804, 30.2186, 0.050, 1),
+    (name, lon, lat, eps, scale)
+    for name, (lon, lat), eps, scale in zip(
+        si.site_order(), si.coordinates(), si.epsilon_water_route(),
+        si.ordinal_scale())
 ]
 
 # Regional band pool: 50 bands distributed across the LMV interior +

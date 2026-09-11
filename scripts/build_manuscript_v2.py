@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """Build v2.0 docx files (main paper and supplemental)."""
+from pathlib import Path as _Path
+_REPO_ROOT = _Path(__file__).resolve().parents[1]  # repository root, machine-independent
 import subprocess
 from pathlib import Path
 
-V2_DIR = Path('/Users/clipo/PycharmProjects/poverty-point/docs/manuscript_v2.0')
-TEMPLATE = Path('/Users/clipo/PycharmProjects/poverty-point/docs/jamt/reference_template.docx')
+V2_DIR = (_REPO_ROOT / 'docs/manuscript_v2.0')
+TEMPLATE = (_REPO_ROOT / 'docs/jamt/reference_template.docx')
 
 
 def build(md_path: Path, docx_path: Path, resource_dir: Path):

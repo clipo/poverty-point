@@ -1,0 +1,313 @@
+{
+  "generated_by": "scripts/analysis/s13_weight_perturbation.py",
+  "audit_finding_addressed": "A6",
+  "n_draws": 20000,
+  "rng_seed": 20260903,
+  "perturbation": "independent U[-0.2, +0.2] on each of five zone-access weights at each of eleven sites",
+  "ranking_criterion": "sites ranked by epsilon = (H / ln 5) * 0.5 computed from the perturbed weights, highest first",
+  "criteria_definitions": {
+    "A_poverty_point_ranks_first": "Poverty Point holds rank 1",
+    "B_both_coastal_in_bottom_two": "Claiborne and Cedarland both in positions 10 and 11",
+    "C_at_least_one_coastal_ranks_last": "Claiborne or Cedarland holds rank 11",
+    "D_both_coastal_in_bottom_three": "Claiborne and Cedarland both in positions 9 to 11",
+    "E_full_rank_order_preserved": "the perturbed order equals the unperturbed order"
+  },
+  "reported_in_manuscript": {
+    "poverty_point_ranks_first": 0.87,
+    "coastal_pair_last": 0.93,
+    "full_rank_order_preserved": 0.04,
+    "n_draws": 1000,
+    "note": "no script or result file produced these before this one"
+  },
+  "blocks": [
+    {
+      "coding": "Table 2 published coding (coastal upland 0.5)",
+      "n_draws": 20000,
+      "clip_at_one": true,
+      "criteria": {
+        "A_poverty_point_ranks_first": 0.8743,
+        "B_both_coastal_in_bottom_two": 0.2107,
+        "C_at_least_one_coastal_ranks_last": 0.62315,
+        "D_both_coastal_in_bottom_three": 0.38675,
+        "E_full_rank_order_preserved": 0.0
+      },
+      "per_site": {
+        "Poverty Point": {
+          "unperturbed_epsilon": 0.49119439089781064,
+          "unperturbed_rank": 1,
+          "mean_rank": 1.1259000000000001,
+          "p_rank_first": 0.8743,
+          "p_rank_last": 0.0
+        },
+        "Lower Jackson": {
+          "unperturbed_epsilon": 0.4800863608847778,
+          "unperturbed_rank": 2,
+          "mean_rank": 2.1121499999999997,
+          "p_rank_first": 0.12535,
+          "p_rank_last": 0.0
+        },
+        "Watson Brake": {
+          "unperturbed_epsilon": 0.4299856736258023,
+          "unperturbed_rank": 3,
+          "mean_rank": 5.5825,
+          "p_rank_first": 0.0,
+          "p_rank_last": 0.0017
+        },
+        "Frenchman's Bend": {
+          "unperturbed_epsilon": 0.4277557331285931,
+          "unperturbed_rank": 4,
+          "mean_rank": 6.00845,
+          "p_rank_first": 0.0,
+          "p_rank_last": 0.00805
+        },
+        "Caney": {
+          "unperturbed_epsilon": 0.4274880622688731,
+          "unperturbed_rank": 5,
+          "mean_rank": 6.0367,
+          "p_rank_first": 0.0,
+          "p_rank_last": 0.006
+        },
+        "Insley": {
+          "unperturbed_epsilon": 0.4268514434551518,
+          "unperturbed_rank": 6,
+          "mean_rank": 6.1044,
+          "p_rank_first": 0.0,
+          "p_rank_last": 0.0063
+        },
+        "Cowpen Slough": {
+          "unperturbed_epsilon": 0.423926808801606,
+          "unperturbed_rank": 8,
+          "mean_rank": 6.54265,
+          "p_rank_first": 0.0,
+          "p_rank_last": 0.0228
+        },
+        "J.W. Copes": {
+          "unperturbed_epsilon": 0.42418308783467223,
+          "unperturbed_rank": 7,
+          "mean_rank": 6.5883,
+          "p_rank_first": 0.00035,
+          "p_rank_last": 0.0431
+        },
+        "Jaketown": {
+          "unperturbed_epsilon": 0.40274572350575083,
+          "unperturbed_rank": 9,
+          "mean_rank": 8.6515,
+          "p_rank_first": 0.0,
+          "p_rank_last": 0.2889
+        },
+        "Claiborne": {
+          "unperturbed_epsilon": 0.4011703040333662,
+          "unperturbed_rank": 10,
+          "mean_rank": 8.606300000000001,
+          "p_rank_first": 0.0,
+          "p_rank_last": 0.3069
+        },
+        "Cedarland": {
+          "unperturbed_epsilon": 0.4011703040333662,
+          "unperturbed_rank": 11,
+          "mean_rank": 8.64115,
+          "p_rank_first": 0.0,
+          "p_rank_last": 0.31625
+        }
+      }
+    },
+    {
+      "coding": "Superseded coding (coastal upland 0.0)",
+      "n_draws": 20000,
+      "clip_at_one": true,
+      "criteria": {
+        "A_poverty_point_ranks_first": 0.8743,
+        "B_both_coastal_in_bottom_two": 0.84405,
+        "C_at_least_one_coastal_ranks_last": 0.9888,
+        "D_both_coastal_in_bottom_three": 0.9334,
+        "E_full_rank_order_preserved": 0.0002
+      },
+      "per_site": {
+        "Poverty Point": {
+          "unperturbed_epsilon": 0.49119439089781064,
+          "unperturbed_rank": 1,
+          "mean_rank": 1.1259000000000001,
+          "p_rank_first": 0.8743,
+          "p_rank_last": 0.0
+        },
+        "Lower Jackson": {
+          "unperturbed_epsilon": 0.4800863608847778,
+          "unperturbed_rank": 2,
+          "mean_rank": 2.1035500000000003,
+          "p_rank_first": 0.12535,
+          "p_rank_last": 0.0
+        },
+        "Watson Brake": {
+          "unperturbed_epsilon": 0.4299856736258023,
+          "unperturbed_rank": 3,
+          "mean_rank": 5.2064,
+          "p_rank_first": 0.0,
+          "p_rank_last": 0.0
+        },
+        "Frenchman's Bend": {
+          "unperturbed_epsilon": 0.4277557331285931,
+          "unperturbed_rank": 4,
+          "mean_rank": 5.6013,
+          "p_rank_first": 0.0,
+          "p_rank_last": 0.0
+        },
+        "Caney": {
+          "unperturbed_epsilon": 0.4274880622688731,
+          "unperturbed_rank": 5,
+          "mean_rank": 5.62645,
+          "p_rank_first": 0.0,
+          "p_rank_last": 0.0
+        },
+        "Insley": {
+          "unperturbed_epsilon": 0.4268514434551518,
+          "unperturbed_rank": 6,
+          "mean_rank": 5.6873,
+          "p_rank_first": 0.0,
+          "p_rank_last": 5e-05
+        },
+        "Cowpen Slough": {
+          "unperturbed_epsilon": 0.423926808801606,
+          "unperturbed_rank": 8,
+          "mean_rank": 6.07765,
+          "p_rank_first": 0.0,
+          "p_rank_last": 0.0003
+        },
+        "J.W. Copes": {
+          "unperturbed_epsilon": 0.42418308783467223,
+          "unperturbed_rank": 7,
+          "mean_rank": 6.09975,
+          "p_rank_first": 0.00035,
+          "p_rank_last": 0.0007
+        },
+        "Jaketown": {
+          "unperturbed_epsilon": 0.40274572350575083,
+          "unperturbed_rank": 9,
+          "mean_rank": 7.8034,
+          "p_rank_first": 0.0,
+          "p_rank_last": 0.01015
+        },
+        "Claiborne": {
+          "unperturbed_epsilon": 0.30476158007290716,
+          "unperturbed_rank": 10,
+          "mean_rank": 10.3239,
+          "p_rank_first": 0.0,
+          "p_rank_last": 0.48585
+        },
+        "Cedarland": {
+          "unperturbed_epsilon": 0.30476158007290716,
+          "unperturbed_rank": 11,
+          "mean_rank": 10.3444,
+          "p_rank_first": 0.0,
+          "p_rank_last": 0.50295
+        }
+      }
+    },
+    {
+      "coding": "Table 2 published coding, clip at zero only",
+      "n_draws": 20000,
+      "clip_at_one": false,
+      "criteria": {
+        "A_poverty_point_ranks_first": 0.8584,
+        "B_both_coastal_in_bottom_two": 0.2331,
+        "C_at_least_one_coastal_ranks_last": 0.6441,
+        "D_both_coastal_in_bottom_three": 0.4235,
+        "E_full_rank_order_preserved": 0.0
+      },
+      "per_site": {
+        "Poverty Point": {
+          "unperturbed_epsilon": 0.49119439089781064,
+          "unperturbed_rank": 1,
+          "mean_rank": 1.14255,
+          "p_rank_first": 0.8584,
+          "p_rank_last": 0.0
+        },
+        "Lower Jackson": {
+          "unperturbed_epsilon": 0.4800863608847778,
+          "unperturbed_rank": 2,
+          "mean_rank": 2.1458500000000003,
+          "p_rank_first": 0.1405,
+          "p_rank_last": 0.0
+        },
+        "Watson Brake": {
+          "unperturbed_epsilon": 0.4299856736258023,
+          "unperturbed_rank": 3,
+          "mean_rank": 5.48995,
+          "p_rank_first": 0.0,
+          "p_rank_last": 0.00135
+        },
+        "Frenchman's Bend": {
+          "unperturbed_epsilon": 0.4277557331285931,
+          "unperturbed_rank": 4,
+          "mean_rank": 5.91435,
+          "p_rank_first": 0.0003,
+          "p_rank_last": 0.00655
+        },
+        "Caney": {
+          "unperturbed_epsilon": 0.4274880622688731,
+          "unperturbed_rank": 5,
+          "mean_rank": 5.98645,
+          "p_rank_first": 0.0,
+          "p_rank_last": 0.00505
+        },
+        "Insley": {
+          "unperturbed_epsilon": 0.4268514434551518,
+          "unperturbed_rank": 6,
+          "mean_rank": 6.0849,
+          "p_rank_first": 0.0,
+          "p_rank_last": 0.00555
+        },
+        "Cowpen Slough": {
+          "unperturbed_epsilon": 0.423926808801606,
+          "unperturbed_rank": 8,
+          "mean_rank": 6.49105,
+          "p_rank_first": 0.0,
+          "p_rank_last": 0.0192
+        },
+        "J.W. Copes": {
+          "unperturbed_epsilon": 0.42418308783467223,
+          "unperturbed_rank": 7,
+          "mean_rank": 6.48855,
+          "p_rank_first": 0.0008,
+          "p_rank_last": 0.03455
+        },
+        "Jaketown": {
+          "unperturbed_epsilon": 0.40274572350575083,
+          "unperturbed_rank": 9,
+          "mean_rank": 8.72345,
+          "p_rank_first": 0.0,
+          "p_rank_last": 0.28365
+        },
+        "Claiborne": {
+          "unperturbed_epsilon": 0.4011703040333662,
+          "unperturbed_rank": 10,
+          "mean_rank": 8.7499,
+          "p_rank_first": 0.0,
+          "p_rank_last": 0.31855
+        },
+        "Cedarland": {
+          "unperturbed_epsilon": 0.4011703040333662,
+          "unperturbed_rank": 11,
+          "mean_rank": 8.783000000000001,
+          "p_rank_first": 0.0,
+          "p_rank_last": 0.32555
+        }
+      }
+    }
+  ],
+  "site_inputs_file": "data/sites/table2_site_inputs.json",
+  "site_inputs_schema": "table2_site_inputs/1",
+  "site_inputs_created": "2026-09-03",
+  "site_inputs_provenance": {
+    "table2": "docs/jamt/Manuscript.md \u00a76.4 Table 2",
+    "ordinal_mapping": "Table 2 caption: very large = type-site PP, mid = WB-scale (5+ mounds), small = 1-2 mounds, minimal = no monument or single-component construction",
+    "phenology": "docs/jamt/Supplemental.md \u00a7S16 and Figure 15",
+    "water_route": "results/sensitivity/water_route_epsilon.json",
+    "H_max": 1.6094379124341003,
+    "epsilon_rubric": "epsilon = (H / ln 5) * 0.5, Supplemental \u00a7S6"
+  },
+  "site_inputs_known_issues": [
+    "n_agg values are unsourced and are withdrawn as inputs under remediation ruling R5.",
+    "observed_volume_m3 for nine of eleven sites is an unsourced rough estimate; remediation Task 4 rebuilds these from LiDAR and published figures.",
+    "Poverty Point epsilon = 0.35 used elsewhere in the manuscript is a conservative calibration value, not this rubric value (0.49); see audit finding A5."
+  ]
+}

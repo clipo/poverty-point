@@ -1,0 +1,195 @@
+{
+  "search": "10 km x 10 km window of USGS 3DEP 1 m DEM decimated to 2 m, centred on the canonical Caney coordinate",
+  "center_utm15n": [
+    594950.0,
+    3483475.0
+  ],
+  "center_lat_lon": [
+    31.482183,
+    -92.000365
+  ],
+  "half_width_m": 5000,
+  "sample_step_m": 2,
+  "detector": "grey-scale opening at 60 m, residual > 0.8 m, compact components 300-20000 m2 with at least 1.0 m of relief",
+  "result": "NEGATIVE. No six-mound arc, mound row or partial elliptical enclosure of the kind Gibson 1994 describes for Caney Mounds appears anywhere in the 100 km2 window. Detected features are channel-bank relief along the bayou network, a railway or levee embankment in the southwest corner, and scattered point-bar and natural-levee knolls. The nearest candidate, 94 m from the coordinate and 4.08 m high, sits directly on a channel bank and reads as natural bank relief rather than a mound.",
+  "implication": "The canonical Caney coordinate is regionally supported by Gibson 1994 and Byrd 2008 but is not the site location. Caney stays UNVERIFIED in data/sites/monument_volumes.json. Resolving it needs the Louisiana Division of Archaeology file for 16CT5, Saunders et al. 2000, or Gibson 1991 Figure 3.",
+  "candidates_top": [
+    {
+      "height_m": 4.52,
+      "area_m2": 1796,
+      "fill_ratio": 0.53,
+      "easting": 589978,
+      "northing": 3479691,
+      "dist_from_site_m": 6248
+    },
+    {
+      "height_m": 4.46,
+      "area_m2": 3676,
+      "fill_ratio": 0.39,
+      "easting": 592362,
+      "northing": 3478668,
+      "dist_from_site_m": 5459
+    },
+    {
+      "height_m": 4.44,
+      "area_m2": 3196,
+      "fill_ratio": 0.37,
+      "easting": 592723,
+      "northing": 3478504,
+      "dist_from_site_m": 5447
+    },
+    {
+      "height_m": 4.41,
+      "area_m2": 3600,
+      "fill_ratio": 0.4,
+      "easting": 591520,
+      "northing": 3479014,
+      "dist_from_site_m": 5627
+    },
+    {
+      "height_m": 4.4,
+      "area_m2": 5848,
+      "fill_ratio": 0.6,
+      "easting": 597275,
+      "northing": 3487593,
+      "dist_from_site_m": 4729
+    },
+    {
+      "height_m": 4.38,
+      "area_m2": 1368,
+      "fill_ratio": 0.62,
+      "easting": 595476,
+      "northing": 3478493,
+      "dist_from_site_m": 5010
+    },
+    {
+      "height_m": 4.37,
+      "area_m2": 1432,
+      "fill_ratio": 0.48,
+      "easting": 591683,
+      "northing": 3478904,
+      "dist_from_site_m": 5619
+    },
+    {
+      "height_m": 4.36,
+      "area_m2": 1780,
+      "fill_ratio": 0.52,
+      "easting": 590271,
+      "northing": 3479468,
+      "dist_from_site_m": 6160
+    },
+    {
+      "height_m": 4.34,
+      "area_m2": 5716,
+      "fill_ratio": 0.3,
+      "easting": 590088,
+      "northing": 3479625,
+      "dist_from_site_m": 6202
+    },
+    {
+      "height_m": 4.33,
+      "area_m2": 836,
+      "fill_ratio": 0.52,
+      "easting": 592093,
+      "northing": 3478729,
+      "dist_from_site_m": 5540
+    },
+    {
+      "height_m": 4.33,
+      "area_m2": 1236,
+      "fill_ratio": 0.79,
+      "easting": 597037,
+      "northing": 3488459,
+      "dist_from_site_m": 5403
+    },
+    {
+      "height_m": 4.31,
+      "area_m2": 2812,
+      "fill_ratio": 0.24,
+      "easting": 592708,
+      "northing": 3482054,
+      "dist_from_site_m": 2655
+    },
+    {
+      "height_m": 4.3,
+      "area_m2": 1300,
+      "fill_ratio": 0.58,
+      "easting": 590126,
+      "northing": 3479541,
+      "dist_from_site_m": 6225
+    },
+    {
+      "height_m": 4.23,
+      "area_m2": 2464,
+      "fill_ratio": 0.64,
+      "easting": 591258,
+      "northing": 3479075,
+      "dist_from_site_m": 5744
+    },
+    {
+      "height_m": 4.12,
+      "area_m2": 7600,
+      "fill_ratio": 0.09,
+      "easting": 591890,
+      "northing": 3481759,
+      "dist_from_site_m": 3508
+    },
+    {
+      "height_m": 4.1,
+      "area_m2": 2672,
+      "fill_ratio": 0.55,
+      "easting": 590860,
+      "northing": 3479236,
+      "dist_from_site_m": 5891
+    },
+    {
+      "height_m": 4.08,
+      "area_m2": 1656,
+      "fill_ratio": 0.62,
+      "easting": 595034,
+      "northing": 3483517,
+      "dist_from_site_m": 94
+    },
+    {
+      "height_m": 4.06,
+      "area_m2": 776,
+      "fill_ratio": 0.48,
+      "easting": 597303,
+      "northing": 3488453,
+      "dist_from_site_m": 5506
+    },
+    {
+      "height_m": 3.99,
+      "area_m2": 1772,
+      "fill_ratio": 0.55,
+      "easting": 591963,
+      "northing": 3478787,
+      "dist_from_site_m": 5559
+    },
+    {
+      "height_m": 3.96,
+      "area_m2": 8036,
+      "fill_ratio": 0.55,
+      "easting": 594231,
+      "northing": 3482840,
+      "dist_from_site_m": 959
+    },
+    {
+      "height_m": 3.92,
+      "area_m2": 1200,
+      "fill_ratio": 0.54,
+      "easting": 592501,
+      "northing": 3478556,
+      "dist_from_site_m": 5495
+    },
+    {
+      "height_m": 3.84,
+      "area_m2": 3180,
+      "fill_ratio": 0.18,
+      "easting": 592534,
+      "northing": 3481981,
+      "dist_from_site_m": 2840
+    }
+  ],
+  "figure": "figures/lidar/caney_search10km.png"
+}

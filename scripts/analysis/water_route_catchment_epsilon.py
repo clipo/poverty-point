@@ -32,6 +32,8 @@ import numpy as np
 from scipy.stats import spearmanr
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'src'))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import site_inputs as si
 
 
 # Canoe-accessible drainage assignment per LMV site.
@@ -50,7 +52,7 @@ SITE_ACCESS = {
     "Frenchman's Bend": {'BayouMacon': 0.0, 'Mississippi': 0.0, 'Tensas': 0.0, 'Yazoo': 0.0, 'Upland': 1.0},  # Ouachita tributary
     'Caney':            {'BayouMacon': 0.0, 'Mississippi': 0.0, 'Tensas': 0.0, 'Yazoo': 0.0, 'Upland': 1.0},  # Sicily Island Hills
     'Insley':           {'BayouMacon': 0.5, 'Mississippi': 0.0, 'Tensas': 0.5, 'Yazoo': 0.0, 'Upland': 1.0},
-    'Cowpen Slough':    {'BayouMacon': 0.0, 'Mississippi': 0.0, 'Tensas': 0.0, 'Yazoo': 0.0, 'Upland': 0.0},  # Red/Black River system (drains Ouachita Mountains) — see OuachitaSystem assignment below. Marginal upland in the foraging buffer is excluded per the §6.5 conservative single-regime coding.
+    'Cowpen Slough':    {'BayouMacon': 0.0, 'Mississippi': 0.0, 'Tensas': 0.0, 'Yazoo': 0.0, 'Upland': 0.5},  # Red/Black River system (drains Ouachita Mountains) — see OuachitaSystem assignment below
     'J.W. Copes':       {'BayouMacon': 0.0, 'Mississippi': 0.0, 'Tensas': 1.0, 'Yazoo': 0.0, 'Upland': 0.5},
     'Jaketown':         {'BayouMacon': 0.0, 'Mississippi': 0.5, 'Tensas': 0.0, 'Yazoo': 1.0, 'Upland': 0.5},
     'Claiborne':        {'BayouMacon': 0.0, 'Mississippi': 0.0, 'Tensas': 0.0, 'Yazoo': 0.0, 'Upland': 0.0},  # Pearl River + Gulf
@@ -72,13 +74,6 @@ SITE_ACCESS['Caney']['Tensas'] = 0.5  # via small tributaries
 SITE_ACCESS['Cowpen Slough']['OuachitaSystem'] = 1.0
 SITE_ACCESS['Claiborne']['PearlGulf'] = 1.0
 SITE_ACCESS['Cedarland']['PearlGulf'] = 1.0
-# Coastal Plain Upland (Gulf Coast Flatwoods): the coastal pair's second
-# regime per §6.5 (Pearl-River-estuarine/marsh plus Coastal Plain Upland).
-# Partial access (0.5); correlation with PearlGulf assumed 0.45 by the
-# same convention as the Macon Ridge upland vs its adjacent drainages
-# (no gauge measures upland productivity; this is an assumption).
-SITE_ACCESS['Claiborne']['CoastalUpland'] = 0.5
-SITE_ACCESS['Cedarland']['CoastalUpland'] = 0.5
 
 
 # Empirical correlation matrix from §S7.5b USGS gauge analysis.
@@ -86,33 +81,30 @@ SITE_ACCESS['Cedarland']['CoastalUpland'] = 0.5
 # OuachitaSystem (proxy as moderate correlation with Tensas), PearlGulf
 # (treated as independent of LMV interior).
 DRAINAGE_NAMES = ['BayouMacon', 'Mississippi', 'Tensas', 'Yazoo',
-                  'Upland', 'OuachitaSystem', 'PearlGulf', 'CoastalUpland']
+                  'Upland', 'OuachitaSystem', 'PearlGulf']
 N_DRAINAGES = len(DRAINAGE_NAMES)
 
 # Correlation matrix (rho_ij)
 RHO = np.array([
-    # BayouMacon, Mississippi, Tensas, Yazoo, Upland, OuachitaSystem, PearlGulf, CoastalUpland
-    [1.00, 0.11, 0.90, 0.30, 0.45, 0.20, 0.00, 0.00],  # Bayou Macon
-    [0.11, 1.00, 0.34, 0.11, 0.10, 0.20, 0.00, 0.00],  # Mississippi
-    [0.90, 0.34, 1.00, 0.54, 0.45, 0.30, 0.00, 0.00],  # Tensas
-    [0.30, 0.11, 0.54, 1.00, 0.30, 0.15, 0.00, 0.00],  # Yazoo
-    [0.45, 0.10, 0.45, 0.30, 1.00, 0.20, 0.00, 0.00],  # Upland (Macon Ridge)
-    [0.20, 0.20, 0.30, 0.15, 0.20, 1.00, 0.00, 0.00],  # OuachitaSystem
-    [0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 1.00, 0.45],  # PearlGulf
-    [0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.45, 1.00],  # CoastalUpland (assumed vs PearlGulf)
+    # BayouMacon, Mississippi, Tensas, Yazoo, Upland, OuachitaSystem, PearlGulf
+    [1.00, 0.11, 0.90, 0.30, 0.45, 0.20, 0.00],  # Bayou Macon
+    [0.11, 1.00, 0.34, 0.11, 0.10, 0.20, 0.00],  # Mississippi
+    [0.90, 0.34, 1.00, 0.54, 0.45, 0.30, 0.00],  # Tensas
+    [0.30, 0.11, 0.54, 1.00, 0.30, 0.15, 0.00],  # Yazoo
+    [0.45, 0.10, 0.45, 0.30, 1.00, 0.20, 0.00],  # Upland (Macon Ridge)
+    [0.20, 0.20, 0.30, 0.15, 0.20, 1.00, 0.00],  # OuachitaSystem
+    [0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 1.00],  # PearlGulf
 ])
 # (Off-diagonal entries for Bayou Macon-Yazoo, Bayou Macon-Upland, Tensas-Upland,
 # etc., interpolated from §S7.5b structure: high within Macon-Ridge regime,
 # moderate between Mississippi/Yazoo, low elsewhere. PearlGulf assumed
 # independent of LMV interior since they sample distinct climatic regimes.)
 
-# Site monument scale ordinal from Table 1
-SITE_SCALE = {
-    'Poverty Point': 3, 'Lower Jackson': 0, 'Watson Brake': 2,
-    "Frenchman's Bend": 1, 'Caney': 2, 'Insley': 2,
-    'Cowpen Slough': 0, 'J.W. Copes': 0, 'Jaketown': 1,
-    'Claiborne': 1, 'Cedarland': 1,
-}
+# Site monument scale ordinal: Table 2's published classes under the mapping
+# stated in the Table 2 caption, read from data/sites/table2_site_inputs.json
+# (audit A8; the hardcoded coding replaced here gave Frenchman's Bend 1 and the
+# coastal pair 1 each).
+SITE_SCALE = si.as_dict('ordinal_scale')
 
 
 def site_access_vector(site: str) -> np.ndarray:
@@ -228,6 +220,7 @@ def main():
                 'eps_vs_ordinal_scale': {'rho': float(rho_eps_scale), 'p': float(p_eps)},
                 'indep_regimes_vs_ordinal_scale': {'rho': float(rho_indep_scale), 'p': float(p_indep)},
             },
+            **si.provenance_block(),
         }, f, indent=2)
     print(f'\nWrote {out_file}')
 

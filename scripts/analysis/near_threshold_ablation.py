@@ -1,98 +1,107 @@
 """
 Extension 4: Near-threshold ablation sweep.
 
-The §4.3 ablation reports threshold shift +36% from removing lambda_W
-(0.543 -> 0.400) and concedes that at PP-scenario parameters the
-signaling apparatus produces no measurable change in cumulative monument
-or exotic outputs because PP sits comfortably above threshold. The
-prediction is that the apparatus matters most at near-threshold
-parameter regimes, where small fitness differentials matter.
+Migrated to the canonical core 2026-09; see
+docs/superpowers/plans/2026-09-02-canonical-mls-regeneration.md Task 1.
 
-This script tests that prediction analytically by computing equilibrium
-M_g across a sigma sweep that straddles sigma_star, under both
-signal-conditional and signal-blind parameterizations. The signal-blind
-condition is implemented by setting lambda_W = 0 in the analytical
-critical_threshold function.
+lambda_W is no longer a free field that can be zeroed out (it is derived
+from the labor anchor C_signal). The ablation = monument stock fixed at
+zero (no recruitment beyond k_0, no deterrence): a band that aggregates
+but whose group produces no effective monument stock (M_g = 0), so it
+gets no partner-availability boost above k_0 and no conflict deterrence.
+This is the canonical-core equivalent of "signal-blind": it isolates the
+fitness contribution of the accumulated monument stock itself, holding the
+within-group signaling schedule (lambda_W, and hence the aggregation cost
+C_signal) fixed.
+
+The full (signal-conditional) case computes fitness_advantage at the
+equilibrium stock M_g(lambda_W); the no-stock counterfactual computes
+aggregation_expected_fitness with M_g forced to 0 minus
+independent_expected_fitness. Threshold shift is the difference between
+the two roots of the resulting fitness-advantage curves.
 
 Output: results/sensitivity/near_threshold_ablation.json
 """
 from pathlib import Path
 import json
 import sys
-from dataclasses import replace
 
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'src'))
 from poverty_point.parameters import SimulationParameters
-from poverty_point.signaling_core import critical_threshold as full_ct
+from poverty_point.signaling_core import (
+    _threshold_roots,
+    aggregation_expected_fitness,
+    critical_threshold,
+    fitness_advantage,
+    independent_expected_fitness,
+)
 
 
 EPS_PP = 0.35
 N_AGG = 25
+TRAVEL_DISTANCE = 100.0
 SIGMA_RANGE = np.linspace(0.30, 0.65, 15)
-
-
-def equilibrium_at(eps: float, n: int, lambda_w: float, params: SimulationParameters):
-    new_sig = replace(params.signaling, lambda_W=lambda_w)
-    new_p = replace(params, signaling=new_sig)
-    r = full_ct(epsilon=eps, n_agg=n,
-                sig_params=new_p.signaling, net_params=new_p.network,
-                conf_params=new_p.conflict, agg_params=new_p.aggregation)
-    return r['sigma_star'], r['M_g']
 
 
 def main():
     params = SimulationParameters()
+    sig, net, conf, agg = params.signaling, params.network, params.conflict, params.aggregation
+
+    def full_advantage(sigma):
+        return fitness_advantage(
+            sigma, EPS_PP, N_AGG, TRAVEL_DISTANCE,
+            sig_params=sig, net_params=net, conf_params=conf, agg_params=agg)
+
+    def nostock_advantage(sigma):
+        W_agg_nostock = aggregation_expected_fitness(
+            sigma, EPS_PP, N_AGG, TRAVEL_DISTANCE, 0.0, 1.0,
+            sig_params=sig, net_params=net, conf_params=conf, agg_params=agg)
+        W_ind = independent_expected_fitness(sigma, net, conf)
+        return W_agg_nostock - W_ind
 
     rows = []
-    print(f'{"sigma":>7s} {"M_g_signal":>12s} {"M_g_blind":>12s} '
-          f'{"diff":>10s} {"sig*_sg":>10s} {"sig*_bl":>10s}')
-    print('-' * 72)
+    print(f'{"sigma":>7s} {"full_adv":>12s} {"nostock_adv":>12s} {"diff":>10s}')
+    print('-' * 48)
     for sigma in SIGMA_RANGE:
-        # Signal-conditional: lambda_W = 0.15 (default)
-        ss_sg, Mg_sg = equilibrium_at(EPS_PP, N_AGG, 0.15, params)
-        # Signal-blind: lambda_W = 0
-        ss_bl, Mg_bl = equilibrium_at(EPS_PP, N_AGG, 0.0, params)
-        # Note: at sigma below sigma*, we're in the independent regime
-        # and equilibrium M_g still represents the aggregator-state
-        # equilibrium (since the analytical model computes M_g
-        # unconditionally on whether aggregation is realized).
-        # The substantive comparison: at sigma values straddling sigma*,
-        # does removing the signaling apparatus change M_g?
-        # M_g is independent of sigma in the analytical model
-        # (it's the equilibrium attractor of the lambda-sigma loop at
-        # given eps and n_agg with the lambda_W asserted).
-        # The relevant comparison is the sigma_star shift and the
-        # resulting fitness-differential at each sigma.
-        diff = Mg_sg - Mg_bl
+        full = float(full_advantage(sigma))
+        nostock = float(nostock_advantage(sigma))
+        diff = full - nostock
         rows.append({
             'sigma': float(sigma),
-            'M_g_signal': float(Mg_sg),
-            'M_g_blind': float(Mg_bl),
-            'diff': float(diff),
-            'sigma_star_signal': float(ss_sg),
-            'sigma_star_blind': float(ss_bl),
+            'full_advantage': full,
+            'nostock_advantage': nostock,
+            'diff': diff,
         })
-        print(f'{sigma:7.3f} {Mg_sg:12.2f} {Mg_bl:12.2f} {diff:10.3f} '
-              f'{ss_sg:10.3f} {ss_bl:10.3f}')
+        print(f'{sigma:7.3f} {full:12.4f} {nostock:12.4f} {diff:10.4f}')
 
-    # The analytical M_g is sigma-independent because the equilibrium
-    # is solved for the aggregator regime; the threshold sigma_star is
-    # what shifts when lambda_W changes. So the direct M_g comparison
-    # is constant across sigma. The relevant near-threshold question
-    # is whether sigma_star moves, and where each sigma sits relative
-    # to the two thresholds.
+    sigma_star_full = critical_threshold(
+        epsilon=EPS_PP, n_agg=N_AGG,
+        sig_params=sig, net_params=net, conf_params=conf, agg_params=agg,
+    )['sigma_star']
+
+    roots, vals = _threshold_roots(nostock_advantage, (0.01, 0.99), 201)
+    if roots:
+        sigma_star_nostock = roots[0]
+    elif vals[0] >= 0:
+        sigma_star_nostock = 0.0
+    else:
+        sigma_star_nostock = 1.0
+    n_roots_nostock = len(roots)
+
+    shift = sigma_star_full - sigma_star_nostock
+
     print()
-    print(f'Signal-conditional sigma* = {rows[0]["sigma_star_signal"]:.3f}')
-    print(f'Signal-blind sigma*       = {rows[0]["sigma_star_blind"]:.3f}')
-    print(f'Threshold shift           = {rows[0]["sigma_star_signal"] - rows[0]["sigma_star_blind"]:+.3f}')
-    print(f'Sigma values for which signaling moves regime classification:')
+    print(f'Full (signal-conditional) sigma*  = {sigma_star_full:.4f}')
+    print(f'No-stock counterfactual sigma*     = {sigma_star_nostock:.4f} (n_roots={n_roots_nostock})')
+    print(f'Threshold shift (full - nostock)   = {shift:+.4f}')
+    print(f'Sigma values for which the monument-stock counterfactual moves regime classification:')
     for r in rows:
-        signal_above = r['sigma'] > r['sigma_star_signal']
-        blind_above = r['sigma'] > r['sigma_star_blind']
-        if signal_above != blind_above:
-            print(f'  sigma = {r["sigma"]:.3f}: signaling above ({signal_above}), blind above ({blind_above})')
+        full_above = r['sigma'] > sigma_star_full
+        nostock_above = r['sigma'] > sigma_star_nostock
+        if full_above != nostock_above:
+            print(f'  sigma = {r["sigma"]:.3f}: full above ({full_above}), nostock above ({nostock_above})')
 
     out_dir = Path('results/sensitivity')
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -101,6 +110,11 @@ def main():
         json.dump({
             'epsilon': EPS_PP,
             'n_agg': N_AGG,
+            'travel_distance': TRAVEL_DISTANCE,
+            'sigma_star_full': float(sigma_star_full),
+            'sigma_star_nostock': float(sigma_star_nostock),
+            'n_roots_nostock': n_roots_nostock,
+            'threshold_shift': float(shift),
             'rows': rows,
         }, f, indent=2)
     print(f'\nWrote {out_file}')

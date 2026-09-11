@@ -46,15 +46,49 @@ Two distinct sites are sometimes confused in the literature:
 
 Only Insley (`16FR3`) is included in the analyses for this project.
 
-## Coordinate precision
+## Coordinate precision and provenance
 
-These coordinates are approximate centroids of the published site or its
-described landform locale. They place each site (a) within its correct
-parish or county per published site reports, and (b) within its correct
-landform (Macon Ridge, Pleistocene terrace, Yazoo Basin, etc.). Precise
-feature-level coordinates are protected for many of these sites under
-archaeological resource protection laws and are not appropriate for
-publication. The km-scale precision recorded in `coord_precision_km` is
-sufficient for both the regional map (Figure 1) and the EPA Level IV
-ecoregion sampling used in the GIS-ε analyses, where ecoregion polygons
-span tens of km.
+**Superseded 2026-09-03 under ruling R11.** The coordinates in this file were
+previously approximate landform centroids with a stated 0.5-3 km precision.
+An audit against `data/site_coordinates.csv` found that nine of the eleven
+rows disagreed by more than that stated precision, by up to 51 km, and that
+`site_coordinates.csv` is the accurate file at all four sites whose earthworks
+are identifiable in 1 m USGS 3DEP LiDAR. At Watson Brake this file was 9.3 km
+from the site.
+
+Every coordinate here is now taken from `data/site_coordinates.csv`, which is
+canonical. The `coord_source` column records, per row, either the LiDAR
+verification or the reason the position remains unverified, together with the
+value this file previously carried. The full comparison is in
+`data/site_coordinates_audit.md`.
+
+`coord_precision_km` now reflects that provenance: 0.05 km at the three sites
+whose earthworks sit within metres of the recorded position (Poverty Point,
+Lower Jackson, Watson Brake), 0.3 km at Jaketown, and 2.0 km at the seven
+sites whose position is unverified.
+
+Caney is a special case. Its coordinate is regionally supported by Gibson 1994
+and by Gibson's Catahoula-phase study reprinted in Byrd 2008, both of which
+place Caney Mounds in the Catahoula-Larto lowland, but a 10 km search of 1 m
+LiDAR around it found no mound group. Treat Caney's position, and every
+analysis that depends on it, as unresolved.
+
+## File: `table2_site_inputs.json`
+
+Single source of truth for the per-site values used by the cross-site analyses:
+zone weights, Shannon H, static epsilon, the Table 2 monument class and its
+ordinal code, the §S16 phenology access flags, the water-route epsilon, n_agg,
+and observed earthwork volume. Every value carries its source string.
+
+Read it through `scripts/analysis/site_inputs.py` rather than reproducing any of
+these values in a script. Added under blind-audit remediation items A5 and A8,
+which found that the magnitude scripts hardcoded the superseded coastal
+epsilon of 0.30 (Table 2 publishes 0.40) and ordinal monument-scale codes that
+contradicted Table 2's published classes.
+
+Two fields are flagged in the file's `known_issues`:
+
+- `n_agg` is unsourced and is withdrawn as an analysis input under remediation
+  ruling R5. It is retained so the existing decompositions remain runnable.
+- `observed_volume_m3` is an unsourced rough estimate for nine of the eleven
+  sites; remediation Task 4 rebuilds these from LiDAR and published figures.

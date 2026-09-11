@@ -23,6 +23,8 @@ suitable for inclusion in the manuscript.
 """
 
 from __future__ import annotations
+from pathlib import Path as _Path
+_REPO_ROOT = _Path(__file__).resolve().parents[2]  # repository root, machine-independent
 
 import json
 import sys
@@ -32,27 +34,29 @@ import numpy as np
 import geopandas as gpd
 from shapely.geometry import Point
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import site_inputs as si
 
-SAUCIER_SHP = Path(
-    '/Users/clipo/PycharmProjects/poverty-point/'
-    'data/geology/Saucier_Geomorph_shapefile/Saucier_Geomorph.shp'
-)
+
+SAUCIER_SHP = (_REPO_ROOT / 'data/geology/Saucier_Geomorph_shapefile/Saucier_Geomorph.shp')
 
 # Sites and coordinates (lon, lat). Canonical source:
-# data/sites/late_archaic_sites.csv (see data/sites/README.md for sources
+# data/sites/late_archaic_sites.csv, whose coordinates are
+# canonical from data/site_coordinates.csv under ruling R11; see
+# data/site_coordinates_audit.md (see data/sites/README.md for sources
 # and trinomial corrections).
 SITES = [
-    ('Poverty Point',     '16WC5',   -91.4089, 32.6362),  # West Carroll Parish, LA
-    ('Lower Jackson',     '16WC10',  -91.4108, 32.6175),  # West Carroll Parish; ~2 km S of PP
-    ('Watson Brake',      '16OU175', -92.0978, 32.4475),  # Ouachita Parish, LA
-    ('Caney',             '16CT5',   -91.67, 31.85),  # Catahoula Parish; Sicily Island Hills
-    ("Frenchman's Bend",  '16OU259', -92.11, 32.553),  # Ouachita Parish; Bayou Desiard
-    ('Insley',            '16FR3',   -91.675, 32.0833),  # Franklin Parish, LA
-    ('J.W. Copes',        '16MA47' ,  -91.15, 32.45),  # Madison Parish, LA (Tensas Basin)
-    ('Cowpen Slough',     '16CT147', -91.65, 31.68),  # Catahoula Parish; Boeuf River margin
-    ('Jaketown',          '22HU505', -90.4561, 33.1789),  # Humphreys County, MS; near Belzoni
-    ('Claiborne',         '22HA501', -89.5933, 30.3097),  # Hancock County, MS; Pearl River mouth
-    ('Cedarland',         '22HA506', -89.5919, 30.3083),  # Hancock County, MS; adjacent to Claiborne
+    ('Poverty Point', '16WC5', -91.407391, 32.636628),  # West Carroll Parish, LA
+    ('Lower Jackson', '16WC10', -91.410785, 32.610470),  # West Carroll Parish; ~2 km S of PP
+    ('Watson Brake', '16OU175', -92.131142, 32.368369),  # Ouachita Parish, LA
+    ('Caney', '16CT5', -92.000365, 31.482183),  # Catahoula Parish; Catahoula-Larto lowland (UNVERIFIED, see audit)
+    ("Frenchman's Bend", '16OU259', -92.043708, 32.635737),  # Ouachita Parish; Bayou Desiard
+    ('Insley', '16FR3', -91.479145, 32.389250),  # Franklin Parish, LA
+    ('J.W. Copes', '16MA47', -91.389402, 32.533938),  # Madison Parish, LA (Tensas Basin)
+    ('Cowpen Slough', '16CT147', -91.934612, 31.329317),  # Catahoula Parish; Boeuf River margin
+    ('Jaketown', '22HU505', -90.487165, 33.234864),  # Humphreys County, MS; near Belzoni
+    ('Claiborne', '22HA501', -89.575839, 30.214136),  # Hancock County, MS; Pearl River mouth
+    ('Cedarland', '22HA506', -89.580423, 30.218646),  # Hancock County, MS; adjacent to Claiborne
 ]
 
 # Foraging buffer radius (km). 25 km is a typical ethnographic
@@ -139,15 +143,10 @@ def main():
         print(f"{r['name']:<22} {r['n_classes']:>5} {r['H']:>5.2f} "
               f"{r['epsilon_gis']:>8.3f}")
 
-    # Compare to qualitative epsilon from Table 1
-    qual_eps = {
-        'Poverty Point': 0.49, 'Lower Jackson': 0.48,
-        'Watson Brake': 0.43, 'Caney': 0.43,
-        "Frenchman's Bend": 0.43, 'Insley': 0.43,
-        'J.W. Copes': 0.42, 'Cowpen Slough': 0.42,
-        'Jaketown': 0.40,
-        'Claiborne': 0.40, 'Cedarland': 0.40,
-    }
+    # Compare to qualitative epsilon from Table 2, read from
+    # data/sites/table2_site_inputs.json. The coastal pair carries Table 2's
+    # published 0.40, not the superseded 0.30 (audit A5).
+    qual_eps = si.as_dict('epsilon_static')
     print()
     print(f"{'Site':<22} {'eps_qual':>9} {'eps_gis':>8} {'diff':>7}")
     print("-" * 50)

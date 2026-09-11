@@ -3,7 +3,7 @@
     "eps_PP": 0.49,
     "n_agg": 25,
     "sigma_PP": 0.64,
-    "sigma_eff_PP": 0.3264
+    "sigma_site_PP": 0.3264
   },
   "monthly_resource_availability": [
     0.0,

@@ -5,33 +5,45 @@
 #
 # Standard targets:
 #   make figures      regenerate every figure in figures/manuscript/ and figures/supplemental/
-#   make simulations  rerun the stochastic simulation suite (ablation sweep, phase space,
-#                     ensemble, Price decomposition, calibration replicates; ~2-3 hours)
-#   make analyses     rerun the deterministic analyses (GIS-eps, sigma, correlations,
-#                     diagnostics, PPC; minutes)
-#   make manuscript   build the JAMT Manuscript and Supplemental docx files
-#   make all          analyses + figures + manuscript (skips slow simulations; run explicitly)
+#   make sweeps       rerun the long canonical-core ABM sweeps (~13 hours; see scripts/run_canonical_sweeps.sh)
+#   make calibration  rerun the calibration replicates (~15-30 min; produces Figure 12)
+#   make analyses     rerun all closed-form analyses (GIS-eps, sensitivity, Bayesian, tier-3, axis audit)
+#   make manuscript   build the Manuscript and Supplemental docx files
+#   make all          analyses + figures + manuscript (skips slow sweeps/calibration; run those explicitly)
 #   make clean        remove generated docx files (keeps figures and JSON results)
 
-PYTHON ?= python
+PYTHON ?= .venv/bin/python
 SCRIPTS_FIG := scripts/figure_generation
 SCRIPTS_ANA := scripts/analysis
 
-.PHONY: all figures simulations analyses manuscript clean help
+.PHONY: all figures sweeps calibration analyses manifest manuscript clean help
 
 help:
 	@echo "Poverty Point Costly Signaling reproducibility targets:"
 	@echo "  make figures      regenerate every figure"
-	@echo "  make simulations  rerun stochastic simulation suite (~2-3 hours)"
-	@echo "  make analyses     rerun deterministic analyses (minutes)"
-	@echo "  make manuscript   build JAMT docx files"
-	@echo "  make all          analyses + figures + manuscript (skips slow simulations)"
+	@echo "  make sweeps       rerun the long canonical-core ABM sweeps (~13 hours)"
+	@echo "  make calibration  rerun calibration replicates (~15-30 min; Figure 12)"
+	@echo "  make analyses     rerun closed-form analyses (GIS-eps, sensitivity, Bayesian, tier-3, axis audit)"
+	@echo "  make manuscript   build Manuscript and Supplemental docx files"
+	@echo "  make all          analyses + figures + manuscript (skips slow sweeps/calibration)"
 	@echo "  make clean        remove generated docx files"
 
 all: analyses figures manuscript
 
+# --- Long ABM sweeps (slow; ~13 hours total) --------------------------------
+# Produces the stable JSON inputs several figures below depend on:
+# results/analysis/figure_8_ensemble.json, results/analysis/price_decomposition.json,
+# results/ablation/factorial_channel_ablation.json,
+# results/ablation/phase_transition_sweep.json,
+# results/analysis/phase_space_replicated.json,
+# results/calibration_replicates/calibration_replicates.json (+ Figure 12),
+# results/analysis/phase_space_fine.json. Not invoked by `make figures` or
+# `make all`; run explicitly, then `make figures` once the JSON exists.
+
+sweeps:
+	scripts/run_canonical_sweeps.sh
+
 # --- Figures ---------------------------------------------------------------
-# Each script is named for the manuscript/supplemental figure it produces.
 
 figures:
 	# Manuscript figures (output: figures/manuscript/figure_NN_*.{png,pdf})
@@ -41,55 +53,68 @@ figures:
 	$(PYTHON) $(SCRIPTS_FIG)/create_figure_04_ecotone_seasonal.py
 	$(PYTHON) $(SCRIPTS_FIG)/create_figure_05_fitness_crossover.py
 	$(PYTHON) $(SCRIPTS_FIG)/create_figure_06_model_architecture.py
-	$(PYTHON) $(SCRIPTS_FIG)/create_figure_07_phase_transition.py       # depends on results/ablation/ablation_sweep_engine2.json (make simulations)
-	$(PYTHON) $(SCRIPTS_FIG)/create_figure_08_temporal_dynamics_ensemble.py  # depends on results/analysis/figure_8_ensemble_*.json
-	$(PYTHON) $(SCRIPTS_FIG)/create_figure_09_phase_space_replicated.py # depends on results/analysis/phase_space_replicated_*.json
-	$(PYTHON) $(SCRIPTS_FIG)/create_figure_10_regional_chronology.py
-	$(PYTHON) $(SCRIPTS_FIG)/create_figure_11_paleoclimate.py
-	$(PYTHON) $(SCRIPTS_FIG)/create_figure_12_calibration.py            # depends on results/calibration_replicates/replicates_n8_d200.json
-	$(PYTHON) $(SCRIPTS_FIG)/create_figure_13_gis_ecoregions.py
-	$(PYTHON) $(SCRIPTS_FIG)/create_figure_14_multi_drainage.py
-	$(PYTHON) $(SCRIPTS_FIG)/create_figure_15_seasonal_phenology.py
+	$(PYTHON) $(SCRIPTS_FIG)/create_figure_07_phase_transition.py
+	$(PYTHON) $(SCRIPTS_FIG)/create_figure_08_temporal_dynamics_ensemble.py
+	$(PYTHON) $(SCRIPTS_FIG)/create_figure_09_phase_space_replicated.py
+	$(PYTHON) $(SCRIPTS_FIG)/create_figure_09_regional_chronology.py  # output: figure_10_regional_chronology
+	$(PYTHON) $(SCRIPTS_FIG)/create_figure_11_paleoclimate.py         # output: figure_11_paleoclimate_proxy
+	$(PYTHON) $(SCRIPTS_FIG)/create_figure_12_calibration.py --from-cache
+	$(PYTHON) $(SCRIPTS_FIG)/create_figure_12_gis_ecoregions.py       # output: figure_13_gis_ecoregions
+	$(PYTHON) $(SCRIPTS_FIG)/create_figure_13_multi_drainage.py       # output: figure_14_multi_drainage
+	$(PYTHON) $(SCRIPTS_FIG)/create_figure_14_seasonal_phenology.py   # writes figure_15_seasonal_phenology.* directly
 	# Supplemental figures (output: figures/supplemental/figure_SNN_*.{png,pdf})
+	# NOTE: output stems match the supplemental figure numbers as of 2026-09-03.
+	# The script names do not: create_figure_S03_price_decomposition.py writes
+	# figure_S05_price_decomposition, create_figure_S05_ablation_n20.py writes
+	# figure_S07_ablation_n20, create_figures_S06_S07_sigma_sweeps.py writes
+	# figure_S08_sigma_vs_aggregation and figure_S09_sigma_vs_cost,
+	# create_figure_S08_obligation_network.py writes
+	# figure_S10_obligation_network, create_figure_S09_exotic_distance_decay.py
+	# writes figure_S11_exotic_distance_decay, and
+	# create_figure_S10_initial_adoption.py writes figure_S06_initial_adoption.
+	# figures/supplemental/README.md carries the authoritative mapping.
+	$(PYTHON) $(SCRIPTS_FIG)/create_figure_S01_sensitivity_tornado.py
 	$(PYTHON) $(SCRIPTS_FIG)/create_figure_S02_joint_mc_diagnostic.py
-	$(PYTHON) $(SCRIPTS_FIG)/create_figure_S05_predictions_summary.py
-	$(PYTHON) $(SCRIPTS_FIG)/create_figure_S06_factorial_ablation.py    # depends on results/ablation/factorial_channel_ablation_*.json
-	$(PYTHON) $(SCRIPTS_FIG)/create_figure_S07_price_decomposition.py   # depends on results/analysis/price_decomposition_*.json
-	$(PYTHON) $(SCRIPTS_FIG)/create_figure_S08_ablation_n20.py          # depends on results/ablation/ablation_sweep_engine2.json
-	$(PYTHON) $(SCRIPTS_FIG)/create_figures_S09_S10_sigma_sweeps.py
-	$(PYTHON) $(SCRIPTS_FIG)/create_figure_S11_obligation_network.py
+	$(PYTHON) $(SCRIPTS_FIG)/create_figure_S03_price_decomposition.py
+	$(PYTHON) $(SCRIPTS_FIG)/create_figure_S04_factorial_ablation.py
+	$(PYTHON) $(SCRIPTS_FIG)/create_figure_S05_ablation_n20.py
+	$(PYTHON) $(SCRIPTS_FIG)/create_figures_S06_S07_sigma_sweeps.py
+	$(PYTHON) $(SCRIPTS_FIG)/create_figure_S08_obligation_network.py  # runs its own 500-yr simulation
+	$(PYTHON) $(SCRIPTS_FIG)/create_figure_S09_exotic_distance_decay.py
+	$(PYTHON) $(SCRIPTS_FIG)/create_figure_S10_initial_adoption.py
 
-# --- Stochastic simulation suite (slow; ~2-3 hours total) -------------------
+# --- Calibration (Figure 12; ~15-30 min without --from-cache) --------------
+# `make figures` above calls create_figure_12_calibration.py --from-cache,
+# which re-renders from the existing results/calibration_replicates/
+# calibration_replicates.json without re-running any simulation. Use this
+# target to actually regenerate that JSON (32 simulations).
 
-simulations:
-	$(PYTHON) $(SCRIPTS_ANA)/run_calibration_replicates.py
-	$(PYTHON) $(SCRIPTS_ANA)/run_figure_8_ensemble.py
-	$(PYTHON) $(SCRIPTS_ANA)/run_price_decomposition.py
-	$(PYTHON) $(SCRIPTS_ANA)/signal_conditional_ablation_sweep.py
-	$(PYTHON) $(SCRIPTS_ANA)/run_phase_space_replicated.py
-	$(PYTHON) $(SCRIPTS_ANA)/run_factorial_channel_ablation.py
-	$(PYTHON) $(SCRIPTS_ANA)/run_morris_sa.py
+calibration:
+	$(PYTHON) $(SCRIPTS_FIG)/create_figure_12_calibration.py
 
-# --- Deterministic analyses (minutes) ---------------------------------------
+# --- Analyses (closed-form; fast) -------------------------------------------
 
 analyses:
-	$(PYTHON) $(SCRIPTS_ANA)/verify_analytical_diagnostics.py
-	$(PYTHON) $(SCRIPTS_ANA)/oat_sensitivity_table.py
 	$(PYTHON) $(SCRIPTS_ANA)/gis_epsilon.py
 	$(PYTHON) $(SCRIPTS_ANA)/gis_epsilon_eparegions.py
 	$(PYTHON) $(SCRIPTS_ANA)/gis_epsilon_categorical.py
 	$(PYTHON) $(SCRIPTS_ANA)/calculate_sigma_comparison.py
-	$(PYTHON) $(SCRIPTS_ANA)/water_route_catchment_epsilon.py
-	$(PYTHON) $(SCRIPTS_ANA)/partial_correlation_eps_nagg.py
-	$(PYTHON) $(SCRIPTS_ANA)/predicted_scale_ratios.py
-	$(PYTHON) $(SCRIPTS_ANA)/per_event_labor_scaling.py
-	$(PYTHON) $(SCRIPTS_ANA)/phenology_variance_epsilon.py
-	$(PYTHON) $(SCRIPTS_ANA)/phenology_epsilon_test.py
-	$(PYTHON) $(SCRIPTS_ANA)/table2_weight_perturbation.py
-	$(PYTHON) $(SCRIPTS_ANA)/exotic_ppc.py                # depends on calibration replicates
-	$(PYTHON) $(SCRIPTS_ANA)/hydrograph_covariance.py
-	$(PYTHON) $(SCRIPTS_ANA)/renovation_ratio.py
+	$(PYTHON) $(SCRIPTS_ANA)/distance_decay_test.py
 	$(PYTHON) $(SCRIPTS_ANA)/tier3_extensions.py
+	$(PYTHON) $(SCRIPTS_ANA)/axis_audit.py
+	$(PYTHON) $(SCRIPTS_ANA)/coupling_sensitivity.py
+	$(PYTHON) $(SCRIPTS_ANA)/joint_parameter_uncertainty.py
+	$(PYTHON) $(SCRIPTS_ANA)/near_threshold_ablation.py
+	$(PYTHON) $(SCRIPTS_ANA)/restructured_saturation_test.py
+	$(PYTHON) $(SCRIPTS_ANA)/renovation_ratio.py
+	$(PYTHON) $(SCRIPTS_ANA)/run_morris_sa.py
+	$(PYTHON) $(SCRIPTS_ANA)/oat_sensitivity_table.py
+	$(PYTHON) $(SCRIPTS_ANA)/bayesian_threshold_posterior.py
+	$(PYTHON) $(SCRIPTS_ANA)/regime_switching_simulation.py
+	$(PYTHON) $(SCRIPTS_ANA)/seasonal_aggregation_timing.py
+
+manifest:
+	$(PYTHON) scripts/analysis/build_results_manifest.py
 
 # --- Manuscript ------------------------------------------------------------
 

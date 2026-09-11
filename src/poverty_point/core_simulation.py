@@ -11,11 +11,11 @@ from typing import List, Tuple, Optional
 
 from .parameters import (
     SimulationParameters, default_parameters,
-    W_aggregator, W_independent, critical_threshold
+    W_aggregator, W_independent, critical_threshold, lambda_W
 )
 from .agents import Band, AggregationSite, Strategy, create_bands, create_aggregation_site
 from .signaling_core import (
-    lambda_total_at_sigma,
+    equilibrium_state,
     vulnerability_coefficient,
     network_degree,
     seasonal_effective_degree,
@@ -53,7 +53,7 @@ class YearlyState:
     shortfall_magnitude: float
 
     # MLS framework state
-    lambda_total: float        # Equilibrium lambda
+    lambda_W: float             # Equilibrium within-group reward
     B_lambda: float            # Signaling benefit
     alpha_eff: float           # Derived aggregator vulnerability
     beta_eff: float            # Derived independent vulnerability
@@ -119,7 +119,7 @@ class PovertyPointSimulation:
     Annual cycle:
     1. Shortfall determination
     2. Dispersal season foraging
-    3. Compute equilibrium lambda
+    3. Compute equilibrium state
     4. Strategy decisions
     5. Aggregation season (investment, exotics, obligations)
     6. Network update
@@ -127,6 +127,12 @@ class PovertyPointSimulation:
     8. Shortfall mortality
     9. Reproduction and quality update
     10. State recording
+
+    This is the reduced core model used for unit tests and quick checks.
+    It forms obligations with a signal-blind, uniform 30% probability per
+    band and a randomly chosen partner. Reported manuscript figures and
+    results come from IntegratedSimulation (integrated_simulation.py),
+    which defaults to signal-conditional partner formation.
     """
 
     def __init__(self, params: Optional[SimulationParameters] = None):
@@ -159,7 +165,7 @@ class PovertyPointSimulation:
 
         # MLS framework cache (recomputed each year)
         self._eq_cache = {
-            'lambda_total': self.params.signaling.lambda_W,
+            'lambda_W': lambda_W(self.params),
             'M_g': 0.0,
             'alpha_eff': 1.0,
             'beta_eff': 1.0,
@@ -188,10 +194,10 @@ class PovertyPointSimulation:
 
         return False, 0.0, 0
 
-    def _compute_equilibrium_lambda(self) -> None:
-        """Compute MLS equilibrium lambda at current sigma."""
+    def _compute_equilibrium_state(self) -> None:
+        """Canonical equilibrium diagnostics at current sigma and attendance."""
         n_agg = max(5, self.aggregation_site.n_attending)
-        eq = lambda_total_at_sigma(
+        self._eq_cache = equilibrium_state(
             self.params.sigma,
             self.params.signaling,
             self.params.network,
@@ -199,7 +205,6 @@ class PovertyPointSimulation:
             self.params.aggregation,
             n_bands=n_agg,
         )
-        self._eq_cache = eq
 
     def _run_dispersal_season(self) -> None:
         """Run dispersal season: bands forage independently."""
@@ -222,7 +227,6 @@ class PovertyPointSimulation:
         """Bands decide strategy using MLS fitness comparison."""
         expected_n = max(5, self.aggregation_site.n_attending)
         M_g = self.aggregation_site.effective_M_g
-        lam = self._eq_cache.get('lambda_total', self.params.signaling.lambda_W)
 
         for band in self.bands:
             band.strategy = band.decide_strategy(
@@ -232,7 +236,6 @@ class PovertyPointSimulation:
                 params=self.params,
                 rng=self.rng,
                 M_g=M_g,
-                lam=lam,
             )
             band.strategy_history.append(band.strategy)
 
@@ -240,14 +243,16 @@ class PovertyPointSimulation:
         """Run aggregation season with equilibrium investment."""
         self.aggregation_site.reset_annual_state()
         total_construction = 0.0
-        lam = self._eq_cache.get('lambda_total', self.params.signaling.lambda_W)
+        lam = self._eq_cache['lambda_W']
 
         for band in self.bands:
             if band.strategy == Strategy.AGGREGATOR:
-                # Travel cost
+                # Travel cost, at the analytical coefficient
                 travel_cost = band.calculate_travel_cost(
-                    self.aggregation_site.location
+                    self.aggregation_site.location,
+                    cost_per_km=self.params.aggregation.C_travel_per_km,
                 )
+                # Capped at 50% of the band's resources in this class.
                 band.resources -= min(travel_cost, band.resources * 0.5)
 
                 # Register attendance
@@ -319,7 +324,10 @@ class PovertyPointSimulation:
                     self.params.network.k_0, gamma
                 )
 
-            band.suffer_shortfall(vuln, sigma_eff, self.rng)
+            band.suffer_shortfall(
+                vuln, sigma_eff, self.rng,
+                mortality_scale=self.params.population.shortfall_mortality_scale,
+            )
 
             # Aggregators can call obligations for help
             if band.strategy == Strategy.AGGREGATOR and band.obligations:
@@ -330,7 +338,6 @@ class PovertyPointSimulation:
     def _apply_reproduction(self) -> None:
         """Apply reproduction with MLS fitness."""
         M_g = self.aggregation_site.effective_M_g
-        lam = self._eq_cache.get('lambda_total', self.params.signaling.lambda_W)
 
         for band in self.bands:
             if band.aggregation_history and band.aggregation_history[-1]:
@@ -339,8 +346,7 @@ class PovertyPointSimulation:
                     self.params.epsilon,
                     self.aggregation_site.n_attending,
                     self.params,
-                    band_quality=band.quality,
-                    M_g=M_g, lam=lam,
+                    M_g=M_g,
                 )
             else:
                 fitness = W_independent(self.params.sigma, self.params)
@@ -351,7 +357,8 @@ class PovertyPointSimulation:
                 fitness=fitness,
                 birth_rate=self.params.population.birth_rate,
                 death_rate=self.params.population.death_rate,
-                rng=self.rng
+                rng=self.rng,
+                carrying_capacity=self.params.population.carrying_capacity,
             )
 
             band.apply_storage_decay()
@@ -390,7 +397,7 @@ class PovertyPointSimulation:
         from .signaling_core import conflict_reduction, expected_signaling_benefit
         M_g = self.aggregation_site.effective_M_g
         r = conflict_reduction(M_g, M_g, self.params.conflict)
-        lam = self._eq_cache.get('lambda_total', self.params.signaling.lambda_W)
+        lam = self._eq_cache['lambda_W']
         B_lam = expected_signaling_benefit(
             lam, self.params.signaling.q_min, self.params.signaling.q_max
         )
@@ -417,7 +424,7 @@ class PovertyPointSimulation:
             sigma_effective=self.params.sigma * (1 - self.params.epsilon),
             in_shortfall=self.in_shortfall,
             shortfall_magnitude=self.shortfall_magnitude,
-            lambda_total=lam,
+            lambda_W=lam,
             B_lambda=B_lam,
             alpha_eff=self._eq_cache.get('alpha_eff', 1.0),
             beta_eff=self._eq_cache.get('beta_eff', 1.0),
@@ -449,8 +456,8 @@ class PovertyPointSimulation:
         # 2. Dispersal season
         self._run_dispersal_season()
 
-        # 3. Compute equilibrium lambda
-        self._compute_equilibrium_lambda()
+        # 3. Compute equilibrium state
+        self._compute_equilibrium_state()
 
         # 4. Strategy decisions
         self._run_strategy_decisions()
@@ -490,7 +497,7 @@ class PovertyPointSimulation:
                 print(f"  Year {self.year}: Pop={state.total_population}, "
                       f"Dominance={state.strategy_dominance:.2f}, "
                       f"M_g={state.effective_M_g:.1f}, "
-                      f"lambda={state.lambda_total:.3f}")
+                      f"lambda_W={state.lambda_W:.3f}")
 
         self.results.compute_summary(burn_in=self.params.burn_in)
 

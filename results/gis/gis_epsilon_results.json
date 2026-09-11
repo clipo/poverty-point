@@ -3,138 +3,138 @@
     {
       "name": "Poverty Point",
       "smithsonian": "16WC5",
-      "H": 0.7115035635965415,
-      "epsilon_gis": 0.22104101006309387,
+      "H": 0.7119844769950708,
+      "epsilon_gis": 0.2211904142105959,
       "n_classes": 4,
       "areas_km2": {
-        "Holocene (Alluvial Valley)": 1064.2,
-        "Pleistocene": 888.7,
-        "Holocene": 7.5,
+        "Holocene (Alluvial Valley)": 1069.4,
+        "Pleistocene": 883.1,
+        "Holocene": 7.9,
         "Outside (upland/non-LMV)": 0.0
       }
     },
     {
       "name": "Lower Jackson",
       "smithsonian": "16WC10",
-      "H": 0.7077950772431874,
-      "epsilon_gis": 0.21988890400025562,
+      "H": 0.7062949227734161,
+      "epsilon_gis": 0.2194228548106033,
       "n_classes": 4,
       "areas_km2": {
-        "Holocene (Alluvial Valley)": 1083.1,
-        "Pleistocene": 870.5,
-        "Holocene": 6.7,
+        "Holocene (Alluvial Valley)": 1092.4,
+        "Pleistocene": 861.4,
+        "Holocene": 6.6,
         "Outside (upland/non-LMV)": 0.0
       }
     },
     {
       "name": "Watson Brake",
       "smithsonian": "16OU175",
-      "H": 1.0125073488695475,
-      "epsilon_gis": 0.31455309367549317,
+      "H": 1.0242524337924537,
+      "epsilon_gis": 0.3182019094614787,
       "n_classes": 3,
       "areas_km2": {
-        "Holocene (Alluvial Valley)": 1048.0,
-        "Pleistocene": 428.9,
-        "Outside (upland/non-LMV)": 483.5
+        "Holocene (Alluvial Valley)": 908.9,
+        "Pleistocene": 330.1,
+        "Outside (upland/non-LMV)": 721.4
       }
     },
     {
       "name": "Caney",
       "smithsonian": "16CT5",
-      "H": 0.8094988601130209,
-      "epsilon_gis": 0.2514849606372021,
+      "H": 1.0007845939195499,
+      "epsilon_gis": 0.31091121508563563,
       "n_classes": 3,
       "areas_km2": {
-        "Holocene (Alluvial Valley)": 1349.8,
-        "Pleistocene": 429.6,
-        "Outside (upland/non-LMV)": 180.9
+        "Holocene (Alluvial Valley)": 1059.9,
+        "Pleistocene": 531.1,
+        "Outside (upland/non-LMV)": 369.4
       }
     },
     {
       "name": "Frenchman's Bend",
       "smithsonian": "16OU259",
-      "H": 1.0301083473886228,
-      "epsilon_gis": 0.3200211513070099,
+      "H": 0.9734889253558179,
+      "epsilon_gis": 0.302431338865232,
       "n_classes": 3,
       "areas_km2": {
-        "Holocene (Alluvial Valley)": 1005.4,
-        "Pleistocene": 459.0,
-        "Outside (upland/non-LMV)": 495.9
+        "Holocene (Alluvial Valley)": 1036.6,
+        "Pleistocene": 659.6,
+        "Outside (upland/non-LMV)": 264.1
       }
     },
     {
       "name": "Insley",
       "smithsonian": "16FR3",
-      "H": 0.6896109498143372,
-      "epsilon_gis": 0.2142396871872415,
+      "H": 0.6851382856010716,
+      "epsilon_gis": 0.21285017592411323,
       "n_classes": 3,
       "areas_km2": {
-        "Holocene (Alluvial Valley)": 801.6,
-        "Pleistocene": 1154.9,
-        "Outside (upland/non-LMV)": 3.8
+        "Holocene (Alluvial Valley)": 1104.1,
+        "Pleistocene": 856.3,
+        "Outside (upland/non-LMV)": 0.0
       }
     },
     {
       "name": "J.W. Copes",
       "smithsonian": "16MA47",
-      "H": 0.13610037490923665,
-      "epsilon_gis": 0.042281958768884596,
-      "n_classes": 3,
+      "H": 0.663262812363517,
+      "epsilon_gis": 0.20605417805785498,
+      "n_classes": 4,
       "areas_km2": {
-        "Holocene (Alluvial Valley)": 1900.8,
-        "Holocene": 59.6,
+        "Holocene (Alluvial Valley)": 1279.8,
+        "Pleistocene": 674.5,
+        "Holocene": 6.0,
         "Outside (upland/non-LMV)": 0.0
       }
     },
     {
       "name": "Cowpen Slough",
       "smithsonian": "16CT147",
-      "H": 0.514622348046431,
-      "epsilon_gis": 0.15987642147317152,
+      "H": 0.6261293799421049,
+      "epsilon_gis": 0.19451802865608905,
       "n_classes": 4,
       "areas_km2": {
-        "Holocene (Alluvial Valley)": 1701.7,
-        "Pleistocene": 130.9,
-        "Holocene": 26.4,
-        "Outside (upland/non-LMV)": 101.3
+        "Holocene (Alluvial Valley)": 1407.9,
+        "Pleistocene": 541.4,
+        "Holocene": 4.6,
+        "Outside (upland/non-LMV)": 6.4
       }
     },
     {
       "name": "Jaketown",
       "smithsonian": "22HU505",
-      "H": 0.04456355523389086,
-      "epsilon_gis": 0.013844446837496614,
-      "n_classes": 3,
+      "H": 0.05710242265698558,
+      "epsilon_gis": 0.017739865022386715,
+      "n_classes": 2,
       "areas_km2": {
-        "Holocene (Alluvial Valley)": 1946.1,
-        "Pleistocene": 0.7,
-        "Outside (upland/non-LMV)": 13.6
+        "Holocene (Alluvial Valley)": 1940.3,
+        "Pleistocene": 20.1
       }
     },
     {
       "name": "Claiborne",
       "smithsonian": "22HA501",
-      "H": 0.6452276501818895,
-      "epsilon_gis": 0.20045123990090824,
+      "H": 0.7132556964530372,
+      "epsilon_gis": 0.2215853407399591,
       "n_classes": 4,
       "areas_km2": {
-        "Holocene (Alluvial Valley)": 2.8,
-        "Pleistocene": 131.1,
-        "Holocene (Deltaic and Chenier Plains)": 268.7,
-        "Outside (upland/non-LMV)": 1557.7
+        "Holocene (Alluvial Valley)": 2.4,
+        "Pleistocene": 114.6,
+        "Holocene (Deltaic and Chenier Plains)": 384.1,
+        "Outside (upland/non-LMV)": 1459.2
       }
     },
     {
       "name": "Cedarland",
       "smithsonian": "22HA506",
-      "H": 0.6447034012663212,
-      "epsilon_gis": 0.20028837281808443,
+      "H": 0.7122174646778252,
+      "epsilon_gis": 0.2212627959039046,
       "n_classes": 4,
       "areas_km2": {
-        "Holocene (Alluvial Valley)": 2.7,
-        "Pleistocene": 130.4,
-        "Holocene (Deltaic and Chenier Plains)": 269.3,
-        "Outside (upland/non-LMV)": 1557.9
+        "Holocene (Alluvial Valley)": 2.6,
+        "Pleistocene": 117.6,
+        "Holocene (Deltaic and Chenier Plains)": 375.8,
+        "Outside (upland/non-LMV)": 1464.4
       }
     }
   ],
@@ -142,16 +142,16 @@
     "Poverty Point": 0.49,
     "Lower Jackson": 0.48,
     "Watson Brake": 0.43,
-    "Caney": 0.43,
     "Frenchman's Bend": 0.43,
+    "Caney": 0.43,
     "Insley": 0.43,
-    "J.W. Copes": 0.42,
     "Cowpen Slough": 0.42,
+    "J.W. Copes": 0.42,
     "Jaketown": 0.4,
     "Claiborne": 0.4,
     "Cedarland": 0.4
   },
-  "spearman_rho": 0.7016135979285366,
-  "spearman_p": 0.016117841759634776,
+  "spearman_rho": 0.2778201495153266,
+  "spearman_p": 0.40814223310705344,
   "buffer_km": 25.0
 }

@@ -1,0 +1,361 @@
+{
+  "schema": "monument_volumes/2",
+  "description": "Monument volume for each of the eleven Table 2 sites, with the method by which it was obtained. Built under blind-audit remediation ruling R5, which found that nine of the eleven observed volumes previously used had no source (audit finding B1) and that the Watson Brake figure was not regenerable from the repository (finding B3). Revised after task-4 review: uncertainty bands are two sided, and the Jaketown identification is restated as what the DEM shows rather than as a mound count.",
+  "created": "2026-09-03",
+  "revised": "2026-09-03",
+  "crowd_sizes": "WITHDRAWN. Per-site crowd sizes (n_agg) are withdrawn as analysis inputs under remediation ruling R5; they were attributed to a convergence-model literature that is never cited (audit findings B2, U2). This file deliberately contains no crowd-size field.",
+  "method_summary": {
+    "lidar": "Volume integrated from a 1 m USGS 3DEP DEM window above a local natural-ground baseline, over footprints delineated by morphological residual relief. Scripts: scripts/lidar/fetch_dem_windows.py then scripts/lidar/mound_volumes.py. Which delineated features are archaeological is recorded in data/lidar/accepted_components.json.",
+    "published": "Value taken from a published source held in this repository, with author, year and page.",
+    "none": "The site has no monument architecture; the volume is zero by observation, not by estimate.",
+    "unverified": "No volume could be obtained. Either the earthworks cannot be identified in the available DEM, or no published volume exists in this repository. No number is asserted."
+  },
+  "reading_the_uncertainty": "Every LiDAR volume carries a two-sided range across six base-surface estimators, three of which sit at or above the primary base and bound the volume from below, three at or beneath it bounding from above. Quote the range, not the point value alone. Where a site's footprint is also uncertain, a separate footprint_caveat says so.",
+  "sites": {
+    "Poverty Point": {
+      "trinomial": "16WC5",
+      "preferred": {
+        "volume_m3": 750000,
+        "method": "published",
+        "source": "Gibson 2000, quoted and cited in Sassaman 2005:338 ('the movement of 750,000 cubic meters of earth (Gibson, 2000)'); summary docs/references/summaries/sassaman_2005.md",
+        "note": "This is the manuscript's calibration anchor (\u00a76.1). It is the core-earthwork figure; the larger 1,000,000 m3 estimate includes Motley Mound and adjacent Macon Ridge features."
+      },
+      "alternative_published": [
+        {
+          "volume_m3": 1000000,
+          "source": "Kidder 2011, cited in Ward 2023:56 and Grooms 2022:74",
+          "scope": "full monumental landscape"
+        },
+        {
+          "volume_m3": 238500,
+          "source": "Kidder et al. 2009, cited in Ortmann 2010:663 and Peacock and Rafferty 2013:266",
+          "scope": "Mound A only"
+        },
+        {
+          "volume_m3": 765000,
+          "source": "Webb 1968:318 ('nearly one million cubic yards'), converted",
+          "scope": "total earthworks"
+        }
+      ],
+      "lidar_crosscheck": {
+        "volume_m3": 944033,
+        "method": "lidar",
+        "dem_source": "USGS 3DEP 1 m DEM, project LA_NortheastDOTD_2017_C20, tiles USGS_1M_15_x64y362_LA_NortheastDOTD_2017_C20.tif; USGS_1M_15_x65y362_LA_NortheastDOTD_2017_C20.tif",
+        "dem_resolution_m": 1.0,
+        "crs": "EPSG:26915",
+        "processing": {
+          "script": "scripts/lidar/mound_volumes.py",
+          "background_surface": "grey-scale opening, square element half-width 150 m",
+          "detection_threshold_m": 0.5,
+          "min_component_area_m2": 400,
+          "footprint_dilation_m": 10,
+          "base_surface": "trimmed constant: iterated median of a 10-60 m ring around each footprint, discarding ring pixels more than 0.4 m below the current level",
+          "accepted_component_ids": [
+            230
+          ],
+          "acceptance_record": "data/lidar/accepted_components.json",
+          "footprints": "data/lidar/poverty_point/poverty_point_footprints.geojson"
+        },
+        "uncertainty": {
+          "range_m3": [
+            386298,
+            4939430
+          ],
+          "factor": 12.8,
+          "two_sided": true,
+          "by_baseline_m3": {
+            "trimmed_constant": 944033,
+            "trimmed_constant_plus_0p5": 386298,
+            "ring_p90": 667875,
+            "ring_median": 1230232,
+            "upper_plane": 900997,
+            "full_ring_plane": 4939430
+          },
+          "how_each_bound_was_derived": {
+            "trimmed_constant": "primary. Iterated median of the ring's upper population: start at the ring median, discard ring pixels more than 0.4 m beneath the current level, repeat. Converges on the surface the monument stands on rather than the lower ground beyond the scarp or channel bank.",
+            "trimmed_constant_plus_0p5": "lower bound. The primary base raised 0.5 m, which is well inside the ambiguity of a terrace surface carrying about 0.3 m of agricultural micro-relief. A base half a metre higher is as admissible as the primary one, and it removes volume.",
+            "ring_p90": "lower bound. Constant base at the 90th percentile of the ring elevation, that is, the top of the surrounding natural ground rather than its centre.",
+            "ring_median": "upper bound. Constant base at the median of the whole ring, untrimmed, so it is pulled down wherever the ring samples a channel or the ground beyond a scarp.",
+            "upper_plane": "upper bound. Least-squares plane through the ring's upper envelope. At a monument standing on a scarp crest the plane tilts down beneath the footprint and counts natural relief as fill.",
+            "full_ring_plane": "upper bound. Ordinary least-squares plane through the whole ring. Same tilt problem as above, plus the untrimmed ring's downward pull. The loosest of the six."
+          },
+          "note": "Baseline choice dominates; delineation parameters barely move the total. The band is deliberately two sided. Reporting only the estimators that exceed the primary value would understate the uncertainty, because a base half a metre higher than the primary one is as admissible as a base lower than it.",
+          "footprint_caveat": "The footprint is a single 2.41 km2 connected component, because the six concentric ridges stand only 1-2 m above the plaza and merge with Mound A at the 0.5 m detection threshold. It therefore also contains natural Macon Ridge relief standing above the 29.71 m base. The top of the range, 4,939,430 m3 from a plane fitted across that whole footprint, is not a serious estimate and should not be quoted; it is retained only to show how badly a plane fit behaves at this footprint size."
+        }
+      },
+      "crosscheck_ratio_lidar_over_published": {
+        "vs_750000": 1.26,
+        "vs_1000000": 0.94
+      },
+      "crosscheck_caveat": "The site-scale agreement is better than the feature-scale agreement, and some of it is offsetting error. Detected on its own, Mound A reads 344,033 m3 against the published 238,500 m3, which is 44% high, while the low ridges are not resolved separately at all. Read the 1.26 and 0.94 ratios as a coarse check that the pipeline is the right order of magnitude at site scale, not as evidence that it measures individual features accurately."
+    },
+    "Watson Brake": {
+      "trinomial": "16OU175",
+      "preferred": {
+        "volume_m3": 37546,
+        "method": "lidar",
+        "dem_source": "USGS 3DEP 1 m DEM, project LA_NortheastDOTD_2017_C20, tiles USGS_1M_15_x58y359_LA_NortheastDOTD_2017_C20.tif",
+        "dem_resolution_m": 1.0,
+        "crs": "EPSG:26915",
+        "processing": {
+          "script": "scripts/lidar/mound_volumes.py",
+          "background_surface": "grey-scale opening, square element half-width 60 m",
+          "detection_threshold_m": 0.5,
+          "min_component_area_m2": 200,
+          "footprint_dilation_m": 8,
+          "base_surface": "trimmed constant: iterated median of a 8-40 m ring around each footprint, discarding ring pixels more than 0.4 m below the current level",
+          "accepted_component_ids": [
+            805,
+            920,
+            929,
+            941,
+            1062,
+            1075,
+            1098
+          ],
+          "acceptance_record": "data/lidar/accepted_components.json",
+          "footprints": "data/lidar/watson_brake/watson_brake_footprints.geojson"
+        },
+        "uncertainty": {
+          "range_m3": [
+            22195,
+            76258
+          ],
+          "factor": 3.4,
+          "two_sided": true,
+          "by_baseline_m3": {
+            "trimmed_constant": 37546,
+            "trimmed_constant_plus_0p5": 22195,
+            "ring_p90": 28186,
+            "ring_median": 74532,
+            "upper_plane": 61609,
+            "full_ring_plane": 76258
+          },
+          "how_each_bound_was_derived": {
+            "trimmed_constant": "primary. Iterated median of the ring's upper population: start at the ring median, discard ring pixels more than 0.4 m beneath the current level, repeat. Converges on the surface the monument stands on rather than the lower ground beyond the scarp or channel bank.",
+            "trimmed_constant_plus_0p5": "lower bound. The primary base raised 0.5 m, which is well inside the ambiguity of a terrace surface carrying about 0.3 m of agricultural micro-relief. A base half a metre higher is as admissible as the primary one, and it removes volume.",
+            "ring_p90": "lower bound. Constant base at the 90th percentile of the ring elevation, that is, the top of the surrounding natural ground rather than its centre.",
+            "ring_median": "upper bound. Constant base at the median of the whole ring, untrimmed, so it is pulled down wherever the ring samples a channel or the ground beyond a scarp.",
+            "upper_plane": "upper bound. Least-squares plane through the ring's upper envelope. At a monument standing on a scarp crest the plane tilts down beneath the footprint and counts natural relief as fill.",
+            "full_ring_plane": "upper bound. Ordinary least-squares plane through the whole ring. Same tilt problem as above, plus the untrimmed ring's downward pull. The loosest of the six."
+          },
+          "note": "Baseline choice dominates; delineation parameters barely move the total. The band is deliberately two sided. Reporting only the estimators that exceed the primary value would understate the uncertainty, because a base half a metre higher than the primary one is as admissible as a base lower than it."
+        },
+        "source": "This analysis. Supersedes the 27,065 m3 figure of Manuscript \u00a75.1, whose per-mound polygons were digitized outside the repository and never archived (audit finding B3)."
+      },
+      "prior_project_estimate": {
+        "volume_m3": 27065,
+        "source": "Manuscript \u00a75.1; per-mound polygon integration on State of Louisiana LiDAR with 22.0 m and 21.5 m cluster baselines. Per-cluster breakdown: K/A/B/C/D plus ridge 17,986; E plus ridge 6,267; J plus ridge 1,939; I 518; G and H 192; F 163.",
+        "reproducibility": "NOT REGENERABLE. The eight cluster polygons were hand-digitized and are not stored in the repository."
+      },
+      "crosscheck_ratio_lidar_over_prior": 1.39,
+      "published_dimensions": "Oval of 11 mounds with connecting ridges; enclosure about 300 by 200 m; tallest mound (Gentry, Mound A) 7.5 m high (Saunders et al. 2005:632).",
+      "height_discrepancy": "The tallest accepted component reaches 9.09 m above its local base against the 7.5 m Saunders et al. 2005:632 publish for Gentry Mound, a 21% difference. This is the only external check on any LiDAR height in this task and it does not agree. Two explanations are available and they are not exclusive. The component is a merged mound-and-ridge cluster rather than Gentry Mound alone, so its maximum need not be that mound's summit height. And the published height may be measured from a different reference than the trimmed-constant base of 21.96 m used here. If instead the base is too low, the volume is overstated, which is the direction of the upper part of the reported range.",
+      "note": "The 27,065 and 37,546 figures differ mainly in footprint extent, not in baseline; the per-component base elevations here (21.1-22.2 m) bracket the published 22.0 and 21.5 m cluster baselines. The delineation behind the value here is archived as a vector layer and the acceptance rule is the site polygon. Note that 27,065 falls inside this analysis's uncertainty range."
+    },
+    "Lower Jackson": {
+      "trinomial": "16WC10",
+      "preferred": {
+        "volume_m3": 1182,
+        "method": "lidar",
+        "dem_source": "USGS 3DEP 1 m DEM, project LA_NortheastDOTD_2017_C20, tiles USGS_1M_15_x64y361_LA_NortheastDOTD_2017_C20.tif",
+        "dem_resolution_m": 1.0,
+        "crs": "EPSG:26915",
+        "processing": {
+          "script": "scripts/lidar/mound_volumes.py",
+          "background_surface": "grey-scale opening, square element half-width 60 m",
+          "detection_threshold_m": 0.5,
+          "min_component_area_m2": 200,
+          "footprint_dilation_m": 8,
+          "base_surface": "trimmed constant: iterated median of a 8-40 m ring around each footprint, discarding ring pixels more than 0.4 m below the current level",
+          "accepted_component_ids": [
+            270
+          ],
+          "acceptance_record": "data/lidar/accepted_components.json",
+          "footprints": "data/lidar/lower_jackson/lower_jackson_footprints.geojson"
+        },
+        "uncertainty": {
+          "range_m3": [
+            764,
+            2774
+          ],
+          "factor": 3.6,
+          "two_sided": true,
+          "by_baseline_m3": {
+            "trimmed_constant": 1182,
+            "trimmed_constant_plus_0p5": 764,
+            "ring_p90": 1126,
+            "ring_median": 2774,
+            "upper_plane": 1924,
+            "full_ring_plane": 1924
+          },
+          "how_each_bound_was_derived": {
+            "trimmed_constant": "primary. Iterated median of the ring's upper population: start at the ring median, discard ring pixels more than 0.4 m beneath the current level, repeat. Converges on the surface the monument stands on rather than the lower ground beyond the scarp or channel bank.",
+            "trimmed_constant_plus_0p5": "lower bound. The primary base raised 0.5 m, which is well inside the ambiguity of a terrace surface carrying about 0.3 m of agricultural micro-relief. A base half a metre higher is as admissible as the primary one, and it removes volume.",
+            "ring_p90": "lower bound. Constant base at the 90th percentile of the ring elevation, that is, the top of the surrounding natural ground rather than its centre.",
+            "ring_median": "upper bound. Constant base at the median of the whole ring, untrimmed, so it is pulled down wherever the ring samples a channel or the ground beyond a scarp.",
+            "upper_plane": "upper bound. Least-squares plane through the ring's upper envelope. At a monument standing on a scarp crest the plane tilts down beneath the footprint and counts natural relief as fill.",
+            "full_ring_plane": "upper bound. Ordinary least-squares plane through the whole ring. Same tilt problem as above, plus the untrimmed ring's downward pull. The loosest of the six."
+          },
+          "note": "Baseline choice dominates; delineation parameters barely move the total. The band is deliberately two sided. Reporting only the estimators that exceed the primary value would understate the uncertainty, because a base half a metre higher than the primary one is as admissible as a base lower than it."
+        },
+        "source": "This analysis."
+      },
+      "published_volume": null,
+      "note": "A single conical mound, 3.55 m above its local base, lying 7 m from the recorded site coordinate. No published volume for the mound was found in this repository."
+    },
+    "Jaketown": {
+      "trinomial": "22HU505",
+      "preferred": {
+        "volume_m3": 17355,
+        "method": "lidar",
+        "dem_source": "USGS 3DEP 1 m DEM, project MS_Central_Delta_2018_D18, tiles USGS_1M_15_x73y368_MS_Central_Delta_2018_D18.tif; USGS_1M_15_x73y369_MS_Central_Delta_2018_D18.tif",
+        "dem_resolution_m": 1.0,
+        "crs": "EPSG:26915",
+        "processing": {
+          "script": "scripts/lidar/mound_volumes.py",
+          "background_surface": "grey-scale opening, square element half-width 40 m",
+          "detection_threshold_m": 1.0,
+          "min_component_area_m2": 500,
+          "footprint_dilation_m": 8,
+          "base_surface": "trimmed constant: iterated median of a 8-40 m ring around each footprint, discarding ring pixels more than 0.4 m below the current level",
+          "accepted_component_ids": [
+            62,
+            63
+          ],
+          "acceptance_record": "data/lidar/accepted_components.json",
+          "footprints": "data/lidar/jaketown/jaketown_footprints.geojson"
+        },
+        "uncertainty": {
+          "range_m3": [
+            13980,
+            19075
+          ],
+          "factor": 1.4,
+          "two_sided": true,
+          "by_baseline_m3": {
+            "trimmed_constant": 17355,
+            "trimmed_constant_plus_0p5": 13980,
+            "ring_p90": 16109,
+            "ring_median": 19075,
+            "upper_plane": 18910,
+            "full_ring_plane": 19041
+          },
+          "how_each_bound_was_derived": {
+            "trimmed_constant": "primary. Iterated median of the ring's upper population: start at the ring median, discard ring pixels more than 0.4 m beneath the current level, repeat. Converges on the surface the monument stands on rather than the lower ground beyond the scarp or channel bank.",
+            "trimmed_constant_plus_0p5": "lower bound. The primary base raised 0.5 m, which is well inside the ambiguity of a terrace surface carrying about 0.3 m of agricultural micro-relief. A base half a metre higher is as admissible as the primary one, and it removes volume.",
+            "ring_p90": "lower bound. Constant base at the 90th percentile of the ring elevation, that is, the top of the surrounding natural ground rather than its centre.",
+            "ring_median": "upper bound. Constant base at the median of the whole ring, untrimmed, so it is pulled down wherever the ring samples a channel or the ground beyond a scarp.",
+            "upper_plane": "upper bound. Least-squares plane through the ring's upper envelope. At a monument standing on a scarp crest the plane tilts down beneath the footprint and counts natural relief as fill.",
+            "full_ring_plane": "upper bound. Ordinary least-squares plane through the whole ring. Same tilt problem as above, plus the untrimmed ring's downward pull. The loosest of the six."
+          },
+          "note": "Baseline choice dominates; delineation parameters barely move the total. The band is deliberately two sided. Reporting only the estimators that exceed the primary value would understate the uncertainty, because a base half a metre higher than the primary one is as admissible as a base lower than it.",
+          "footprint_caveat": "The footprint covers two mounds, not the site. See coverage below: most of Jaketown's documented mound inventory is not included, so the footprint uncertainty is far larger than the baseline uncertainty this range measures."
+        },
+        "source": "This analysis. Covers two detected mounds only, not the site."
+      },
+      "published_volume": null,
+      "coverage": "PARTIAL. Two unnamed mounds only; the rest of the site inventory is UNVERIFIED.",
+      "what_was_measured": "Two compact mounds astride the highway grade, 256 m and 198 m from the recorded site coordinate, standing 4.92 m and 8.06 m above their local bases, contributing 6,835 m3 and 10,520 m3. That is what the 1 m DEM resolves in the window. It is not a count of the mounds surviving at Jaketown, and neither component is tied to a named mound or given a period assignment by any source held in this repository.",
+      "documented_site_inventory": "At least three Poverty Point-period mounds among fifteen or more total mounds at the site (Manuscript \u00a75.1, citing Grooms et al. 2023, Lehmann 1982 and Ward et al. 2022); Table 2 codes Jaketown 'small (3 PP-period mounds)'. Gibson 1994 refers separately to Mound G at Jaketown (docs/references/claims/gibson_1994_claims.md).",
+      "note": "Not usable as a Poverty Point-period construction total, for two reasons pulling in opposite directions. It omits most of the site's documented mounds, which makes it an undercount of total earthwork. And neither measured mound has a period assignment, while the larger of the two is on its size the less likely to be Poverty Point period, which makes it an overcount of Poverty Point-period earthwork. Treat it as a measurement of two mounds and nothing more."
+    },
+    "J.W. Copes": {
+      "trinomial": "16MA47",
+      "preferred": {
+        "volume_m3": 0,
+        "method": "none",
+        "source": "Manuscript Table 2 records no monument architecture at J.W. Copes. Consistent with the 1 m DEM window, which has 3.0 m of total relief and no mound form at the site coordinate.",
+        "note": "Supersedes the unsourced 500 m3 previously carried in \u00a7S17.2, which contradicted Table 2's own 'none' entry (audit finding B1)."
+      }
+    },
+    "Cowpen Slough": {
+      "trinomial": "16CT147",
+      "preferred": {
+        "volume_m3": 0,
+        "method": "none",
+        "source": "Manuscript Table 2 records no monument architecture at Cowpen Slough. Ramenofsky 1986, 1991 describe it as a Late Archaic / Poverty Point-period hamlet with small-scale residential evidence and no monument architecture (summary docs/references/summaries/ramenofsky_1991.md). The 1 m DEM window shows no mound form at the site coordinate.",
+        "note": "Supersedes the unsourced 500 m3 previously carried in \u00a7S17.2, which contradicted Table 2's own 'none' entry (audit finding B1)."
+      }
+    },
+    "Insley": {
+      "trinomial": "16FR3",
+      "preferred": {
+        "volume_m3": null,
+        "method": "unverified",
+        "source": null,
+        "note": "1 m 3DEP coverage is available and was processed. The site coordinate falls on a cultivated field with no mound-form relief, and every feature detected in the window lies on the natural drainage corridor crossing it. No published volume for Insley exists in this repository. The previously used 14,000 m3 has no source (audit finding B1) and is withdrawn."
+      }
+    },
+    "Caney": {
+      "trinomial": "16CT5",
+      "preferred": {
+        "volume_m3": null,
+        "method": "unverified",
+        "source": null,
+        "note": "1 m 3DEP coverage is available and was processed at 1.2 km, 5 km and 10 km window widths. No six-mound arc, mound row or partial elliptical enclosure of the kind Gibson 1994 describes appears anywhere in 100 km2 around the coordinate; see results/lidar/caney_search10km.json. The recorded coordinate is regionally supported by Gibson 1994 and Byrd 2008, which place Caney Mounds in the Catahoula-Larto lowland, but is not the site location. No published volume exists in this repository. The previously used 5,000 m3 has no source (audit finding B1) and is withdrawn; so is the Table 2 gloss of '~1.2x Watson Brake', which the audit traced to a misread predicted/observed ratio (finding C10). The site's position itself is unresolved: see data/site_coordinates_audit.md."
+      }
+    },
+    "Frenchman's Bend": {
+      "trinomial": "16OU259",
+      "preferred": {
+        "volume_m3": null,
+        "method": "unverified",
+        "source": null,
+        "note": "1 m 3DEP coverage is available and was processed, but the site now lies inside a residential subdivision and golf course. Every feature detected is a building pad, street embankment or landscaped bank, and the pre-development ground surface is not recoverable from this DEM. The previously used 2,000 m3 has no source (audit finding B1) and is withdrawn."
+      },
+      "published_dimensions": "Gibson 1994:172 gives Frenchman's Bend Mound D as about 1 m high and 20-25 m in diameter, one of the smallest Archaic mounds in the Lower Mississippi Valley. This is a single mound, not a site total, and no volume is published."
+    },
+    "Claiborne": {
+      "trinomial": "22HA501",
+      "preferred": {
+        "volume_m3": null,
+        "method": "unverified",
+        "source": null,
+        "note": "The site was largely destroyed during Hancock County Port and Harbor construction (Baumgartel 2024:4). No USGS 3DEP 1 m DEM covers it: the three 1 m projects that tile this location (LA_2021GreaterNewOrleans_C22, LA_2021FloridaParishes_C24, LA_UpperDeltaPlain_2017) are Louisiana acquisitions and carry no data east of the Pearl River, where the site lies in Hancock County, Mississippi. Verified by reading all three windows, each of which returns zero valid pixels. No published volume exists in this repository. The previously used 3,000 m3 has no source (audit finding B1) and is withdrawn."
+      },
+      "published_dimensions": "A horseshoe-shaped midden about 250 m across of black sand, Rangia and some oyster shell, plus a small conical sand mound about 25 m in diameter and 1.5 m high standing 170 m east of the midden (Baumgartel 2024:5, citing Bruseth 1980; see also Webb 1982).",
+      "geometric_estimate_from_published_dimensions": {
+        "conical_mound_m3": {
+          "as_cone": 245,
+          "as_paraboloid": 368
+        },
+        "basis": "25 m diameter, 1.5 m height (Baumgartel 2024:5). Cone: pi*r^2*h/3. Paraboloid: pi*r^2*h/2.",
+        "status": "DERIVED, NOT PUBLISHED. Offered only as an order-of-magnitude check on the conical mound. It excludes the shell midden ring, whose thickness is not published in any source held here, so it is not a site volume and must not be used as one."
+      }
+    },
+    "Cedarland": {
+      "trinomial": "22HA506",
+      "preferred": {
+        "volume_m3": null,
+        "method": "unverified",
+        "source": null,
+        "note": "The site was destroyed by the same harbor construction and by bulldozing that removed roughly 30 cm of midden (Kidder, Baumgartel and Bruseth 2025). No USGS 3DEP 1 m DEM covers it, for the same state-boundary reason as Claiborne. No published volume or full dimensions for the semicircular shell midden exist in this repository. The previously used 1,000 m3 has no source (audit finding B1) and is withdrawn."
+      }
+    }
+  },
+  "summary": {
+    "lidar_derived": [
+      "Watson Brake",
+      "Lower Jackson",
+      "Jaketown"
+    ],
+    "published": [
+      "Poverty Point"
+    ],
+    "none_by_observation": [
+      "J.W. Copes",
+      "Cowpen Slough"
+    ],
+    "unverified": [
+      "Insley",
+      "Caney",
+      "Frenchman's Bend",
+      "Claiborne",
+      "Cedarland"
+    ],
+    "partial_coverage": [
+      "Jaketown"
+    ]
+  }
+}

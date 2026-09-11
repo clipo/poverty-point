@@ -7,12 +7,13 @@ Agents:
 """
 
 from dataclasses import dataclass, field
-from typing import List, Dict, Tuple
+from typing import List, Dict, Optional, Tuple
 from enum import Enum
 import numpy as np
 
 from .parameters import SimulationParameters, W_aggregator, W_independent
 from .signaling_core import (
+    AggregationParams,
     equilibrium_investment,
     exotic_signaling_cost,
     exotic_signal_value,
@@ -35,6 +36,43 @@ EXOTIC_SOURCES: Dict[str, float] = {
     'steatite':      900.0,   # Appalachian region
     'copper':       1600.0,   # Great Lakes
 }
+
+
+# Upper bound on a band's stored resources. Supplemental section S1.2
+# defines resources as normalized to 0-1; this is that bound.
+STORAGE_CAP: float = 1.0
+
+
+def density_dependence(size: float, carrying_capacity: float) -> float:
+    """Logistic density term ``1 - size/K``.
+
+    Scales the surplus of the per-capita birth rate above replacement, so a
+    band at capacity recruits only enough to replace its dead and a band
+    well below capacity recruits at close to its unconstrained rate. The
+    term is negative above capacity, which is what gives an overshooting
+    band a restoring force rather than a driftless random walk; the birth
+    rate it produces is floored at zero in ``Band.reproduce``. Returns 0
+    for a non-positive capacity.
+    """
+    if carrying_capacity <= 0:
+        return 0.0
+    return 1.0 - size / carrying_capacity
+
+
+def initial_quality(size: int, resources: float,
+                    q_min: float = 0.2, q_max: float = 2.0) -> float:
+    """Productive capacity a band is initialized with.
+
+    q = 0.04 * size * (0.5 + resources), clipped to [q_min, q_max].
+
+    This is the initialization rule of supplemental section S1.2: capacity
+    is drawn from band size and resources and bounded to [0.2, 2.0]. It is
+    held fixed for the life of a run, matching the general framework, which
+    also holds q fixed. ``Band.update_quality`` recomputes capacity from
+    current size, resources and network degree and is used only by the
+    core simulation class.
+    """
+    return float(np.clip(0.04 * size * (0.5 + resources), q_min, q_max))
 
 
 @dataclass
@@ -107,25 +145,28 @@ class Band:
                         params: SimulationParameters,
                         rng: np.random.Generator,
                         M_g: float = 0.0,
-                        lam: float = -1.0,
-                        site_location: Tuple[float, float] | None = None,
-                        memory_effect: bool = True) -> Strategy:
+                        destination: Optional[Tuple[float, float]] = None) -> Strategy:
         """
-        Decide whether to aggregate based on MLS fitness comparison.
+        Decide whether to aggregate from the canonical fitness comparison.
 
-        Uses soft-max decision rule with memory effects. Travel distance is
-        measured to the actual aggregation site when provided.
+        Payoff-biased choice (logit on W_agg - W_ind, temperature tau = 0.1)
+        with a small memory adjustment. M_g is the gathering site's realized
+        effective stock.
+
+        ``destination`` is the gathering site the travel cost is charged
+        against. It defaults to the region centre, where the core
+        simulation class places its site. The integrated class passes the
+        aggregation site's own location, so the distance the decision
+        charges is the distance the resource ledger deducts against.
         """
-        # Calculate expected fitness using MLS framework
-        if site_location is None:
-            site_location = (params.environment.region_size / 2,
-                             params.environment.region_size / 2)
-        travel_dist = self.calculate_travel_distance(site_location)
+        if destination is None:
+            destination = (params.environment.region_size / 2,
+                           params.environment.region_size / 2)
+        travel_dist = self.calculate_travel_distance(destination)
         E_W_agg = W_aggregator(
             sigma, epsilon, expected_n, params,
-            band_quality=self.quality,
             travel_distance=travel_dist,
-            M_g=M_g, lam=lam,
+            M_g=M_g,
         )
         E_W_ind = W_independent(sigma, params)
 
@@ -133,23 +174,24 @@ class Band:
         fitness_diff = E_W_agg - E_W_ind
 
         # Memory effect: recent experience influences decision
-        if memory_effect and len(self.fitness_history) >= 5:
+        adj = params.memory_adjustment
+        if adj != 0.0 and len(self.fitness_history) >= 5:
             recent_fitness = np.mean(self.fitness_history[-5:])
             long_term_fitness = np.mean(self.fitness_history)
 
             if self.aggregation_history[-1]:
                 if recent_fitness > long_term_fitness:
-                    fitness_diff += 0.05
+                    fitness_diff += adj
                 else:
-                    fitness_diff -= 0.05
+                    fitness_diff -= adj
             else:
                 if recent_fitness > long_term_fitness:
-                    fitness_diff -= 0.05
+                    fitness_diff -= adj
                 else:
-                    fitness_diff += 0.05
+                    fitness_diff += adj
 
         # Probabilistic choice (sigmoid with temperature)
-        temperature = 10.0
+        temperature = 10.0  # inverse temperature; tau = 1/temperature = 0.1 in the manuscript's Boltzmann convention
         p_aggregate = 1.0 / (1.0 + np.exp(-temperature * fitness_diff))
 
         if rng.random() < p_aggregate:
@@ -166,9 +208,18 @@ class Band:
 
     def calculate_travel_cost(self,
                               destination: Tuple[float, float],
-                              cost_per_km: float = 0.0005) -> float:
+                              cost_per_km: float = AggregationParams.C_travel_per_km
+                              ) -> float:
         """
         Calculate travel cost to a destination.
+
+        The default is the analytical travel coefficient
+        ``AggregationParams.C_travel_per_km``, so the resource ledger
+        charges the rate the strategy comparison prices. The simulation
+        classes pass the parameter explicitly in any case. The method
+        default was previously 0.0005 while the analytical functions
+        charged 0.0004, a 25% discrepancy that reached every reported run
+        (audit finding C17).
 
         Args:
             destination: (x, y) coordinates
@@ -189,7 +240,7 @@ class Band:
         Uses x*(q) = sqrt(lam * (q^2 - q_min^2)) with stochastic noise.
 
         Args:
-            lam: Current total lambda
+            lam: Within-group reward lambda_W (derived from the labor anchor; only lambda_W prices the schedule)
             q_min: Minimum population quality
             rng: Random number generator
 
@@ -229,9 +280,7 @@ class Band:
             return False
 
         acquired_any = False
-        # Base probability scales with band quality (productive capacity):
-        # b_base = 0.25 * (1 + q/(1+q)), per the ODD submodel specification.
-        base_prob = 0.25 * (1 + self.quality / (1 + self.quality))
+        base_prob = 0.25 * (1 + self.prestige / (1 + self.prestige))
 
         for material, distance in EXOTIC_SOURCES.items():
             cost = exotic_signaling_cost(distance)
@@ -253,11 +302,22 @@ class Band:
 
         return acquired_any
 
-    def apply_storage_decay(self, decay_rate: float = 0.05) -> None:
-        """Apply storage decay on resources exceeding 1.0."""
-        if self.resources > 1.0:
-            excess = self.resources - 1.0
-            self.resources = 1.0 + excess * (1.0 - decay_rate)
+    def apply_storage_decay(self) -> None:
+        """Hold band resources inside the documented [0, 1] range.
+
+        Supplemental section S1.2 defines resources as normalized to 0-1.
+        The previous rule kept only 95% of the excess above 1.0 each year,
+        which is not a cap: harvest ran ahead of that decay, so resources
+        drifted to a median of 9.7 and a maximum of 35 over a 200-year run.
+        Because the per-capita birth rate carries a factor of (0.5 + R),
+        that drift silently multiplied recruitment about sevenfold and left
+        the demographic equilibrium resting on a quantity the ODD says is
+        bounded (remediation ruling R13).
+
+        Surplus above the cap is a genuine loss: a mobile band cannot carry
+        or store an unlimited surplus between seasons.
+        """
+        self.resources = float(np.clip(self.resources, 0.0, STORAGE_CAP))
 
     def form_obligation(self,
                         partner_id: int,
@@ -288,86 +348,84 @@ class Band:
                   fitness: float,
                   birth_rate: float,
                   death_rate: float,
-                  rng: np.random.Generator) -> None:
-        """Update population based on fitness.
+                  rng: np.random.Generator,
+                  carrying_capacity: float = 25.0) -> None:
+        """Update band size by one year of births and deaths.
 
-        Both births and deaths are fitness-weighted: births scale with
-        fitness and resource state; the death rate scales with (2 - fitness)
-        bounded to [0.5, 2.0]x the baseline, so high-fitness bands lose
-        fewer members and low-fitness bands lose more.
+        The unconstrained per-capita birth rate is weighted by realized
+        fitness and resources, ``b_max = b * W * (0.5 + R)``. Density
+        dependence then acts on the surplus above replacement,
+
+            b_eff = max(0, d + (b_max - d) * (1 - size/K))
+
+        so expected net growth is ``size * (b_max - d) * (1 - size/K)``,
+        the discrete logistic with intrinsic rate ``b_max - d``. Births
+        balance deaths exactly at ``size = K``, which makes K the
+        equilibrium band size rather than a recruitment-shutoff point, and
+        the term is negative above K so an overshooting band is pulled
+        back rather than left to wander.
+        Deaths are drawn at the baseline per-capita rate throughout, so
+        Table S2's sourced rates set the intrinsic growth rate and K sets
+        where it goes to zero. A band already below replacement
+        (``b_max <= d``) is shrinking on its own and takes no density term.
+
+        Shortfall mortality is applied separately and is not part of this
+        balance, so a run's realized mean band size sits somewhat below K.
+
+        Without the density term band size has no interior equilibrium and
+        the size bounds of ``PopulationParameters`` act as attractors
+        rather than as safety limits: runs end pinned at 5 or at 50
+        (remediation ruling R8).
         """
-        effective_birth_rate = birth_rate * fitness * (0.5 + self.resources)
-        births = rng.binomial(self.size, min(effective_birth_rate, 0.99))
-        effective_death_rate = death_rate * float(np.clip(2.0 - fitness, 0.5, 2.0))
-        deaths = rng.binomial(self.size, min(effective_death_rate, 0.99))
+        b_max = birth_rate * fitness * (0.5 + self.resources)
+        if b_max > death_rate:
+            effective_birth_rate = death_rate + (b_max - death_rate) * (
+                density_dependence(self.size, carrying_capacity)
+            )
+        else:
+            effective_birth_rate = b_max
+        births = rng.binomial(self.size, min(max(effective_birth_rate, 0.0), 0.99))
+        deaths = rng.binomial(self.size, death_rate)
         self.size = max(1, self.size + births - deaths)
 
     def suffer_shortfall(self,
                          vulnerability: float,
                          sigma: float,
-                         rng: np.random.Generator) -> int:
+                         rng: np.random.Generator,
+                         mortality_scale: float = 1.0) -> int:
         """
-        Suffer mortality during environmental shortfall.
+        Suffer mortality during an environmental shortfall.
 
-        Vulnerability is derived from network degree:
-        alpha(k) = 1/(1 + gamma*k).
+        The per-event mortality fraction is
+
+            mu = scale * (1 - exp(-alpha(k) * sigma))
+
+        where the vulnerability alpha(k) = 1/(1 + gamma*k) is derived from
+        network degree, so a well connected aggregator loses a smaller
+        fraction than an independent at the baseline degree.
+
+        The scale is a separate parameter because the unscaled bracket
+        1 - exp(-alpha(k) sigma) is an exponential-hazard form of the
+        analytical vulnerability 1 - S = alpha(k) sigma (it equals that
+        loss to first order in alpha sigma, and is smaller at finite
+        values: 0.41 against 0.48 at the Poverty Point aggregator
+        parameters). Either is a per-period fitness quantity rather than
+        a literal fraction of a band killed by one event; read literally
+        the bracket removes about 41% of an aggregating band and 47% of an
+        independent band per shortfall year, which no source supports.
+        The scale sets the expected per-capita annual shortfall mortality
+        instead; see ``PopulationParameters.shortfall_mortality_scale``
+        for the anchor and the value. Note that the bracket is not the
+        survival factor S itself, as this docstring said until
+        2026-09-10 (external audit finding 17).
         """
-        mortality_rate = 1.0 - np.exp(-vulnerability * sigma)
-        deaths = rng.binomial(self.size, min(mortality_rate, 0.99))
+        mortality_rate = mortality_scale * (
+            1.0 - np.exp(-vulnerability * sigma)
+        )
+        mortality_rate = float(np.clip(mortality_rate, 0.0, 0.99))
+        deaths = rng.binomial(self.size, mortality_rate)
         self.size = max(1, self.size - deaths)
         return deaths
-
-    def fission(self,
-                new_band_id: int,
-                rng: np.random.Generator,
-                q_min: float = 0.2,
-                q_max: float = 2.0) -> "Band":
-        """Split this band, returning a daughter band.
-
-        The daughter takes half the parent's members and resources,
-        inherits the parent's monument-investment history and obligation
-        network at half weight, receives half the exotic holdings, and
-        settles near the parent's home range. The parent keeps its own
-        contribution history and network at full weight.
-        """
-        daughter_size = self.size // 2
-        self.size = self.size - daughter_size
-
-        daughter_resources = self.resources / 2.0
-        self.resources -= daughter_resources
-
-        daughter_exotics = {}
-        for material, count in self.exotic_goods.items():
-            take = count // 2
-            daughter_exotics[material] = take
-            self.exotic_goods[material] = count - take
-
-        jitter = rng.uniform(-20.0, 20.0, size=2)
-        daughter_location = (self.home_location[0] + float(jitter[0]),
-                             self.home_location[1] + float(jitter[1]))
-
-        daughter_quality = float(np.clip(
-            self.quality * (1.0 + rng.normal(0.0, 0.1)), q_min, q_max
-        ))
-
-        daughter = Band(
-            band_id=new_band_id,
-            size=max(1, daughter_size),
-            home_location=daughter_location,
-            strategy=self.strategy,
-            quality=daughter_quality,
-            resources=daughter_resources,
-        )
-        daughter.monument_contributions = self.monument_contributions * 0.5
-        daughter.prestige = self.prestige * 0.5
-        daughter.exotic_goods = daughter_exotics
-        daughter.obligations = {
-            partner_id: strength * 0.5
-            for partner_id, strength in self.obligations.items()
-        }
-        daughter.seasonal_k = self.seasonal_k
-        daughter.network_degree_value = self.network_degree_value
-        return daughter
 
 
 @dataclass
@@ -452,13 +510,10 @@ def create_bands(n_bands: int,
         strategy = (Strategy.AGGREGATOR if rng.random() < strategy_probs[0]
                     else Strategy.INDEPENDENT)
 
-        size = int(initial_size + rng.integers(-5, 6))
+        size = initial_size + rng.integers(-5, 6)
         resources = 0.4 + 0.2 * rng.random()
 
-        # Initialize quality from band size and resources
-        base_scale = 0.04
-        quality = base_scale * size * (0.5 + resources)
-        quality = float(np.clip(quality, q_min, q_max))
+        quality = initial_quality(size, resources, q_min, q_max)
 
         band = Band(
             band_id=i,

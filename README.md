@@ -29,16 +29,19 @@ The framework treats convergence dynamics (Grooms et al. 2023; Kidder and Grooms
 
 The framework delivers three classes of empirical evaluation: independent tests with stated bounds, calibration anchors, and consistency demonstrations conditional on inputs the framework does not derive. The §6 status table and the §7.4 audit in the manuscript catalog each evaluation explicitly. Headline findings:
 
-- A **sharp phase transition** at $\sigma^* = 0.40$ at PP-scenario parameters ($\varepsilon = 0.35$, $n_{agg} = 25$), validated against the agent-based simulation in §4.1 (emergent crossing at realized $\sigma \approx 0.387$, within 0.013 of the analytical threshold; bands decide against emergent monument stock and realized network buffering, so the match is a genuine dynamic-sufficiency result). The §4.2 phase-space diagram across the joint $(\sigma, \varepsilon)$ plane evaluates the analytical threshold line against the simulated regime structure across the parameter space.
-- **Signaling-vs-cooperation ablation (§4.3)**: signal-conditional partner formation does not move the threshold relative to a model in which the same number of cooperative ties form by random pairing ($\sigma_{eff}^*$ shifts by 0.4%, well within replicate noise). The framework's discriminating empirical content lies on the spatial-flow dimension (§6.1), not the threshold-location dimension.
-- **Paleoclimate threshold-proximity (§6.2, near-tie)**: Bayesian propagation places $P(\sigma_{eff} > \sigma^*) = 0.36$-$0.56$ across plausible $\varepsilon$ priors. Joint propagation including six $\sigma^*$-defining model parameters (each ±50%) gives $P = 0.33$, robust against the conditioning caveat that $\sigma^*$ is calibrated to PP-scenario operation.
-- **Type-site calibration (anchor, not test)**: model output scales to ~750,000 m³ of earthwork (~104 m³ per investment unit; PP-scenario mean 7,203 ± 3,276 units across 8 replicates) over the active interval. The scaling factor is fit to the archaeological target.
-- **Distance-decay (fails as an unconditional ordering prediction; would not discriminate even if passed)**: Spearman ρ = −0.40 across the five tracked materials against source distance (+0.50 restricted to the three far-source materials); the ordering is recovered only with material-specific value and recovery corrections, and the framework explicitly does not claim distance decay distinguishes signaling from generic transport-cost or down-the-line exchange alternatives.
-- **Per-material posterior predictive check (§6.1)**: copper consistent (model 106 ± 30 vs archaeological 155, predictive interval contains the observation); galena consistent (702 ± 188 vs 740, no correction invoked); steatite consistent on a vessel basis (480 ± 116 vs "several hundred vessels"); the near-source materials are the informative failure (novaculite overpredicted ~63×, crystal quartz ~8× by the cost-driven acquisition rule). Joint Mahalanobis $d^2 = 9{,}289$ rejects the no-correction joint reading; cross-material correlations $r = 0.89$-$0.99$ mean apparent independence of marginal checks is overstated.
-- **Watson Brake (§6.3, consistency demonstration conditional on a fitted labor-scaling exponent)**: 9× volume overprediction under continuous-equilibrium operation closes to 0.91× under per-event labor scaling at $\alpha = 2.0$; regime switching accounts for the episodic tempo rather than the volume. Erasmus's (1965) experimental rate of 2.6 m³/person-day implies $\alpha \approx 1$ under additive labor accounting, at which the model still overpredicts ~2.8×; $\alpha = 2$ requires superadditive scaling beyond what Erasmus supports.
-- **Cross-LMV screening (§6.4, sample-selection-bounded)**: under the corrected static-diversity rubric, all nine interior monument-building sites sit in the high-$\varepsilon$ band and the coastal Pearl River pair (Claiborne, Cedarland) sits lower, but by a small margin ($\varepsilon = 0.40$ vs 0.40-0.49; the weight-perturbation Monte Carlo keeps PP first in 86% of draws but keeps the coastal pair in the bottom two ranks in only 21%). The qualitative rubric correlates significantly with the Saucier-geomorphic GIS index ($\rho = 0.70$, $p = 0.016$) but not with the EPA Level IV index ($\rho = 0.12$); none of the static indices predicts monument scale ($\rho = +0.39$, $+0.24$, $-0.21$, all n.s.), confirming that 25-km terrestrial buffer ecological diversity is not the operative quantity (see §6.5 below).
-- **Multi-drainage shortfall buffering (§6.5, descriptive)**: modern USGS gauge data identify three substantively independent shortfall regimes at Poverty Point's confluence (Macon Ridge: Bayou Maçon + Tensas at $r = 0.90$ functioning as one; Mississippi mainstem; Yazoo Basin), the strongest multi-regime buffering among LMV mound-building sites. The temporal phenology hierarchy (§6.7, Figure 15) converges on the same conclusion: PP integrates five independent resource-peak windows, more than any other LMV site. Modern-as-proxy concession explicit.
-- **Cross-site magnitude (§6.6, not predicted by the framework)**: joint $M_g(\varepsilon, n_{agg})$ correlation across 11 LMV sites returns Spearman ρ = +0.85 to +0.92, but partial-correlation decomposition shows this is essentially the exogenous $n_{agg}$ ranking from the convergence-model literature; $\varepsilon$ contributes at most ±0.02 marginal correlation. The framework's $\varepsilon$ is a necessity-condition variable, not a magnitude predictor.
+- **Maintenance threshold and its simulation test (§2.4, §4.1)**: the two canonical fitness functions cross once, at $\sigma^* = 0.487$ at PP-scenario parameters ($\varepsilon = 0.35$, $n_{agg} = 25$; $0.678$ with no ecotone advantage, $0.442$ at the rubric value $\varepsilon = 0.49$). The agent-based sweep crosses parity at realized regional $\sigma = 0.474$ under the signal-conditional partner rule, against the analytical $0.487$, with the two layers evaluated at the same 100 km travel distance. The §4.2 phase-space boundary tracks the analytical $\sigma^*(\varepsilon)$ line across the joint $(\sigma, \varepsilon)$ plane, sitting below it by 0.008 to 0.024.
+- **Mean-field bistability not reproduced (§2.5, §4.1)**: the general framework's mean-field treatment predicts a bistable band from $0.487$ to $0.653$ on the regional axis. Final adoption in the simulation is graded in $\sigma$ and independent of the starting fraction at every value tested (one of which lies inside the band), so the band is reported as an open prediction of the mean-field description rather than a result.
+- **Signaling-vs-cooperation ablation (§4.3)**: the random-partner control crosses at $0.493$, a shift of $+0.019$ on the regional axis (about 4% of the threshold). The factorial channel ablation puts the main effects on strategy dominance at $+0.76$ for ecotone buffering, $+0.16$ for war avoidance, $+0.13$ for network buffering, and $-0.14$ for monument stock. The framework's discriminating empirical content lies on the spatial-flow dimension (§6.1), not the threshold-location dimension.
+- **Person-weighted Price decomposition (§2.1, §S5.5)**: realized selection on the persons in aggregating bands is positive at and above the threshold (about $+0.0005$ per year, a cumulative displacement near $+0.05$ over 150 years) and indistinguishable from zero below it. It is two orders of magnitude smaller than the expected-fitness contrast the bands choose on, so the equilibrium is held mainly by the payoff-biased strategy-choice rule with realized differential reproduction adding a small push in the same direction.
+- **Paleoclimate threshold proximity (§6.2, necessity condition met on the balance of the propagated probability)**: the proxy-derived regional $\sigma_{LMV} \approx 0.64$ (95% CI 0.41-0.94) exceeds $\sigma^*$ with propagated probability $0.848$, $0.689$, and $0.764$ under the rubric, flat, and GIS-mixture ecotone priors; joint propagation over the five $\sigma^*$-defining parameters gives $0.846$. Every gap interval crosses zero. The calculation is forward uncertainty propagation, not Bayesian updating.
+- **Type-site calibration (anchor, not test; §6.1)**: the PP-scenario run accumulates $4{,}199 \pm 179$ investment units over eight 200-year replicates, giving a scaling factor of $178.6$ m³ per unit against the 750,000 m³ target.
+- **Exotic distance decay (fails; §6.1)**: the uniform-acquisition decay curve returns Spearman $\rho = -0.40$ and log-space $R^2 = -1.27$ against the five published counts. The model underproduces all three distant materials (copper 54 against 155 recovered, galena 353 against 740, steatite 240 against 2,221 fragments) and overproduces both near ones (novaculite 3,664 against 101, crystal quartz 1,828 against 395); no material's replicate interval contains its count. Reported as the clearest negative result.
+- **Hub concentration of durable exotics (§6.1, §7.2)**: the framework's discriminating claim, argued from its receiver structure rather than derived from its equations (the simulation carries no deposition state). The record matches: 95.7% of regional steatite and 97% of regional galena sit at the type-site, with hinterland quantities one to two orders of magnitude smaller.
+- **Watson Brake (§6.3, fit rather than prediction)**: the equilibrium stock is proportional to attendance, so predicted volume scales as $n_{agg}^{\alpha+1}$ and additive labor (Erasmus's 2.6 m³ per person-day) is $\alpha = 0$, which overpredicts the 37,546 m³ LiDAR volume 6.4-fold; $\alpha = 1$ still overpredicts twofold. The exponent fitted on the four sites with verified volumes, $\alpha = 1.5$, brings Watson Brake to a ratio of $1.16$ while missing Jaketown by 2.5 and Lower Jackson by 5. Watson Brake is inside the fitted set, so this is calibration, not a passed test.
+- **Construction tempo (§6.8)**: at Poverty Point 83% of labor over the 75-year active window is renewal of a near-saturated stock (cumulative maintenance-to-new ratio 5.01), against 3.06 for an episodic Watson Brake history. The event-density contrast runs 33 to 85 times on like-for-like construction windows and 6 to 85 times across every pairing of denominators, so its direction is supported and an order-of-magnitude claim holds only on the narrow denominators.
+- **Cross-LMV screening (§6.4, sample-selection-bounded)**: all nine interior monument-building sites fall in the high-$\varepsilon$ band ($0.40$ to $0.49$) and the coastal Pearl River pair sits at the band's lower edge, so the screen discriminates weakly. The qualitative rubric does not track either GIS index (Saucier-geomorphic $\rho = 0.28$, EPA Level IV $\rho = 0.07$), and against the ordinal monument classes it correlates at $\rho = +0.62$ ($p = 0.043$) with a multiplicity caveat.
+- **Multi-drainage shortfall buffering (§6.5, descriptive)**: modern USGS gauge data identify three substantively independent shortfall regimes at Poverty Point's confluence (Macon Ridge: Bayou Maçon + Tensas at $r = 0.90$ functioning as one; Mississippi mainstem; Yazoo Basin), the strongest multi-regime buffering among LMV mound-building sites. The temporal phenology hierarchy (§6.7, Figure 15) converges on the same conclusion. Modern-as-proxy concession explicit.
+- **Cross-site magnitude (§6.6, withdrawn)**: the framework does not predict monument magnitude, which depends on attained crowd size; the crowd sizes earlier drafts used are unsourced and are withdrawn as inputs, and the cross-site magnitude correlation with them.
 - **The visitor-band outflow asymmetry test (§7.4(f))** is identified as the genuinely signaling-discriminating empirical work the framework calls for; not performed in this article.
 
 ## Manuscript
@@ -96,7 +99,7 @@ poverty-point-signaling/
 │   ├── environmental_scenarios.py  # Scenario definitions
 │   └── parameters.py               # Model parameters
 ├── scripts/
-│   ├── figure_generation/          # Active scripts producing Figures 1-14 + S1-S9
+│   ├── figure_generation/          # Active scripts producing Figures 1-15 + S01-S11
 │   │   ├── README.md               # Figure-to-script mapping; "active vs archive" convention
 │   │   └── _archive/               # Legacy figure scripts from earlier drafts (16 scripts)
 │   ├── analysis/                   # GIS ε, sigma comparison, sensitivity, partial correlations
@@ -104,7 +107,7 @@ poverty-point-signaling/
 │   ├── exploration/                # Parameter space exploration
 │   └── build_manuscript_v2.py      # Builds the archived v2.0 docx (active build is `make manuscript`)
 ├── data/
-│   ├── site_coordinates.csv        # Site coordinates (lat/lon and UTM), generated from data/sites/late_archaic_sites.csv (canonical)
+│   ├── site_coordinates.csv        # Site coordinates (lat/lon and UTM), exported from data/sites/late_archaic_sites.csv (canonical)
 │   ├── site utms.xlsx              # Source UTM coordinates from field survey
 │   ├── calibration/                # Archaeological calibration data
 │   ├── paleoclimate/               # Paleoclimate proxy records
@@ -126,14 +129,16 @@ poverty-point-signaling/
 │   ├── working/                    # Working notes
 │   └── evidence/                   # Evidence documentation
 ├── figures/
-│   ├── manuscript/                 # 14 active manuscript figures, named figure_NN_*.png/.pdf to match figure numbers
+│   ├── manuscript/                 # 15 active manuscript figures, named figure_NN_*.png/.pdf to match figure numbers
 │   │   └── README.md               # Figure-to-script mapping
-│   ├── supplemental/               # 9 active supplemental figures, named figure_SNN_*.png/.pdf to match figure numbers
+│   ├── supplemental/               # 11 active supplemental figures, named figure_SNN_*.png/.pdf to match figure numbers
 │   │   └── README.md               # Figure-to-script mapping
 │   ├── final/                      # Legacy outputs from earlier drafts (preserved for backwards compatibility)
 │   └── integrated/                 # Legacy outputs from earlier drafts
 ├── results/
-│   ├── analysis/                   # Sigma sweep, phase space, calibration JSON
+│   ├── analysis/                   # Phase space, Figure 8 ensemble, Price decomposition, results manifest
+│   ├── ablation/                   # Uncertainty sweep, factorial channel ablation, memory probe, initial adoption
+│   ├── bayesian/                   # Threshold-proximity uncertainty propagation
 │   ├── calibration_replicates/     # Figure 12 replicate-spread data
 │   ├── gis/                        # GIS-ε analysis results
 │   ├── sensitivity/                # OAT, joint Monte Carlo, regional band allocation, etc.
@@ -148,9 +153,9 @@ poverty-point-signaling/
 
 The simulation consists of three interacting modules:
 
-**Environment Module**: Four ecological zones (aquatic, terrestrial, mast, ecotone) with seasonal productivity cycles, stochastic shortfalls, and inter-zone negative covariance. Ecotone locations provide variance reduction through portfolio effects, with effective uncertainty $\sigma_{eff} = \sigma(1-\varepsilon)$.
+**Environment Module**: Four ecological zones (aquatic, terrestrial, mast, ecotone) with seasonal productivity cycles, stochastic shortfalls, and a specified inter-zone correlation structure. Ecotone locations provide variance reduction through portfolio effects, with effective uncertainty $\sigma_{eff} = \sigma(1-\varepsilon)$.
 
-**Agent Module**: Bands (15-30 individuals) choose annually between AGGREGATOR and INDEPENDENT strategies based on expected fitness. Aggregators travel to a central site, invest in monuments, acquire exotic goods, and form reciprocal obligation networks. Under signal-conditional mode (default), tie formation probability scales with each band's normalized monument-and-exotic display level (focal probability 0.20 + 0.20 × normalized own-display, partner-choice weights 0.5× to 1.5×); shortfall help is tie-strength weighted (strongest ties tapped first, multi-call until need is met); and aggregator network density augments local ε via $\varepsilon_{eff} = \varepsilon + (1-\varepsilon) \beta \rho$. Strategy decisions are probabilistic with a small softmax temperature ($\tau = 0.1$).
+**Agent Module**: Bands (initialized at 25 ± 5 individuals and bounded to 5-50; band identity persists for a run, with no fission or fusion) choose annually between AGGREGATOR and INDEPENDENT strategies based on expected fitness. Aggregators travel to a central site, invest in monuments, acquire exotic goods, and form reciprocal obligation networks. Under signal-conditional mode (default), tie formation probability scales with each band's normalized monument-and-exotic display level (focal probability 0.20 + 0.20 × normalized own-display, partner-choice weights 0.5× to 1.5×); shortfall help is tie-strength weighted (strongest ties tapped first, multi-call until need is met); and aggregator network density augments local ε via $\varepsilon_{eff} = \varepsilon + (1-\varepsilon) \beta \rho$. Strategy decisions are probabilistic with a small softmax temperature ($\tau = 0.1$).
 
 **Simulation Controller**: Executes a four-phase annual cycle (spring dispersal, summer aggregation, fall harvest, winter reproduction) over 200-500 year runs. Calibration uses 8 stochastic replicates of 200 simulated years per scenario.
 
@@ -158,15 +163,15 @@ The agent-based model serves as a **dynamic-sufficiency test** in Lewontin's (19
 
 ## Theoretical Framework
 
-The model extends the Price equation for multilevel selection:
+The model applies the canonical form of the multilevel signaling framework of DiNapoli and Lipo (submitted):
 
-**Aggregator fitness**: $W_{agg} = (1 - C_{total})(1 - \alpha(k_{eff}) \sigma_{eff})(1 - m(1-r) P_{base}) + B(\lambda)$
+**Aggregator fitness**: $W_{agg} = (1 - C_{total}) \cdot S(\sigma_{site}, k_{eff}) \cdot K_{build}$
 
-**Independent fitness**: $W_{ind} = (1 - \beta(k_0) \sigma)(1 - m P_{base})$
+**Independent fitness**: $W_{ind} = S(\sigma, k_0) \cdot K_{non}$
 
-where $C_{total}$ is the aggregation cost (travel + signaling labor + opportunity), $\alpha(k) = 1/(1+\gamma k)$ is the network-mediated vulnerability function, $\sigma_{eff} = \sigma(1-\varepsilon)$ is the locally-buffered uncertainty, $r$ is monument-mediated conflict reduction, and $B(\lambda)$ is the within-group signaling benefit averaged over the band-quality distribution. The framework's $\varepsilon$ encodes shortfall buffering through negative covariance between local zone productivity and the regional shortfall driver, not raw zone count.
+where $S(\sigma, k) = 1 - \sigma / (1 + \gamma k)$ is the survival factor, $K_{build} = 1 - w_0 \sigma (1 - \phi r)$ and $K_{non} = 1 - w_0 \sigma$ are the war-avoidance factors for building and non-building groups, $C_{total}$ is the aggregation cost (travel + signaling labor + opportunity), $\sigma_{site} = \sigma(1-\varepsilon)$ is the locally-buffered uncertainty, and $r$ is monument-mediated conflict reduction. There is no additive individual-reward term: the canonical form is a pure product of the cost, survival, and war-avoidance factors, with $\lambda_W$ (derived from the labor anchor $C_{signal}$) the only quantity pricing the investment schedule. The framework's $\varepsilon$ encodes shortfall buffering through negative covariance between local zone productivity and the regional shortfall driver, not raw zone count.
 
-The critical threshold $\sigma^*$ where aggregation becomes adaptive is solved numerically with Brent's (1973) method on the lambda-sigma feedback loop. At the PP-scenario operating point used throughout the §4 validation ($\varepsilon = 0.35$, $n_{agg} = 25$), $\sigma^* \approx 0.40$; at the Shannon-rubric $\varepsilon = 0.49$, $\sigma^* \approx 0.36$.
+The model implements the canonical form of the multilevel signaling framework of DiNapoli and Lipo (submitted), with $\lambda_W$ derived from the labor anchor and the between-group returns realized through survival and war avoidance. The composite feedback loop is retained only as a robustness diagnostic (`composite_lambda_fixed_point`), not as the mechanism generating $\sigma^*$.
 
 ## Reproducibility
 
@@ -179,10 +184,11 @@ make analyses    # rerun all analyses (GIS-ε, σ comparison, distance decay, se
 make figures     # regenerate every figure into figures/manuscript/ and figures/supplemental/
 make manuscript  # rebuild active jamt docx (docs/jamt/Manuscript.docx + Supplemental.docx)
 make all         # analyses + figures + manuscript (skips slow calibration; run that explicitly)
-make calibration # rerun the Tier-3 calibration replicates (~3 hours; produces Figure 12)
+make calibration # rerun the calibration replicates (~15-30 min; produces Figure 12)
+make sweeps      # rerun the long agent-based sweeps (about 2-13 hours depending on hardware)
 ```
 
-**Container.** A `Dockerfile` provides a fully self-contained, cross-platform environment (Python 3.12.2, pinned dependencies, pandoc, and the figure fonts), which avoids the GEOS/PROJ/GDAL toolchain issues that make cartopy and geopandas hard to install natively. Build with `docker build -t poverty-point .` and run, e.g., `docker run --rm -v "$PWD/figures:/opt/poverty-point/figures" poverty-point make figures`. Podman and Apptainer/Singularity are also supported; see the "Reproducing in a container" section of `REPRODUCE.md`.
+**Container.** The `Dockerfile` provides a self-contained environment (Python 3.12, pinned dependencies, pandoc, and the figure fonts) that avoids the GEOS/PROJ/GDAL toolchain issues that make cartopy and geopandas hard to install natively. Build with `docker build -t poverty-point .` and run, for example, `docker run --rm -v "$PWD/figures:/opt/poverty-point/figures" poverty-point make figures`. Podman and Apptainer/Singularity are also supported; see "Reproducing in a container" in `REPRODUCE.md`. Every script derives the repository root from its own location, so the tree can be cloned to any path.
 
 Figure-to-script mappings live in `figures/manuscript/README.md`, `figures/supplemental/README.md`, and `scripts/figure_generation/README.md`. Each active figure-generation script is named to match the figure number it produces (e.g., `create_figure_07_phase_transition.py` → Figure 7), and writes its output directly into the corresponding `figures/manuscript/` or `figures/supplemental/` folder with a clean numbered filename. Legacy scripts from earlier drafts are kept in `scripts/figure_generation/_archive/` for reference. See `REPRODUCE.md` for the full step-by-step.
 
@@ -205,17 +211,17 @@ Key recent additions include revised Bayesian chronologies (Kidder and Grooms 20
 
 ## Geology and Ecoregion Data
 
-**Figure 1** uses the USGS digitization of Saucier (1994) Lower Mississippi River Valley geomorphology (ScienceBase item 59b7ddd6e4b08b1644df5cf6, doi:10.5066/F7N878QN, public domain). The figure distinguishes Holocene deposits (Mississippi alluvial valley, deltaic and chenier plains) from Pleistocene deposits (Wisconsin Stage valley trains, Prairie Complex including Macon Ridge, Deweyville Complex). Poverty Point's coordinates (NAD83, UTM Zone 15N: 649390 E / 3612125 N → 32.6366 N, −91.4074 W) fall on the Pleistocene `Pve` formation at the eastern margin of Macon Ridge. Site coordinates for all eleven Table 1 sites are drawn from `data/sites/late_archaic_sites.csv` (the canonical coordinate source, carrying the June 2026 coordinate corrections); `data/site_coordinates.csv` is a UTM-annotated export of the same coordinates.
+**Figure 1** uses the USGS digitization of Saucier (1994) Lower Mississippi River Valley geomorphology (ScienceBase item 59b7ddd6e4b08b1644df5cf6, doi:10.5066/F7N878QN, public domain). The figure distinguishes Holocene deposits (Mississippi alluvial valley, deltaic and chenier plains) from Pleistocene deposits (Wisconsin Stage valley trains, Prairie Complex including Macon Ridge, Deweyville Complex). Poverty Point's coordinates (NAD83, UTM Zone 15N: 649390 E / 3612125 N → 32.6366 N, −91.4074 W) fall on the Pleistocene `Pve` formation at the eastern margin of Macon Ridge. Site coordinates for all eleven Table 1 sites are drawn from `data/sites/late_archaic_sites.csv`, the canonical coordinate source (carrying the June 2026 corrections); `data/site_coordinates.csv` is a UTM-annotated export of the same coordinates.
 
-**Figure 13** (and supplemental GIS analyses) use the EPA Office of Research and Development Level IV ecoregion classification (Omernik and Griffith 2014). Ecoregion shapefiles for Arkansas, Louisiana, and Mississippi are loaded from `data/ecoregions/{ar,la,ms}_eco_l4/`. The figure shows the 11 LMV mound-building sites with their 25 km foraging buffers overlaid on the Level IV polygon background. Watson Brake's buffer crosses the highest count of distinct Level IV polygons (7) of any LMV site, with Caney (6) and Frenchman's Bend (6) close behind; PP integrates 4. The 25-km terrestrial-buffer count does not predict observed monument scale. The framework's ε is operative through the *covariance-based* multi-drainage analysis of §6.5 (Figure 14) and the temporal-staggering analysis of §6.7 (Figure 15), not through static-buffer ecological diversity.
+**Figure 13** (and supplemental GIS analyses) use the EPA Office of Research and Development Level IV ecoregion classification (Omernik and Griffith 2014). Ecoregion shapefiles for Arkansas, Louisiana, and Mississippi are loaded from `data/ecoregions/{ar,la,ms}_eco_l4/`. The figure shows the 11 LMV mound-building sites with their 25 km foraging buffers overlaid on the Level IV polygon background. On the corrected site coordinates Caney's buffer crosses the highest count of distinct Level IV polygons (9), with Cowpen Slough (8) and Watson Brake (7) next; PP integrates 4. The 25-km terrestrial-buffer count does not predict observed monument scale. The framework's ε is operative through the *covariance-based* multi-drainage analysis of §6.5 (Figure 14) and the temporal-staggering analysis of §6.7 (Figure 15), not through static-buffer ecological diversity.
 
 ## Dependencies
 
-See `requirements.txt` for pinned versions. Tested with Python 3.12.2 on macOS.
+See `requirements.txt` for pinned versions. Tested with Python 3.13 on macOS and Python 3.12 in the container.
 
 - NumPy 2.4.3, SciPy 1.17.1, Pandas 3.0.1
 - Matplotlib 3.10.8, Seaborn 0.13.2, NetworkX 3.3
-- GeoPandas 1.1.0, Cartopy 0.25.0, Shapely 2.1.1, PyProj 3.6.1, Rasterio 1.4.2 (geospatial; conda-forge recommended on macOS)
+- GeoPandas 1.1.0, Cartopy 0.25.0, Shapely 2.1.1, PyProj 3.7.2, Rasterio 1.4.2 (geospatial; conda-forge recommended on macOS)
 - python-docx 1.1.0, PyYAML 6.0.1, tqdm 4.66.5
 - Pandoc ≥ 3.0 (system package; for Markdown to Word conversion)
 
@@ -233,7 +239,7 @@ Generate Figure 1 only (regional map with Saucier geology and 11 LMV sites):
 PYTHONPATH=src python scripts/figure_generation/create_figure_01_poverty_point_map.py
 ```
 
-Generate the calibration replicates (Figure 12; ~3 hours for the underlying simulation):
+Generate the calibration replicates (Figure 12; about 15-30 minutes for the underlying simulation):
 ```bash
 make calibration
 ```

@@ -1,0 +1,242 @@
+{
+  "site": "Cowpen Slough",
+  "trinomial": "16CT147",
+  "slug": "cowpen_slough",
+  "dem_source": "USGS 3DEP 1 m DEM via The National Map",
+  "dem_project": "LA_Catahoula_Concordia_2017_D17",
+  "dem_tiles": [
+    "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/LA_Catahoula_Concordia_2017_D17/TIFF/USGS_1M_15_x60y347_LA_Catahoula_Concordia_2017_D17.tif"
+  ],
+  "dem_resolution_m": 1.0,
+  "crs": "EPSG:26915",
+  "window_bounds_utm": [
+    600760.0,
+    3465990.0,
+    601960.0,
+    3467190.0
+  ],
+  "parameters": {
+    "open_radius_m": 60,
+    "height_threshold_m": 0.4,
+    "min_area_m2": 200,
+    "search_radius_m": 450,
+    "footprint_dilate_m": 8,
+    "ring_inner_m": 8,
+    "ring_outer_m": 40,
+    "ring_drop_below_m": 0.4
+  },
+  "acceptance_state": "reviewed",
+  "accepted_component_ids": [],
+  "reject_reasons": {},
+  "components": [
+    {
+      "id": 1,
+      "area_m2": 483334.0,
+      "easting": 601282.0539585463,
+      "northing": 3466688.3466981426,
+      "dist_from_site_m": 125.4896745308492,
+      "max_residual_m": 8.46184253692627,
+      "ring_pixels": 166432,
+      "footprint_area_m2": 586535.0,
+      "base_elev_m": 14.451747417449951,
+      "height_above_base_m": 4.831175327301025,
+      "ring_median_elev_m": 13.65999984741211,
+      "ring_pixels_retained": 64658,
+      "volume_m3": 332876.41828775406,
+      "volume_m3_by_baseline": {
+        "trimmed_constant": 332876.41828775406,
+        "trimmed_constant_plus_0p5": 224608.08538675308,
+        "ring_p90": 289943.85152349493,
+        "ring_median": 583240.6644792557,
+        "upper_plane": 311453.9310603894,
+        "full_ring_plane": 975836.8617514481
+      }
+    },
+    {
+      "id": 194,
+      "area_m2": 8394.0,
+      "easting": 601627.3489397188,
+      "northing": 3466551.9893971886,
+      "dist_from_site_m": 270.0375186799905,
+      "max_residual_m": 1.4218158721923828,
+      "ring_pixels": 10187,
+      "footprint_area_m2": 13614.0,
+      "base_elev_m": 14.726093292236328,
+      "height_above_base_m": 0.6522197723388672,
+      "ring_median_elev_m": 14.694063186645508,
+      "ring_pixels_retained": 8785,
+      "volume_m3": 1397.2444047927856,
+      "volume_m3_by_baseline": {
+        "trimmed_constant": 1397.2444047927856,
+        "trimmed_constant_plus_0p5": 22.228652000427246,
+        "ring_p90": 290.2638940811143,
+        "ring_median": 1615.3278503417969,
+        "upper_plane": 4765.3943044819625,
+        "full_ring_plane": 7232.142496467804
+      }
+    },
+    {
+      "id": 207,
+      "area_m2": 5632.0,
+      "easting": 601111.6301491477,
+      "northing": 3466543.262606534,
+      "dist_from_site_m": 252.72903822151108,
+      "max_residual_m": 3.0994882583618164,
+      "ring_pixels": 10277,
+      "footprint_area_m2": 8738.0,
+      "base_elev_m": 14.440821647644043,
+      "height_above_base_m": 0.6507062911987305,
+      "ring_median_elev_m": 14.254236221313477,
+      "ring_pixels_retained": 5860,
+      "volume_m3": 448.1624994277954,
+      "volume_m3_by_baseline": {
+        "trimmed_constant": 448.1624994277954,
+        "trimmed_constant_plus_0p5": 9.90489387512207,
+        "ring_p90": 267.99604549407917,
+        "ring_median": 1059.4704093933105,
+        "upper_plane": 5645.186351995631,
+        "full_ring_plane": 6592.736136410818
+      }
+    },
+    {
+      "id": 221,
+      "area_m2": 2057.0,
+      "easting": 601748.5573650948,
+      "northing": 3466472.280748663,
+      "dist_from_site_m": 405.99833510094436,
+      "max_residual_m": 0.9251537322998047,
+      "ring_pixels": 7316,
+      "footprint_area_m2": 4010.0,
+      "base_elev_m": 15.024011611938477,
+      "height_above_base_m": 0.33542633056640625,
+      "ring_median_elev_m": 15.009727954864502,
+      "ring_pixels_retained": 5964,
+      "volume_m3": 374.71167755126953,
+      "volume_m3_by_baseline": {
+        "trimmed_constant": 374.71167755126953,
+        "trimmed_constant_plus_0p5": 0.0,
+        "ring_p90": 36.642168045043945,
+        "ring_median": 410.28086853027344,
+        "upper_plane": 1615.2668805324952,
+        "full_ring_plane": 2276.4071084610923
+      }
+    },
+    {
+      "id": 252,
+      "area_m2": 816.0,
+      "easting": 601304.7401960784,
+      "northing": 3466164.180147059,
+      "dist_from_site_m": 429.39049021644445,
+      "max_residual_m": 0.515162467956543,
+      "ring_pixels": 9807,
+      "footprint_area_m2": 2100.0,
+      "base_elev_m": 13.842252731323242,
+      "height_above_base_m": 0.2826824188232422,
+      "ring_median_elev_m": 13.841483116149902,
+      "ring_pixels_retained": 9749,
+      "volume_m3": 316.0410108566284,
+      "volume_m3_by_baseline": {
+        "trimmed_constant": 316.0410108566284,
+        "trimmed_constant_plus_0p5": 0.0,
+        "ring_p90": 129.6776800155651,
+        "ring_median": 317.5548439025879,
+        "upper_plane": 341.59053739178967,
+        "full_ring_plane": 349.3215401121763
+      }
+    },
+    {
+      "id": 94,
+      "area_m2": 425.0,
+      "easting": 601267.9070588235,
+      "northing": 3466904.8035294116,
+      "dist_from_site_m": 327.99751819870346,
+      "max_residual_m": 0.747441291809082,
+      "ring_pixels": 892,
+      "footprint_area_m2": 1404.0,
+      "base_elev_m": 9.841915607452393,
+      "height_above_base_m": 0.4841933250427246,
+      "ring_median_elev_m": 9.841915607452393,
+      "ring_pixels_retained": 892,
+      "volume_m3": 107.10923147201538,
+      "volume_m3_by_baseline": {
+        "trimmed_constant": 107.10923147201538,
+        "trimmed_constant_plus_0p5": 0.0,
+        "ring_p90": 9.635790348052854,
+        "ring_median": 107.10923147201538,
+        "upper_plane": 91.16475095087598,
+        "full_ring_plane": 91.16475095087598
+      }
+    },
+    {
+      "id": 251,
+      "area_m2": 408.0,
+      "easting": 601260.9705882353,
+      "northing": 3466190.470588235,
+      "dist_from_site_m": 411.619454423138,
+      "max_residual_m": 0.4572725296020508,
+      "ring_pixels": 7977,
+      "footprint_area_m2": 1291.0,
+      "base_elev_m": 13.913418769836426,
+      "height_above_base_m": 0.1937713623046875,
+      "ring_median_elev_m": 13.906218528747559,
+      "ring_pixels_retained": 7600,
+      "volume_m3": 150.29209804534912,
+      "volume_m3_by_baseline": {
+        "trimmed_constant": 150.29209804534912,
+        "trimmed_constant_plus_0p5": 0.0,
+        "ring_p90": 29.91516437530575,
+        "ring_median": 159.16168212890625,
+        "upper_plane": 198.2495847140699,
+        "full_ring_plane": 215.34179964539362
+      }
+    },
+    {
+      "id": 181,
+      "area_m2": 360.0,
+      "easting": 601072.1555555556,
+      "northing": 3466697.4583333335,
+      "dist_from_site_m": 307.2486250584666,
+      "max_residual_m": 1.2972335815429688,
+      "ring_pixels": 2705,
+      "footprint_area_m2": 1263.0,
+      "base_elev_m": 14.397048473358154,
+      "height_above_base_m": -0.382570743560791,
+      "ring_median_elev_m": 14.197111129760742,
+      "ring_pixels_retained": 1632,
+      "volume_m3": 0.0,
+      "volume_m3_by_baseline": {
+        "trimmed_constant": 0.0,
+        "trimmed_constant_plus_0p5": 0.0,
+        "ring_p90": 0.0,
+        "ring_median": 0.0,
+        "upper_plane": 46.27876753904064,
+        "full_ring_plane": 107.63618993608966
+      }
+    },
+    {
+      "id": 187,
+      "area_m2": 333.0,
+      "easting": 601106.6021021021,
+      "northing": 3466648.490990991,
+      "dist_from_site_m": 260.06093648632077,
+      "max_residual_m": 1.1612005233764648,
+      "ring_pixels": 3516,
+      "footprint_area_m2": 1298.0,
+      "base_elev_m": 13.91059398651123,
+      "height_above_base_m": -0.3620433807373047,
+      "ring_median_elev_m": 13.874948024749756,
+      "ring_pixels_retained": 3218,
+      "volume_m3": 0.0,
+      "volume_m3_by_baseline": {
+        "trimmed_constant": 0.0,
+        "trimmed_constant_plus_0p5": 0.0,
+        "ring_p90": 0.0,
+        "ring_median": 0.0,
+        "upper_plane": 20.33355411869487,
+        "full_ring_plane": 100.92435374086497
+      }
+    }
+  ],
+  "total_volume_m3": 0.0,
+  "total_volume_m3_by_baseline": {}
+}

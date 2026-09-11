@@ -8,9 +8,11 @@ conditions to verify that:
 2. Lower σ environments favor independence
 3. Poverty Point conditions produce sustained monument building
 """
+from pathlib import Path as _Path
+_REPO_ROOT = _Path(__file__).resolve().parents[1]  # repository root, machine-independent
 
 import sys
-sys.path.insert(0, '/Users/clipo/PycharmProjects/poverty-point')
+sys.path.insert(0, str(_REPO_ROOT))
 
 import numpy as np
 import matplotlib.pyplot as plt
@@ -149,7 +151,7 @@ def main():
     # List available scenarios
     list_scenarios()
 
-    output_dir = Path('/Users/clipo/PycharmProjects/poverty-point/figures/simulations')
+    output_dir = (_REPO_ROOT / 'figures/simulations')
 
     # Test each scenario
     scenarios_to_test = ['low', 'poverty_point', 'high']

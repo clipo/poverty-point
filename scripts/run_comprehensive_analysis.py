@@ -10,9 +10,11 @@ This script runs systematic analyses to:
 
 Results are saved for manuscript integration.
 """
+from pathlib import Path as _Path
+_REPO_ROOT = _Path(__file__).resolve().parents[1]  # repository root, machine-independent
 
 import sys
-sys.path.insert(0, '/Users/clipo/PycharmProjects/poverty-point')
+sys.path.insert(0, str(_REPO_ROOT))
 
 import numpy as np
 import json
@@ -32,8 +34,14 @@ from src.poverty_point.parameters import (
 from src.poverty_point.environment import EnvironmentConfig
 
 # Output directory
-OUTPUT_DIR = Path('/Users/clipo/PycharmProjects/poverty-point/results/analysis')
+OUTPUT_DIR = (_REPO_ROOT / 'results/analysis')
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+
+# Ecotone advantage for every block that does not sweep it. Passed through
+# params.epsilon, which is authoritative for the aggregation site (Ruling
+# P2-10); before that fix these blocks ran at an environment-derived
+# epsilon near 0.49 regardless of what they reported.
+EPS = 0.35
 
 
 def run_sigma_sweep(n_points: int = 10, duration: int = 400, n_replicates: int = 3):
@@ -55,7 +63,7 @@ def run_sigma_sweep(n_points: int = 10, duration: int = 400, n_replicates: int =
         replicate_results = []
         for rep in range(n_replicates):
             scenario = create_critical_threshold_scenario(target_sigma=target_sigma)
-            params = default_parameters(seed=42 + rep)
+            params = default_parameters(epsilon=EPS, seed=42 + rep)
             params.duration = duration
             params.burn_in = 100
 
@@ -69,6 +77,8 @@ def run_sigma_sweep(n_points: int = 10, duration: int = 400, n_replicates: int =
 
             replicate_results.append({
                 'target_sigma': float(target_sigma),
+                'epsilon_applied': float(sim.epsilon_applied),
+                'mean_travel_distance_km': float(sim.mean_travel_distance_km),
                 'actual_sigma': float(sim_results.mean_effective_sigma),
                 'dominance': float(sim_results.final_strategy_dominance),
                 'aggregation_size': float(sim_results.mean_aggregation_size),
@@ -130,7 +140,10 @@ def run_phase_space_analysis(n_sigma: int = 8, n_epsilon: int = 6,
             scenario.env_config.ecotone_base_productivity = 0.5 + epsilon * 0.4
             scenario.expected_epsilon = epsilon
 
-            params = default_parameters(seed=42)
+            # params.epsilon is authoritative for the site (P2-10); the
+            # former post-construction assignment is now redundant and kept
+            # as an assertion.
+            params = default_parameters(epsilon=float(epsilon), seed=42)
             params.duration = duration
             params.burn_in = 50
 
@@ -140,9 +153,7 @@ def run_phase_space_analysis(n_sigma: int = 8, n_epsilon: int = 6,
                 shortfall_params=scenario.shortfall_params,
                 seed=42
             )
-
-            # Override ecotone advantage
-            sim.aggregation_site.ecotone_advantage = epsilon
+            assert abs(sim.aggregation_site.ecotone_advantage - float(epsilon)) < 1e-12
 
             sim_results = sim.run(verbose=False)
 
@@ -156,6 +167,8 @@ def run_phase_space_analysis(n_sigma: int = 8, n_epsilon: int = 6,
             results.append({
                 'target_sigma': float(target_sigma),
                 'epsilon': float(epsilon),
+                'epsilon_applied': float(sim.epsilon_applied),
+                'mean_travel_distance_km': float(sim.mean_travel_distance_km),
                 'actual_sigma': float(sim_results.mean_effective_sigma),
                 'dominance': float(sim_results.final_strategy_dominance),
                 'aggregation_size': float(sim_results.mean_aggregation_size),
@@ -181,7 +194,7 @@ def run_scenario_comparison(duration: int = 500):
         print(f"\nRunning {name} scenario...")
         scenario = get_scenario(name)
 
-        params = default_parameters(seed=42)
+        params = default_parameters(epsilon=EPS, seed=42)
         params.duration = duration
         params.burn_in = 100
 
@@ -211,6 +224,8 @@ def run_scenario_comparison(duration: int = 500):
             'description': scenario.description,
             'expected_sigma_range': [float(x) for x in scenario.expected_sigma_range],
             'expected_epsilon': float(scenario.expected_epsilon),
+            'epsilon_applied': float(sim.epsilon_applied),
+            'mean_travel_distance_km': float(sim.mean_travel_distance_km),
             'shortfall_interval': float(scenario.shortfall_params.mean_interval),
             'shortfall_magnitude': float(scenario.shortfall_params.magnitude_mean),
             'final_dominance': float(sim_results.final_strategy_dominance),
@@ -245,7 +260,7 @@ def run_poverty_point_calibration(duration: int = 500, n_replicates: int = 5):
     for rep in range(n_replicates):
         print(f"\nReplicate {rep+1}/{n_replicates}")
 
-        params = default_parameters(seed=42 + rep)
+        params = default_parameters(epsilon=EPS, seed=42 + rep)
         params.duration = duration
         params.burn_in = 50
 
@@ -258,6 +273,8 @@ def run_poverty_point_calibration(duration: int = 500, n_replicates: int = 5):
         sim_results = sim.run(verbose=False)
 
         all_results.append({
+            'epsilon_applied': float(sim.epsilon_applied),
+            'mean_travel_distance_km': float(sim.mean_travel_distance_km),
             'final_monument': float(sim_results.final_monument_level),
             'total_exotics': sim_results.total_exotics,
             'mean_aggregation': float(sim_results.mean_aggregation_size),

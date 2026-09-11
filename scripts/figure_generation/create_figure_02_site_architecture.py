@@ -8,12 +8,14 @@ for publication with title bar and consistent styling.
 Source image: figures/PovertyPoint-Mounds.png
 Output: figures/manuscript/figure_02_site_architecture.png
 """
+from pathlib import Path as _Path
+_REPO_ROOT = _Path(__file__).resolve().parents[2]  # repository root, machine-independent
 
 import matplotlib.pyplot as plt
 import matplotlib.image as mpimg
 from pathlib import Path
 
-PROJECT_ROOT = Path('/Users/clipo/PycharmProjects/poverty-point')
+PROJECT_ROOT = _REPO_ROOT
 INPUT_IMAGE = PROJECT_ROOT / 'figures' / 'PovertyPoint-Mounds.png'
 OUTPUT_DIR = PROJECT_ROOT / 'figures' / 'final'
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)

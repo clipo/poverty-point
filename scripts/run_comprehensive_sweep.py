@@ -18,9 +18,11 @@ Usage:
     python scripts/run_comprehensive_sweep.py --seeds 10   # 10 replicates
     python scripts/run_comprehensive_sweep.py --output-dir results/my_sweep
 """
+from pathlib import Path as _Path
+_REPO_ROOT = _Path(__file__).resolve().parents[1]  # repository root, machine-independent
 
 import sys
-sys.path.insert(0, '/Users/clipo/PycharmProjects/poverty-point')
+sys.path.insert(0, str(_REPO_ROOT))
 
 import argparse
 import json
@@ -155,7 +157,8 @@ def create_configured_simulation(
     Create a simulation with specific parameter overrides applied.
 
     For 'sigma', uses create_critical_threshold_scenario to set environment.
-    For 'epsilon', overrides the aggregation site's ecotone_advantage.
+    For 'epsilon', sets params.epsilon, which the constructor applies to the
+    aggregation site's ecotone_advantage (Ruling P2-10).
     For other parameters, modifies the corresponding SimulationParameters field.
 
     Args:
@@ -185,9 +188,15 @@ def create_configured_simulation(
         seed=seed,
     )
 
-    # Override epsilon on the aggregation site
-    if 'epsilon' in overrides:
-        sim.aggregation_site.ecotone_advantage = overrides['epsilon']
+    # params.epsilon is authoritative for the aggregation site (Ruling
+    # P2-10) and _apply_override has already written the override into it,
+    # so the former post-construction assignment is redundant. When
+    # 'epsilon' is absent the site now runs at the default 0.35 rather than
+    # at an environment-derived value near 0.49.
+    expected_eps = float(overrides.get('epsilon', DEFAULTS['epsilon']))
+    assert abs(sim.aggregation_site.ecotone_advantage - expected_eps) < 1e-12, (
+        f"site epsilon {sim.aggregation_site.ecotone_advantage} != {expected_eps}"
+    )
 
     return sim
 
@@ -241,6 +250,8 @@ def run_single_point(
     )
 
     return {
+        'epsilon_applied': float(sim.epsilon_applied),
+        'mean_travel_distance_km': float(sim.mean_travel_distance_km),
         'strategy_dominance': float(results.final_strategy_dominance),
         'mean_aggregation_size': float(results.mean_aggregation_size),
         'final_monument_level': float(results.final_monument_level),
@@ -296,6 +307,10 @@ def run_replicated_point(
 
     # Theoretical sigma* (same for all seeds)
     aggregated['sigma_star_theoretical'] = individual_runs[0]['sigma_star_theoretical']
+
+    # Ecotone advantage the model ran at; identical across seeds now that
+    # params.epsilon is authoritative (Ruling P2-10).
+    aggregated['epsilon_applied'] = individual_runs[0]['epsilon_applied']
 
     aggregated['individual_runs'] = individual_runs
 

@@ -1,5 +1,13 @@
 """
-Bayesian posterior over (sigma_eff, sigma_star) at Poverty Point.
+Bayesian posterior over (sigma, sigma_star) at Poverty Point.
+
+Migrated to the canonical core 2026-09; see
+docs/superpowers/plans/2026-09-02-canonical-mls-regeneration.md Task 1.
+
+sigma_star from parameters.critical_threshold() is on the regional axis, so
+the threshold comparison is sigma > sigma_star (regional); the site-axis
+quantities sigma_site = sigma*(1-eps) and sigma_site_star = sigma_star*(1-eps)
+are reported alongside, identical in above/below classification.
 
 Reproduces the §4.5 posterior-predictive check under two prior choices:
   (i)  Original manuscript prior: T ~ U[6,18], m ~ U[0.30, 0.60],
@@ -23,10 +31,14 @@ import sys
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'src'))
-from poverty_point.parameters import SimulationParameters, critical_threshold
+from poverty_point.parameters import (SimulationParameters, critical_threshold,
+                                      calculate_sigma_from_shortfall)
 
 
-N_SAMPLES = 1000  # Reduced from 5000; each prior takes ~3 minutes of fixed-point iteration
+# sigma* is evaluated on a 61-point epsilon grid and interpolated (see
+# threshold_grid), so 40,000 draws per prior cost about a second. This matches
+# the draw count the blind audit used when reproducing the posteriors.
+N_SAMPLES = 40000
 RNG_SEED = 42
 N_AGG = 25
 
@@ -47,116 +59,190 @@ def shannon_eps(weights: np.ndarray) -> float:
 
 
 def sigma_from_T_m(T: float, m: float) -> float:
-    """Hurricane+drought equivalent annualized sigma (manuscript §3.3)."""
-    # Combined drought+hurricane reasoning: variability scales as m * sqrt(2)
-    # at 20-year reference window (per AA §3.3 / Supplemental §S2).
-    return m * np.sqrt(2.0)
+    """Canonical sigma = m * sqrt(20 / T), the manuscript's §3.3 operationalization.
+
+    Blind-audit finding A3: this function used to return ``m * sqrt(2.0)``,
+    which discards the drawn T and pins the recurrence interval at 10 years
+    regardless of the U[6, 18] prior §6.2 says it draws from. Every posterior
+    the script produced therefore propagated uncertainty in the shortfall
+    magnitude and the ecotone advantage but none in the recurrence interval,
+    and the error ran in the direction that inflates support for the
+    threshold-crossing claim. It now calls the single source of truth in
+    parameters.py, which is the same prior joint_parameter_uncertainty.py has
+    always implemented correctly.
+    """
+    return calculate_sigma_from_shortfall(frequency=T, magnitude=m)
+
+
+_GRID_CACHE: dict = {}
+
+
+def threshold_grid(n_agg: int, params, n_points: int = 61,
+                   eps_lo: float = 0.0, eps_hi: float = 0.60):
+    """Interpolation grid for sigma*(epsilon) at fixed n_agg.
+
+    sigma* is a smooth monotone function of epsilon at fixed n_agg and each
+    exact evaluation costs a multi-root scan, so the posterior is pushed
+    through a 61-point grid with linear interpolation. This is what makes
+    40,000 draws per prior affordable. The grid's worst-case interpolation
+    error against exact evaluation is measured and reported.
+    """
+    key = (n_agg, n_points, eps_lo, eps_hi, id(params))
+    if key in _GRID_CACHE:
+        return _GRID_CACHE[key]
+    eps_grid = np.linspace(eps_lo, eps_hi, n_points)
+    ss_grid = np.array([critical_threshold(float(e), n_agg, params) for e in eps_grid])
+    # Worst-case interpolation error, measured at the grid midpoints.
+    mids = 0.5 * (eps_grid[:-1] + eps_grid[1:])
+    exact = np.array([critical_threshold(float(e), n_agg, params) for e in mids])
+    err = float(np.max(np.abs(np.interp(mids, eps_grid, ss_grid) - exact)))
+    _GRID_CACHE[key] = (eps_grid, ss_grid, err)
+    return _GRID_CACHE[key]
+
+
+def draw_prior(prior_label: str, rng: np.random.Generator, n: int,
+               sample_T: bool = True):
+    """Draw n (sigma, epsilon) pairs from one of the three priors.
+
+    sample_T=False reproduces the pre-remediation behaviour, in which T was
+    drawn and then discarded so that sigma collapsed to m * sqrt(2), i.e. a
+    recurrence interval pinned at 10 years (audit A3).
+    """
+    T = rng.uniform(6.0, 18.0, size=n)
+    m = rng.uniform(0.30, 0.60, size=n)
+    if sample_T:
+        sigma = np.clip(m * np.sqrt(20.0 / T), 0.0, 1.0)
+    else:
+        sigma = np.clip(m * np.sqrt(2.0), 0.0, 1.0)
+
+    if prior_label == "rubric":
+        w = np.clip(PP_RUBRIC[None, :] + rng.uniform(-0.20, 0.20, size=(n, 5)), 0.0, None)
+        p = w / w.sum(axis=1, keepdims=True)
+        with np.errstate(divide='ignore', invalid='ignore'):
+            terms = np.where(p > 0, -p * np.log(np.where(p > 0, p, 1.0)), 0.0)
+        eps = terms.sum(axis=1) / H_MAX * 0.5
+    elif prior_label == "flat":
+        eps = rng.uniform(0.10, 0.50, size=n)
+    elif prior_label == "gis_mixture":
+        estimates = np.array([0.22, 0.33, 0.49, 0.50])
+        base = rng.choice(estimates, size=n)
+        eps = np.clip(base + rng.uniform(-0.05, 0.05, size=n), 0.05, 0.55)
+    else:
+        raise ValueError(f"Unknown prior: {prior_label}")
+    return sigma, eps, T, m
+
+
+def _summary(x):
+    return {
+        "mean": float(np.mean(x)),
+        "median": float(np.median(x)),
+        "ci95": [float(np.percentile(x, 2.5)), float(np.percentile(x, 97.5))],
+    }
 
 
 def run_posterior(prior_label: str, rng: np.random.Generator,
                   n: int = N_SAMPLES, params=None,
-                  n_agg: int = N_AGG):
-    """Sample n times from the prior, push through model, return posterior."""
+                  n_agg: int = N_AGG, sample_T: bool = True):
+    """Sample n times from the prior, push through the model, return posterior."""
     if params is None:
         params = SimulationParameters()
 
-    sigmas = np.empty(n)
-    epsilons = np.empty(n)
-    sigma_stars = np.empty(n)
-    sigma_effs = np.empty(n)
+    eps_grid, ss_grid, interp_err = threshold_grid(n_agg, params)
+    sigmas, epsilons, T, m = draw_prior(prior_label, rng, n, sample_T=sample_T)
+    sigma_stars = np.interp(epsilons, eps_grid, ss_grid)   # regional axis
+    sigma_sites = sigmas * (1.0 - epsilons)
+    sigma_site_stars = sigma_stars * (1.0 - epsilons)
 
-    for i in range(n):
-        T = rng.uniform(6.0, 18.0)
-        m = rng.uniform(0.30, 0.60)
-        sigma = sigma_from_T_m(T, m)
-
-        if prior_label == "rubric":
-            # Manuscript prior: zone weights from rubric +/- 0.20
-            perturb = rng.uniform(-0.20, 0.20, size=5)
-            w = np.clip(PP_RUBRIC + perturb, 0.0, None)
-            eps = shannon_eps(w)
-        elif prior_label == "flat":
-            # Flat prior: epsilon ~ U[0.10, 0.50]
-            eps = rng.uniform(0.10, 0.50)
-        elif prior_label == "gis_mixture":
-            # Mixture of GIS-derived estimates (Saucier-cat 0.22, L4 0.33,
-            # rubric 0.49, phenology 0.50)
-            estimates = np.array([0.22, 0.33, 0.49, 0.50])
-            base = rng.choice(estimates)
-            eps = float(np.clip(base + rng.uniform(-0.05, 0.05), 0.05, 0.55))
-        else:
-            raise ValueError(f"Unknown prior: {prior_label}")
-
-        ss = critical_threshold(eps, n_agg, params)
-        s_eff = sigma * (1.0 - eps)
-
-        sigmas[i] = sigma
-        epsilons[i] = eps
-        sigma_stars[i] = ss
-        sigma_effs[i] = s_eff
-
-    p_above = float(np.mean(sigma_effs > sigma_stars))
+    gap_regional = sigmas - sigma_stars
+    gap_site = sigma_sites - sigma_site_stars
     return {
         "prior": prior_label,
         "n_samples": n,
-        "epsilon": {
-            "mean": float(epsilons.mean()),
-            "median": float(np.median(epsilons)),
-            "ci95": [float(np.percentile(epsilons, 2.5)),
-                     float(np.percentile(epsilons, 97.5))],
-        },
-        "sigma": {
-            "mean": float(sigmas.mean()),
-            "median": float(np.median(sigmas)),
-            "ci95": [float(np.percentile(sigmas, 2.5)),
-                     float(np.percentile(sigmas, 97.5))],
-        },
-        "sigma_eff": {
-            "mean": float(sigma_effs.mean()),
-            "median": float(np.median(sigma_effs)),
-            "ci95": [float(np.percentile(sigma_effs, 2.5)),
-                     float(np.percentile(sigma_effs, 97.5))],
-        },
-        "sigma_star": {
-            "mean": float(sigma_stars.mean()),
-            "median": float(np.median(sigma_stars)),
-            "ci95": [float(np.percentile(sigma_stars, 2.5)),
-                     float(np.percentile(sigma_stars, 97.5))],
-        },
-        "P_above_threshold": p_above,
+        "recurrence_interval_sampled": bool(sample_T),
+        "sigma_operationalization": ("sigma = m * sqrt(20 / T), T ~ U[6, 18], m ~ U[0.30, 0.60]"
+                                     if sample_T else
+                                     "sigma = m * sqrt(2), T drawn and discarded (pre-A3 behaviour)"),
+        "threshold_grid": {"n_points": int(len(eps_grid)),
+                           "epsilon_range": [float(eps_grid[0]), float(eps_grid[-1])],
+                           "max_interpolation_error": interp_err},
+        "T": _summary(T),
+        "m": _summary(m),
+        "epsilon": _summary(epsilons),
+        "sigma": _summary(sigmas),
+        "sigma_site": _summary(sigma_sites),
+        "sigma_star": _summary(sigma_stars),
+        "sigma_site_star": _summary(sigma_site_stars),
+        "P_above_threshold": float(np.mean(sigmas > sigma_stars)),
+        "gap_regional": {"mean": float(gap_regional.mean()),
+                         "ci95": [float(np.percentile(gap_regional, 2.5)),
+                                  float(np.percentile(gap_regional, 97.5))]},
+        "gap_site": {"mean": float(gap_site.mean()),
+                     "ci95": [float(np.percentile(gap_site, 2.5)),
+                              float(np.percentile(gap_site, 97.5))]},
     }
 
 
 def main():
     params = SimulationParameters()
-
-    rng_rubric = np.random.default_rng(RNG_SEED)
-    rng_flat = np.random.default_rng(RNG_SEED + 1)
-    rng_mixture = np.random.default_rng(RNG_SEED + 2)
+    priors = ["rubric", "flat", "gis_mixture"]
 
     out = {
-        "rubric": run_posterior("rubric", rng_rubric, params=params),
-        "flat": run_posterior("flat", rng_flat, params=params),
-        "gis_mixture": run_posterior("gis_mixture", rng_mixture, params=params),
+        "generated_by": "scripts/analysis/bayesian_threshold_posterior.py",
+        "audit_finding_addressed": "A3",
         "n_agg": N_AGG,
         "rng_seed": RNG_SEED,
+        "n_samples": N_SAMPLES,
+        "note_on_published_values": (
+            "§6.2 publishes P(sigma > sigma*) of 1.00 (rubric), 0.91 (flat) and 0.95 "
+            "(GIS mixture). Two separate corrections move those numbers. First, this "
+            "script pinned the recurrence interval at 10 years (audit A3); the T_fixed "
+            "entries here isolate that effect. Second, the published values were computed "
+            "against the pre-canonical threshold, where sigma*(epsilon = 0.49) was about "
+            "0.39; the canonical core gives 0.443, which lowers every posterior further. "
+            "The T_fixed entries in this file therefore do not reproduce 1.00 / 0.91 / "
+            "0.95 exactly, and the difference between the published values and the "
+            "T_fixed entries is the core migration, not the A3 fix."),
+        "priors": {
+            "T": "U[6, 18] years (recurrence interval, §6.2)",
+            "m": "U[0.30, 0.60] (shortfall magnitude)",
+            "rubric": "five PP zone weights ~ U(rubric value +/- 0.20), epsilon by Shannon rubric",
+            "flat": "epsilon ~ U[0.10, 0.50]",
+            "gis_mixture": "epsilon ~ one of {0.22, 0.33, 0.49, 0.50} +/- U[-0.05, 0.05]",
+        },
     }
+    for label in priors:
+        seed = RNG_SEED + priors.index(label)
+        out[label] = run_posterior(label, np.random.default_rng(seed),
+                                   params=params, sample_T=True)
+        out[label + "_T_fixed"] = run_posterior(
+            label, np.random.default_rng(seed), params=params, sample_T=False)
 
-    print(f'{"Prior":15s} {"eps_mean":>10s} {"eps_ci95":>20s} '
-          f'{"P(s_eff>s*)":>14s}')
-    print('-' * 70)
-    for k in ["rubric", "flat", "gis_mixture"]:
-        r = out[k]
-        e = r["epsilon"]
-        print(f'{k:15s} {e["mean"]:10.3f} '
-              f'  [{e["ci95"][0]:.3f}, {e["ci95"][1]:.3f}]   '
-              f'{r["P_above_threshold"]:14.3f}')
+    print(f'{"Prior":14s} {"eps_mean":>9s} {"P(s>s*) T sampled":>19s} '
+          f'{"P(s>s*) T fixed":>17s} {"change":>9s}')
+    print('-' * 74)
+    for label in priors:
+        a = out[label]["P_above_threshold"]
+        b = out[label + "_T_fixed"]["P_above_threshold"]
+        print(f'{label:14s} {out[label]["epsilon"]["mean"]:9.3f} '
+              f'{a:19.3f} {b:17.3f} {a - b:+9.3f}')
+
     print()
-    print(f'Manuscript-reported P(s_eff > s*) ≈ 0.25 (rubric prior)')
-    print(f'Sensitivity check: under flat eps prior, P shifts to '
-          f'{out["flat"]["P_above_threshold"]:.3f}')
-    print(f'Under GIS-mixture prior, P shifts to '
-          f'{out["gis_mixture"]["P_above_threshold"]:.3f}')
+    print(f'{"Prior":14s} {"gap 95% CI, T sampled":>28s} {"gap 95% CI, T fixed":>28s}')
+    print('-' * 74)
+    for label in priors:
+        a = out[label]["gap_regional"]["ci95"]
+        b = out[label + "_T_fixed"]["gap_regional"]["ci95"]
+        print(f'{label:14s} '
+              f'{"[%+.3f, %+.3f]" % (a[0], a[1]):>28s} '
+              f'{"[%+.3f, %+.3f]" % (b[0], b[1]):>28s}')
+
+    print()
+    print('Audit A3. The T-fixed column reproduces what the script used to')
+    print('compute: T was drawn from U[6, 18] and then discarded, pinning the')
+    print('recurrence interval at 10 years. Sampling T as §6.2 states lowers')
+    print('every posterior, and the rubric-prior gap interval crosses zero.')
+    print(f'Sigma* interpolation error on the {out["rubric"]["threshold_grid"]["n_points"]}-point grid: '
+          f'{out["rubric"]["threshold_grid"]["max_interpolation_error"]:.2e}')
 
     out_dir = Path('results/bayesian')
     out_dir.mkdir(parents=True, exist_ok=True)

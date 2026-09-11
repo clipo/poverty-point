@@ -37,20 +37,31 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'src'))
 from poverty_point.parameters import SimulationParameters
 from poverty_point.signaling_core import critical_threshold as full_ct
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import site_inputs as si
 
+
+# Per-site regional sigma: Late Archaic PP-period sites at 0.64, Middle Archaic
+# sites at 0.56 (§4.5). Everything else comes from
+# data/sites/table2_site_inputs.json via scripts/analysis/site_inputs.py:
+# Table 2's published epsilon (coastal pair 0.40, not the superseded 0.30;
+# audit A5) and Table 2's published monument classes as ordinal codes (audit A8).
+SIGMA_REGIONAL = {
+    'Poverty Point': 0.64, 'Lower Jackson': 0.56, 'Watson Brake': 0.56,
+    'Caney': 0.56, "Frenchman's Bend": 0.56, 'Insley': 0.56,
+    'J.W. Copes': 0.64, 'Cowpen Slough': 0.64, 'Jaketown': 0.64,
+    'Claiborne': 0.64, 'Cedarland': 0.64,
+}
+
+# Volume comes from data/sites/monument_volumes.json under ruling R5 and is
+# None where the site is UNVERIFIED. The alpha fit and the volume correlation
+# run over the sites that carry one; the ordinal correlation runs over all
+# eleven, Table 2 publishing a monument class for each.
 SITES = [
-    # name, eps, n_agg, sigma, observed_volume_m3, observed_scale_ordinal
-    ('Poverty Point',    0.49, 25, 0.64, 750000, 3),
-    ('Lower Jackson',    0.48,  1, 0.56,   1000, 0),
-    ('Watson Brake',     0.43,  8, 0.56,  27065, 2),  # 27,065 m^3 per-mound LiDAR (§5.1)
-    ('Caney',            0.43,  5, 0.56,   5000, 2),
-    ("Frenchman's Bend", 0.43,  5, 0.56,   2000, 1),
-    ('Insley',           0.43,  6, 0.56,  14000, 2),
-    ('J.W. Copes',       0.42,  3, 0.64,    500, 0),
-    ('Cowpen Slough',    0.42,  3, 0.64,    500, 0),
-    ('Jaketown',         0.40,  8, 0.64,   5000, 1),
-    ('Claiborne',        0.40,  4, 0.64,   3000, 1),
-    ('Cedarland',        0.40,  4, 0.64,   1000, 1),
+    (name, eps, n, SIGMA_REGIONAL[name], vol, scale)
+    for name, eps, n, vol, scale in zip(
+        si.site_order(), si.epsilon_static(), si.n_agg(),
+        si.observed_volume_m3(), si.ordinal_scale())
 ]
 N_AGG_REF = 25
 
@@ -82,7 +93,7 @@ def predict_volumes(alpha: float, params: SimulationParameters):
             'name': name, 'n_agg': n, 'eps': eps, 'M_g': Mg,
             'm3_per_Mg': m3_per_Mg, 'predicted_volume_m3': pred_vol,
             'observed_volume_m3': obs_vol, 'observed_scale': scale,
-            'log_overpred': np.log10(pred_vol / obs_vol) if obs_vol > 0 else np.nan,
+            'log_overpred': (np.log10(pred_vol / obs_vol) if obs_vol else np.nan),
         })
     return rows, base_m3_per_Mg
 
@@ -103,16 +114,21 @@ def main():
 
     for alpha in alphas:
         rows, base = predict_volumes(alpha, params)
+        # Only a site with a positive observed volume contributes a
+        # log-overprediction: an UNVERIFIED site has no number, and Copes and
+        # Cowpen Slough have a true zero, for which the ratio is undefined.
         log_overs = np.array([r['log_overpred'] for r in rows
-                              if r['observed_volume_m3'] > 0])
+                              if r['observed_volume_m3']])
         mean_log = float(np.mean(log_overs))
         std_log = float(np.std(log_overs, ddof=1))
 
+        vol_rows = [r for r in rows if r['observed_volume_m3'] is not None]
         pred = np.array([r['predicted_volume_m3'] for r in rows])
-        obs_vol = np.array([r['observed_volume_m3'] for r in rows])
         obs_sc = np.array([r['observed_scale'] for r in rows])
 
-        rho_vol, p_vol = spearmanr(pred, obs_vol)
+        rho_vol, p_vol = spearmanr(
+            [r['predicted_volume_m3'] for r in vol_rows],
+            [r['observed_volume_m3'] for r in vol_rows])
         rho_sc, p_sc = spearmanr(pred, obs_sc)
 
         if abs(mean_log) < best_meanlog:
@@ -140,10 +156,32 @@ def main():
     out_dir.mkdir(parents=True, exist_ok=True)
     out_file = out_dir / 'per_event_labor_scaling.json'
     with open(out_file, 'w') as f:
+        base_rows, _ = predict_volumes(0.0, params)
         json.dump({
             'sweep': sweep_rows,
             'best_alpha': best_alpha,
             'N_AGG_REF': N_AGG_REF,
+            'volume_source': {
+                'file': 'data/sites/monument_volumes.json',
+                'ruling': 'R5 (blind-audit remediation); Task 4 rebuilt these '
+                          'from 1 m USGS 3DEP LiDAR and published sources',
+                'alpha_fit_sites': [r['name'] for r in base_rows
+                                    if r['observed_volume_m3']],
+                'volume_correlation_sites': [r['name'] for r in base_rows
+                                             if r['observed_volume_m3'] is not None],
+                'excluded_unverified': [r['name'] for r in base_rows
+                                        if r['observed_volume_m3'] is None],
+                'excluded_zero_volume': [r['name'] for r in base_rows
+                                         if r['observed_volume_m3'] == 0],
+                'note': 'The alpha fit needs a positive observed volume, so it '
+                        'uses neither the UNVERIFIED sites, which have no '
+                        'number, nor J.W. Copes and Cowpen Slough, whose '
+                        'observed zero makes the predicted-over-observed ratio '
+                        'undefined. The volume correlation keeps the two zeros, '
+                        'a rank being defined for them, and drops only the '
+                        'UNVERIFIED five.',
+            },
+            **si.provenance_block(),
         }, f, indent=2)
     print(f'Wrote {out_file}')
 

@@ -1,0 +1,21 @@
+{
+  "epsilon": 0.35,
+  "epsilon_applied": 0.35,
+  "core": "canonical-2026-09",
+  "sweep_git_head": "92b8597658586df55b5cdc3c07d83b9b293adc3d",
+  "n_replicates_per_cell": 20,
+  "sigma_star_regional": 0.48681440118976277,
+  "sigma_site_star": 0.3164293607733458,
+  "bistable_band_regional": [
+    0.48681440118976277,
+    0.6526770818935548
+  ],
+  "crossover_signal_regional": 0.4740692857327312,
+  "crossover_random_regional": 0.4934307762483057,
+  "crossover_signal_site": 0.3081450357262753,
+  "crossover_random_site": 0.3207300045613987,
+  "threshold_shift_regional": 0.01936149051557451,
+  "threshold_shift_site": 0.012584968835123445,
+  "has_aggregation_size": true,
+  "has_monument": true
+}

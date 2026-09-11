@@ -13,6 +13,8 @@ Shows:
 
 Uses Natural Earth shapefiles via cartopy.
 """
+from pathlib import Path as _Path
+_REPO_ROOT = _Path(__file__).resolve().parents[2]  # repository root, machine-independent
 
 import numpy as np
 import matplotlib.pyplot as plt
@@ -24,13 +26,10 @@ import geopandas as gpd
 from pathlib import Path
 import csv
 
-OUTPUT_DIR = Path('/Users/clipo/PycharmProjects/poverty-point/figures/manuscript')
+OUTPUT_DIR = (_REPO_ROOT / 'figures/manuscript')
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
-SAUCIER_SHP = Path(
-    '/Users/clipo/PycharmProjects/poverty-point/data/geology/'
-    'Saucier_Geomorph_shapefile/Saucier_Geomorph.shp'
-)
+SAUCIER_SHP = (_REPO_ROOT / 'data/geology/Saucier_Geomorph_shapefile/Saucier_Geomorph.shp')
 
 # Publication formatting
 plt.rcParams['font.family'] = 'Times New Roman'
@@ -121,7 +120,7 @@ def create_regional_map():
     # =====================================================================
     # Sites
     # =====================================================================
-    # Poverty Point — type site
+    # Poverty Point: type site
     ax_main.plot(PP_LON, PP_LAT, marker='*', color='#d62728', markersize=22,
                  markeredgecolor='black', markeredgewidth=1.5, transform=proj, zorder=10)
     ax_main.text(PP_LON + 0.30, PP_LAT + 0.18, 'Poverty Point\n(16WC5)',
@@ -136,10 +135,7 @@ def create_regional_map():
     # Coordinates and trinomials are loaded from the canonical site table so the
     # map cannot drift from it: data/sites/late_archaic_sites.csv (see
     # data/sites/README.md for trinomial corrections and source notes).
-    sites_csv = Path(
-        '/Users/clipo/PycharmProjects/poverty-point/data/sites/'
-        'late_archaic_sites.csv'
-    )
+    sites_csv = (_REPO_ROOT / 'data/sites/late_archaic_sites.csv')
     site_coords = {}
     with open(sites_csv, newline='') as f:
         for row in csv.DictReader(f):
@@ -148,15 +144,19 @@ def create_regional_map():
 
     # Per-site label placement (dx, dy in degrees; horizontal anchor), hand-tuned
     # for legibility; coordinates/trinomials come from the CSV above.
+    # Retuned 2026-09-03 for the canonical coordinates of ruling R11. J.W.
+    # Copes moved 24 km west and Insley 39 km northeast, which brought both
+    # close enough to Poverty Point that the previous offsets overlapped the
+    # Lower Jackson label.
     label_offsets = {
         'Jaketown':         ( 0.22,  0.00, 'left'),
         'Watson Brake':     (-0.18, -0.20, 'right'),
         "Frenchman's Bend": (-0.18,  0.20, 'right'),
-        'Lower Jackson':    ( 0.30,  0.05, 'left'),
-        'Insley':           (-0.18,  0.00, 'right'),
+        'Lower Jackson':    ( 0.05, -0.22, 'left'),
+        'Insley':           (-0.16, -0.16, 'right'),
         'Caney':            (-0.18,  0.00, 'right'),
         'Cowpen Slough':    ( 0.20,  0.00, 'left'),
-        'J.W. Copes':       ( 0.22,  0.00, 'left'),
+        'J.W. Copes':       ( 0.22,  0.06, 'left'),
         'Claiborne':        ( 0.20,  0.20, 'left'),
         'Cedarland':        ( 0.20, -0.20, 'left'),
     }

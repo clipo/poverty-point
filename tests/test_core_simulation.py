@@ -6,7 +6,9 @@ import pytest
 from src.poverty_point.core_simulation import (
     PovertyPointSimulation, SimulationResults, run_single_simulation,
 )
-from src.poverty_point.parameters import default_parameters, critical_threshold
+from src.poverty_point.parameters import (
+    default_parameters, critical_threshold, W_aggregator, W_independent,
+)
 
 
 class TestPovertyPointSimulation:
@@ -139,6 +141,50 @@ class TestCostlySignaling:
             1 for b in sim.bands if len(b.obligations) > 0
         )
         assert bands_with_obligations > 0
+
+
+class TestCanonicalFitnessStep:
+    """Spec acceptance test (design spec §7): one simulation step reproduces
+    W_aggregator / W_independent from the parameters module using exactly
+    the arguments _apply_reproduction passes."""
+
+    def test_step_reproduces_canonical_fitness(self):
+        params = default_parameters(sigma=0.6, epsilon=0.35, seed=42)
+        params.duration = 20
+        params.burn_in = 5
+        sim = PovertyPointSimulation(params)
+        for _ in range(20):
+            sim.step()
+
+        # Mirror core_simulation._apply_reproduction exactly: M_g is the
+        # site's realized effective stock, travel_distance is left at its
+        # default (100.0), and W_independent takes no extra arguments.
+        M_g = sim.aggregation_site.effective_M_g
+        n_attending = sim.aggregation_site.n_attending
+        expected_agg_fitness = W_aggregator(
+            sim.params.sigma, sim.params.epsilon, n_attending, sim.params,
+            M_g=M_g,
+        )
+        expected_ind_fitness = W_independent(sim.params.sigma, sim.params)
+
+        checked_aggregator = False
+        checked_independent = False
+        for band in sim.bands:
+            if not band.fitness_history:
+                continue
+            if band.aggregation_history and band.aggregation_history[-1]:
+                assert band.fitness_history[-1] == pytest.approx(
+                    expected_agg_fitness, abs=1e-9
+                )
+                checked_aggregator = True
+            else:
+                assert band.fitness_history[-1] == pytest.approx(
+                    expected_ind_fitness, abs=1e-9
+                )
+                checked_independent = True
+
+        assert checked_aggregator, "no aggregator band with fitness_history found"
+        assert checked_independent, "no independent band with fitness_history found"
 
 
 class TestSimulationResults:

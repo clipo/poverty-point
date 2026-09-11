@@ -1,0 +1,20 @@
+{
+  "figure": "S09",
+  "script": "create_figure_S09_exotic_distance_decay.py",
+  "git_head": "912f3fa603d4009e435871689adb50bac9402e73",
+  "C_exotic_applied": 0.0469,
+  "code_state_note": "Written by the figure script, which runs the simulation live rather than reading a cached batch. C_exotic_applied is read from the live AggregationParams at render time and is the authoritative record of the cost this run charged; git_head is HEAD when the sidecar was written and identifies a tree, not a parameter set. Recorded under final-branch-review finding BL-8.",
+  "signal_conditional_partners": true,
+  "scenario": "poverty_point",
+  "n_seeds": 5,
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "duration": 500,
+  "epsilon": 0.35,
+  "epsilon_applied": 0.35
+}

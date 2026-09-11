@@ -27,6 +27,8 @@ Conventions: sans-serif (Arial), Okabe-Ito colorblind-friendly palette,
 """
 
 from __future__ import annotations
+from pathlib import Path as _Path
+_REPO_ROOT = _Path(__file__).resolve().parents[2]  # repository root, machine-independent
 
 from pathlib import Path
 
@@ -34,9 +36,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 
-OUTPUT_DIR = Path(
-    "/Users/clipo/PycharmProjects/poverty-point/figures/manuscript"
-)
+OUTPUT_DIR = (_REPO_ROOT / 'figures/manuscript')
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
 
@@ -53,7 +53,10 @@ OK_BLUE = "#0072B2"      # aquatic
 OK_GREEN = "#009E73"     # terrestrial game
 OK_BROWN = "#D55E00"     # mast
 OK_ORANGE = "#E69F00"    # ecotone-edge / ecotone-buffered band
-OK_PURPLE = "#CC79A7"    # single-zone band
+OK_PURPLE = "#5E3C99"    # single-zone band; the manuscript purple.
+# Okabe-Ito reddish-purple (#CC79A7) reads as pink at print size, so the
+# caption's "single-zone band (purple)" did not match the drawing. This is
+# the same purple Figures 3, 5, 6, 7 and 9 use for the non-aggregating side.
 OK_RED = "#D62728"       # shortfall threshold
 
 
@@ -116,8 +119,8 @@ def panel_A(ax):
     ax.set_ylim(0, 2.3)
     ax.axhline(1.0, color="#888888", linestyle=":", linewidth=0.8, zorder=1)
     ax.legend(loc="upper left", fontsize=8.5, framealpha=0.92, ncol=1)
-    ax.set_title("(A) Seasonal productivity profiles",
-                 loc="left", fontsize=10.5, fontweight="bold")
+    ax.text(0.995, 0.985, "(A)", transform=ax.transAxes, fontsize=10,
+            fontweight="bold", va="top", ha="right")
 
 
 def simulate_50yr(rng, n_years=50):
@@ -190,29 +193,31 @@ def panel_B(ax, seed=4):
     ax.set_xlabel("Simulated year")
     ax.set_ylabel("Annual relative productivity")
     ax.set_xlim(0, n_years + 1)
-    ax.set_ylim(0.15, 1.85)
-    ax.legend(loc="lower right", fontsize=8.5, framealpha=0.92)
-    ax.set_title(
-        "(B) 50-year illustration: variance reduction via negatively "
-        "correlated zones",
-        loc="left", fontsize=10.5, fontweight="bold",
-    )
+    # Headroom above the series (max 1.69) for a single-row legend. At
+    # "lower right" the box covered the single-zone trough and the lower half
+    # of the shortfall marker near year 46.
+    ax.set_ylim(0.15, 2.02)
+    ax.legend(loc="upper left", fontsize=8, framealpha=0.92, ncol=2,
+              columnspacing=1.1, handlelength=1.6)
+    ax.text(0.995, 0.985, "(B)", transform=ax.transAxes, fontsize=10,
+            fontweight="bold", va="top", ha="right")
     return n_cross_single, n_cross_ecotone
 
 
 def main():
-    fig, (axA, axB) = plt.subplots(2, 1, figsize=(7.0, 7.2),
+    # constrained layout with no tight savefig bbox, so the saved canvas is
+    # exactly the declared 7 in (2100 px at 300 dpi).
+    fig, (axA, axB) = plt.subplots(2, 1, figsize=(7.0, 7.2), layout="constrained",
                                    gridspec_kw={"height_ratios": [1.0, 1.0]})
     panel_A(axA)
     n_single, n_ecotone = panel_B(axB)
     print(f"Panel B realized shortfall years: "
           f"single = {n_single}, ecotone = {n_ecotone}")
 
-    fig.tight_layout()
     out_png = OUTPUT_DIR / "figure_04_ecotone_seasonal.png"
     out_pdf = OUTPUT_DIR / "figure_04_ecotone_seasonal.pdf"
-    fig.savefig(out_png, dpi=300, bbox_inches="tight", facecolor="white")
-    fig.savefig(out_pdf, bbox_inches="tight", facecolor="white")
+    fig.savefig(out_png, dpi=300, facecolor="white")
+    fig.savefig(out_pdf, facecolor="white")
     print(f"Wrote {out_png}")
     print(f"Wrote {out_pdf}")
     plt.close(fig)

@@ -4,10 +4,11 @@ import numpy as np
 import pytest
 
 from src.poverty_point.agents import (
-    Band, AggregationSite, Strategy, EXOTIC_SOURCES,
+    Band, AggregationSite, Strategy, EXOTIC_SOURCES, STORAGE_CAP,
     create_bands, create_aggregation_site,
 )
 from src.poverty_point.parameters import default_parameters
+from src.poverty_point.signaling_core import AggregationParams
 
 
 class TestBand:
@@ -42,7 +43,28 @@ class TestBand:
         band = Band(band_id=0, size=25, home_location=(0, 0),
                     strategy=Strategy.AGGREGATOR)
         cost = band.calculate_travel_cost((300, 400))
-        assert cost == pytest.approx(500.0 * 0.0005)
+        assert cost == pytest.approx(500.0 * 0.0004)
+
+    def test_travel_cost_default_is_the_analytical_coefficient(self):
+        """The ledger charges the rate the strategy comparison prices.
+
+        The method default was 0.0005 against the analytical 0.0004, a 25%
+        discrepancy that reached every reported run (audit finding C17).
+        """
+        band = Band(band_id=0, size=25, home_location=(0, 0),
+                    strategy=Strategy.AGGREGATOR)
+        params = default_parameters()
+        assert AggregationParams.C_travel_per_km == 0.0004
+        assert band.calculate_travel_cost((300, 400)) == pytest.approx(
+            band.calculate_travel_cost(
+                (300, 400), cost_per_km=params.aggregation.C_travel_per_km)
+        )
+
+    def test_travel_cost_honors_an_explicit_coefficient(self):
+        band = Band(band_id=0, size=25, home_location=(0, 0),
+                    strategy=Strategy.AGGREGATOR)
+        cost = band.calculate_travel_cost((300, 400), cost_per_km=0.001)
+        assert cost == pytest.approx(0.5)
 
     def test_travel_cost_zero_distance(self):
         band = Band(band_id=0, size=25, home_location=(100, 100),
@@ -97,17 +119,28 @@ class TestBand:
                 band.resources = 1.0
         assert acquired > 0
 
-    def test_storage_decay(self):
+    def test_storage_cap(self):
+        """Resources are held in the documented [0, 1] range.
+
+        The rule kept 95% of the excess above 1.0 rather than capping, so
+        resources drifted an order of magnitude past their documented range
+        (audit remediation ruling R13).
+        """
         band = Band(band_id=0, size=25, home_location=(100, 100),
                     strategy=Strategy.AGGREGATOR, resources=2.0)
         band.apply_storage_decay()
-        assert band.resources < 2.0
-        assert band.resources > 1.0
+        assert band.resources == pytest.approx(STORAGE_CAP)
 
         band2 = Band(band_id=1, size=25, home_location=(100, 100),
                      strategy=Strategy.AGGREGATOR, resources=0.8)
         band2.apply_storage_decay()
         assert band2.resources == 0.8
+
+    def test_storage_cap_floors_at_zero(self):
+        band = Band(band_id=0, size=25, home_location=(100, 100),
+                    strategy=Strategy.AGGREGATOR, resources=-0.5)
+        band.apply_storage_decay()
+        assert band.resources == 0.0
 
     def test_form_obligation(self):
         band = Band(band_id=0, size=25, home_location=(100, 100),
@@ -154,6 +187,79 @@ class TestBand:
             strategies.append(s)
         n_agg = sum(1 for s in strategies if s == Strategy.AGGREGATOR)
         assert n_agg > 10
+
+    def test_memory_adjustment_zero_disables_effect(self):
+        """With memory_adjustment=0.0, the logit input equals W_agg - W_ind
+        exactly, regardless of fitness/aggregation history."""
+        from src.poverty_point.parameters import W_aggregator, W_independent
+
+        params = default_parameters(sigma=0.6, epsilon=0.35)
+        params.memory_adjustment = 0.0
+        band = Band(band_id=0, size=25, home_location=(250, 250),
+                    strategy=Strategy.AGGREGATOR, quality=1.0)
+        # Rig history so the memory effect WOULD fire if the adjustment
+        # were nonzero (recent > long-term, was aggregating -> +adj).
+        band.fitness_history = [1.0, 1.0, 1.0, 1.0, 1.0, 2.0, 2.0, 2.0, 2.0, 2.0]
+        band.aggregation_history = [True] * 10
+
+        travel_dist = band.calculate_travel_distance(
+            (params.environment.region_size / 2,
+             params.environment.region_size / 2)
+        )
+        expected_diff = (
+            W_aggregator(0.6, 0.35, 25, params, travel_distance=travel_dist, M_g=0.0)
+            - W_independent(0.6, params)
+        )
+        expected_p = 1.0 / (1.0 + np.exp(-10.0 * expected_diff))
+
+        class FixedRNG:
+            def __init__(self, val):
+                self.val = val
+            def random(self):
+                return self.val
+
+        s_below = band.decide_strategy(25, 0.6, 0.35, params,
+                                        FixedRNG(expected_p - 1e-6), M_g=0.0)
+        assert s_below == Strategy.AGGREGATOR
+        s_above = band.decide_strategy(25, 0.6, 0.35, params,
+                                        FixedRNG(expected_p + 1e-6), M_g=0.0)
+        assert s_above == Strategy.INDEPENDENT
+
+    def test_memory_adjustment_default_still_adds_pm_0_05(self):
+        """Default memory_adjustment (0.05) still nudges the logit input
+        by +/-0.05 depending on recent-vs-long-term fitness history."""
+        from src.poverty_point.parameters import W_aggregator, W_independent
+
+        params = default_parameters(sigma=0.6, epsilon=0.35)
+        assert params.memory_adjustment == pytest.approx(0.05)
+        band = Band(band_id=0, size=25, home_location=(250, 250),
+                    strategy=Strategy.AGGREGATOR, quality=1.0)
+        # recent > long-term and was aggregating -> +0.05
+        band.fitness_history = [1.0, 1.0, 1.0, 1.0, 1.0, 2.0, 2.0, 2.0, 2.0, 2.0]
+        band.aggregation_history = [True] * 10
+
+        travel_dist = band.calculate_travel_distance(
+            (params.environment.region_size / 2,
+             params.environment.region_size / 2)
+        )
+        base_diff = (
+            W_aggregator(0.6, 0.35, 25, params, travel_distance=travel_dist, M_g=0.0)
+            - W_independent(0.6, params)
+        )
+        expected_p = 1.0 / (1.0 + np.exp(-10.0 * (base_diff + 0.05)))
+
+        class FixedRNG:
+            def __init__(self, val):
+                self.val = val
+            def random(self):
+                return self.val
+
+        s_below = band.decide_strategy(25, 0.6, 0.35, params,
+                                        FixedRNG(expected_p - 1e-6), M_g=0.0)
+        assert s_below == Strategy.AGGREGATOR
+        s_above = band.decide_strategy(25, 0.6, 0.35, params,
+                                        FixedRNG(expected_p + 1e-6), M_g=0.0)
+        assert s_above == Strategy.INDEPENDENT
 
     def test_suffer_shortfall(self):
         rng = np.random.default_rng(42)
@@ -261,3 +367,9 @@ class TestCreateBands:
         bands = create_bands(50, 25, 500.0, rng)
         sizes = [b.size for b in bands]
         assert len(set(sizes)) > 1
+
+
+def test_decide_strategy_has_no_lam_argument():
+    import inspect
+    from src.poverty_point.agents import Band
+    assert 'lam' not in inspect.signature(Band.decide_strategy).parameters

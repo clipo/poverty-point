@@ -1,0 +1,88 @@
+{
+  "figure": "S10",
+  "script": "create_figure_S08_obligation_network.py",
+  "git_head": "3240697222d3e1256885a9099c55560afc8352bf",
+  "C_exotic_applied": 0.0469,
+  "code_state_note": "Written by the figure script, which runs the simulation live rather than reading a cached batch. C_exotic_applied is read from the live AggregationParams at render time and is the authoritative record of the cost this run charged; git_head is HEAD when the sidecar was written and identifies a tree, not a parameter set. Recorded under final-branch-review finding BL-8.",
+  "signal_conditional_partners": true,
+  "scenario": "poverty_point",
+  "seed": 42,
+  "duration": 500,
+  "snapshot_year": 300,
+  "epsilon": 0.35,
+  "epsilon_applied": 0.35,
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "statistics": {
+    "panel_a": {
+      "snapshot_year": 300,
+      "n_ties": 1144,
+      "n_drawn_top_quartile": 295,
+      "edge_threshold_summed_strength": 0.2533,
+      "strength_min": 0.0578,
+      "strength_max": 0.7813
+    },
+    "panel_b": {
+      "quantity": "post-burn-in strength-weighted degree, sum of tie weights per band",
+      "post_burn_in_from_year": 100,
+      "per_seed": {
+        "42": {
+          "aggregators": 4.4684,
+          "independents": 4.4628,
+          "difference": 0.0056
+        },
+        "43": {
+          "aggregators": 4.1272,
+          "independents": 4.0584,
+          "difference": 0.0688
+        },
+        "44": {
+          "aggregators": 5.3753,
+          "independents": 5.3632,
+          "difference": 0.0121
+        },
+        "45": {
+          "aggregators": 5.0342,
+          "independents": 4.9977,
+          "difference": 0.0365
+        },
+        "46": {
+          "aggregators": 4.949,
+          "independents": 4.9167,
+          "difference": 0.0322
+        }
+      },
+      "mean_difference": 0.0311,
+      "sd_difference": 0.0248,
+      "difference_range": [
+        0.0056,
+        0.0688
+      ],
+      "aggregator_mean": 4.7908,
+      "independent_mean": 4.7598
+    },
+    "panel_c": {
+      "quantity": "aggregator mean fitness against strength-weighted degree",
+      "seed": 42,
+      "post_burn_in_from_year": 100,
+      "shortfall_years": {
+        "n_years": 54,
+        "slope": 0.0073,
+        "mean_degree": 4.1118,
+        "mean_fitness": 0.48509
+      },
+      "normal_years": {
+        "n_years": 346,
+        "slope": 0.00712,
+        "mean_degree": 4.5241,
+        "mean_fitness": 0.48788
+      },
+      "slope_difference_shortfall_minus_normal": 0.00018
+    }
+  }
+}

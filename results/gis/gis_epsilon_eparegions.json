@@ -3,302 +3,290 @@
     {
       "name": "Poverty Point",
       "smithsonian": "16WC5",
-      "H": 1.0729328038247374,
+      "H": 1.0724443926280594,
       "n_l4_classes": 4,
-      "epsilon_gis_l4": 0.333325316725652
+      "epsilon_gis_l4": 0.33317358325618895
     },
     {
       "name": "Lower Jackson",
       "smithsonian": "16WC10",
-      "H": 1.0856466936053648,
+      "H": 1.0891219366598506,
       "n_l4_classes": 4,
-      "epsilon_gis_l4": 0.33727510866307414
+      "epsilon_gis_l4": 0.338354753620993
     },
     {
       "name": "Watson Brake",
       "smithsonian": "16OU175",
-      "H": 1.749949622828542,
+      "H": 1.7340728368961784,
       "n_l4_classes": 7,
       "epsilon_gis_l4": 0.5
     },
     {
       "name": "Caney",
       "smithsonian": "16CT5",
-      "H": 1.8922166808356997,
-      "n_l4_classes": 9,
-      "epsilon_gis_l4": 0.5
+      "H": 1.6045341827758919,
+      "n_l4_classes": 6,
+      "epsilon_gis_l4": 0.4984765707268595
     },
     {
       "name": "Frenchman's Bend",
       "smithsonian": "16OU259",
-      "H": 1.6019544280026732,
+      "H": 1.6620575333290821,
       "n_l4_classes": 6,
-      "epsilon_gis_l4": 0.49767512484526066
+      "epsilon_gis_l4": 0.5
     },
     {
       "name": "Insley",
       "smithsonian": "16FR3",
-      "H": 1.1100370189430846,
-      "n_l4_classes": 6,
-      "epsilon_gis_l4": 0.34485238926187406
+      "H": 1.0678989755519657,
+      "n_l4_classes": 3,
+      "epsilon_gis_l4": 0.33176147004542855
     },
     {
       "name": "J.W. Copes",
       "smithsonian": "16MA47",
-      "H": 0.6103330972707325,
-      "n_l4_classes": 2,
-      "epsilon_gis_l4": 0.18961063752613788
+      "H": 1.0915057145800815,
+      "n_l4_classes": 3,
+      "epsilon_gis_l4": 0.33909531587002867
     },
     {
       "name": "Cowpen Slough",
       "smithsonian": "16CT147",
-      "H": 1.4806076341170513,
-      "n_l4_classes": 8,
-      "epsilon_gis_l4": 0.4599766237262899
+      "H": 1.2841376682997152,
+      "n_l4_classes": 5,
+      "epsilon_gis_l4": 0.398939797049268
     },
     {
       "name": "Jaketown",
       "smithsonian": "22HU505",
-      "H": 0.520586676501514,
-      "n_l4_classes": 5,
-      "epsilon_gis_l4": 0.16172934428833702
+      "H": 0.511394875435752,
+      "n_l4_classes": 3,
+      "epsilon_gis_l4": 0.15887375073149693
     },
     {
       "name": "Claiborne",
       "smithsonian": "22HA501",
-      "H": 1.3819524109886228,
+      "H": 1.2696948769406322,
       "n_l4_classes": 5,
-      "epsilon_gis_l4": 0.42932765542305684
+      "epsilon_gis_l4": 0.3944528916372911
     },
     {
       "name": "Cedarland",
       "smithsonian": "22HA506",
-      "H": 1.3827615103932391,
+      "H": 1.2706708840037935,
       "n_l4_classes": 5,
-      "epsilon_gis_l4": 0.42957901628586664
+      "epsilon_gis_l4": 0.39475610527965055
     }
   ],
   "top_classes_per_site": {
     "Poverty Point": [
       [
         "73j: Macon Ridge",
-        912.7113735280134
+        907.5226839371843
       ],
       [
         "73d: Northern Backswamps",
-        577.3611560064845
+        577.7568736080484
       ],
       [
         "73a: Northern Holocene Meander Belts",
-        465.0966106415838
+        470.8295897655047
       ],
       [
         "73h: Arkansas/Ouachita River Holocene Meander Belts",
-        5.173666415128728
+        4.233659280474778
       ]
     ],
     "Lower Jackson": [
       [
         "73j: Macon Ridge",
-        892.7060009013169
+        883.5277786142616
       ],
       [
         "73d: Northern Backswamps",
-        576.5184841028757
+        575.0539044477961
       ],
       [
         "73a: Northern Holocene Meander Belts",
-        483.17526045917054
+        493.5542166371661
       ],
       [
         "73h: Arkansas/Ouachita River Holocene Meander Belts",
-        7.943061127847285
+        8.20690689198726
       ]
     ],
     "Watson Brake": [
       [
         "73i: Arkansas/Ouachita River Backswamps",
-        648.901507780223
+        614.8082894514195
+      ],
+      [
+        "35e: Southern Tertiary Uplands",
+        387.0228985730008
       ],
       [
         "35a: Tertiary Uplands",
-        364.42684259496525
+        340.0828663167439
       ],
       [
         "73h: Arkansas/Ouachita River Holocene Meander Belts",
-        340.66754465385094
-      ],
-      [
-        "35c: Pleistocene Fluvial Terraces",
-        233.88257002166046
+        282.94139667483114
       ],
       [
         "73j: Macon Ridge",
-        161.691683761315
+        153.76149864078246
       ]
     ],
     "Caney": [
       [
-        "73a: Northern Holocene Meander Belts",
-        483.3832059621864
-      ],
-      [
-        "73j: Macon Ridge",
-        444.4556047303382
+        "73m: Southern Backswamps",
+        656.4951289358759
       ],
       [
         "73k: Southern Holocene Meander Belts",
-        380.731744279106
+        413.0314693591795
+      ],
+      [
+        "73l: Southern Pleistocene Valley Trains",
+        404.934035018445
       ],
       [
         "35e: Southern Tertiary Uplands",
-        191.96586980320228
+        258.1739120201334
       ],
       [
-        "73m: Southern Backswamps",
-        175.60203758734949
+        "35c: Pleistocene Fluvial Terraces",
+        167.24579702669917
       ]
     ],
     "Frenchman's Bend": [
       [
-        "73i: Arkansas/Ouachita River Backswamps",
-        582.5269635912277
-      ],
-      [
-        "35a: Tertiary Uplands",
-        508.2720486046443
-      ],
-      [
         "35c: Pleistocene Fluvial Terraces",
-        382.0705611392291
+        538.7269346668887
+      ],
+      [
+        "73i: Arkansas/Ouachita River Backswamps",
+        521.5704299329923
       ],
       [
         "73h: Arkansas/Ouachita River Holocene Meander Belts",
-        301.88554036520696
+        352.90754506221475
+      ],
+      [
+        "35a: Tertiary Uplands",
+        270.00462238835127
       ],
       [
         "35b: Floodplains and Low Terraces",
-        120.35213491452889
+        158.52594445678895
       ]
     ],
     "Insley": [
       [
         "73j: Macon Ridge",
-        1201.9955354085398
-      ],
-      [
-        "73a: Northern Holocene Meander Belts",
-        339.7371896260499
+        886.8390507030791
       ],
       [
         "73d: Northern Backswamps",
-        281.10245641691085
+        553.9865968730982
       ],
       [
-        "73i: Arkansas/Ouachita River Backswamps",
-        110.68778110886063
-      ],
-      [
-        "73h: Arkansas/Ouachita River Holocene Meander Belts",
-        21.418345184844558
+        "73a: Northern Holocene Meander Belts",
+        519.5171590150347
       ]
     ],
     "J.W. Copes": [
       [
-        "73a: Northern Holocene Meander Belts",
-        1373.4668231557341
+        "73d: Northern Backswamps",
+        710.0216396301676
       ],
       [
-        "73d: Northern Backswamps",
-        586.8759834354788
+        "73j: Macon Ridge",
+        705.3235891414361
+      ],
+      [
+        "73a: Northern Holocene Meander Belts",
+        544.9975778196072
       ]
     ],
     "Cowpen Slough": [
       [
         "73k: Southern Holocene Meander Belts",
-        931.2659444601544
+        788.2240281635562
       ],
       [
         "73m: Southern Backswamps",
-        450.02588139698815
+        596.8900943381207
       ],
       [
-        "73a: Northern Holocene Meander Belts",
-        280.76098250422035
+        "73l: Southern Pleistocene Valley Trains",
+        421.1044068834299
       ],
       [
-        "35e: Southern Tertiary Uplands",
-        107.25964215701026
+        "35c: Pleistocene Fluvial Terraces",
+        138.8465563765376
       ],
       [
-        "73j: Macon Ridge",
-        66.99079020738021
+        "35g: Red River Bottomlands",
+        15.277720829567016
       ]
     ],
     "Jaketown": [
       [
         "73a: Northern Holocene Meander Belts",
-        1590.092289279814
+        1609.190596410663
       ],
       [
         "73d: Northern Backswamps",
-        355.81352910372
-      ],
-      [
-        "74a: Bluff Hills",
-        11.303392633222066
-      ],
-      [
-        "74b: Loess Plains",
-        2.017911515010576
+        329.60360149613496
       ],
       [
         "73b: Northern Pleistocene Valley Trains",
-        1.1156840594446864
+        21.548608684414933
       ]
     ],
     "Claiborne": [
       [
         "75a: Gulf Coast Flatwoods",
-        826.3714827340626
-      ],
-      [
-        "75i: Floodplains and Low Terraces",
-        275.4200289927683
-      ],
-      [
-        "75k: Gulf Barrier Islands and Coastal Marshes",
-        220.38697230822416
+        585.3237841814557
       ],
       [
         "73o: Deltaic Coastal Marshes and Barrier Islands",
-        180.73292850690046
+        334.4791233901918
+      ],
+      [
+        "75k: Gulf Barrier Islands and Coastal Marshes",
+        202.15350291856672
+      ],
+      [
+        "75i: Floodplains and Low Terraces",
+        177.03958518099918
       ],
       [
         "65f: Southern Pine Plains and Hills",
-        164.12731236677567
+        0.0001063923469119644
       ]
     ],
     "Cedarland": [
       [
         "75a: Gulf Coast Flatwoods",
-        820.9800259835098
-      ],
-      [
-        "75i: Floodplains and Low Terraces",
-        273.76969591904384
-      ],
-      [
-        "75k: Gulf Barrier Islands and Coastal Marshes",
-        220.9596179011369
+        603.1572592449392
       ],
       [
         "73o: Deltaic Coastal Marshes and Barrier Islands",
-        180.64599134111018
+        331.18283628728443
+      ],
+      [
+        "75k: Gulf Barrier Islands and Coastal Marshes",
+        202.14405842319118
+      ],
+      [
+        "75i: Floodplains and Low Terraces",
+        184.28409950432658
       ],
       [
         "65f: Southern Pine Plains and Hills",
-        162.0817863162839
+        0.6887943903444186
       ]
     ]
   },
@@ -306,18 +294,18 @@
     "Poverty Point": 0.49,
     "Lower Jackson": 0.48,
     "Watson Brake": 0.43,
-    "Caney": 0.43,
     "Frenchman's Bend": 0.43,
+    "Caney": 0.43,
     "Insley": 0.43,
-    "J.W. Copes": 0.42,
     "Cowpen Slough": 0.42,
+    "J.W. Copes": 0.42,
     "Jaketown": 0.4,
     "Claiborne": 0.4,
     "Cedarland": 0.4
   },
   "spearman_qual_vs_gis_l4": {
-    "rho": 0.11798886426452809,
-    "p": 0.7297124713417562,
+    "rho": 0.03303688199406787,
+    "p": 0.9231810802242156,
     "n": 11
   },
   "buffer_km": 25.0,

@@ -1,0 +1,309 @@
+{
+  "site": "Jaketown",
+  "trinomial": "22HU505",
+  "slug": "jaketown",
+  "dem_source": "USGS 3DEP 1 m DEM via The National Map",
+  "dem_project": "MS_Central_Delta_2018_D18",
+  "dem_tiles": [
+    "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/MS_Central_Delta_2018_D18/TIFF/USGS_1M_15_x73y368_MS_Central_Delta_2018_D18.tif",
+    "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/MS_Central_Delta_2018_D18/TIFF/USGS_1M_15_x73y369_MS_Central_Delta_2018_D18.tif"
+  ],
+  "dem_resolution_m": 1.0,
+  "crs": "EPSG:26915",
+  "window_bounds_utm": [
+    733245.0,
+    3679240.0,
+    735045.0,
+    3681040.0
+  ],
+  "parameters": {
+    "open_radius_m": 40,
+    "height_threshold_m": 1.0,
+    "min_area_m2": 500,
+    "search_radius_m": 700,
+    "footprint_dilate_m": 8,
+    "ring_inner_m": 8,
+    "ring_outer_m": 40,
+    "ring_drop_below_m": 0.4
+  },
+  "acceptance_state": "reviewed",
+  "accepted_component_ids": [
+    62,
+    63
+  ],
+  "reject_reasons": {
+    "32": "aquaculture pond levee complex southeast of the site, 61,136 m2 of bank relief",
+    "4": "broad field and pond-bank relief northeast",
+    "75": "pond levee east",
+    "59": "pond bank",
+    "66": "pond bank",
+    "103": "borrow and levee relief south",
+    "112": "levee relief south",
+    "121": "levee relief south",
+    "76": "no relief above base"
+  },
+  "components": [
+    {
+      "id": 32,
+      "area_m2": 31882.0,
+      "easting": 734676.6367542815,
+      "northing": 3680494.866727307,
+      "dist_from_site_m": 639.1932670581702,
+      "max_residual_m": 2.9388160705566406,
+      "ring_pixels": 114045,
+      "footprint_area_m2": 61136.0,
+      "base_elev_m": 32.290117263793945,
+      "height_above_base_m": 2.406160354614258,
+      "ring_median_elev_m": 31.734312057495117,
+      "ring_pixels_retained": 49785,
+      "volume_m3": 54750.647914886475,
+      "volume_m3_by_baseline": {
+        "trimmed_constant": 54750.647914886475,
+        "trimmed_constant_plus_0p5": 32756.295724868774,
+        "ring_p90": 40708.33147964484,
+        "ring_median": 84944.7678489685,
+        "upper_plane": 44730.859885763195,
+        "full_ring_plane": 120467.77721583119
+      }
+    },
+    {
+      "id": 4,
+      "area_m2": 21491.0,
+      "easting": 734275.1199339258,
+      "northing": 3680512.6512260945,
+      "dist_from_site_m": 394.7152562475361,
+      "max_residual_m": 5.938730239868164,
+      "ring_pixels": 69264,
+      "footprint_area_m2": 41003.0,
+      "base_elev_m": 36.28471755981445,
+      "height_above_base_m": 1.6170387268066406,
+      "ring_median_elev_m": 33.97388458251953,
+      "ring_pixels_retained": 14660,
+      "volume_m3": 7358.522796630859,
+      "volume_m3_by_baseline": {
+        "trimmed_constant": 7358.522796630859,
+        "trimmed_constant_plus_0p5": 1920.0358581542969,
+        "ring_p90": 7186.92146835331,
+        "ring_median": 63583.17156982422,
+        "upper_plane": 12950.56004426984,
+        "full_ring_plane": 67614.81777941255
+      }
+    },
+    {
+      "id": 59,
+      "area_m2": 4127.0,
+      "easting": 734382.0650593651,
+      "northing": 3680511.287496971,
+      "dist_from_site_m": 440.5158882251065,
+      "max_residual_m": 3.6758556365966797,
+      "ring_pixels": 14358,
+      "footprint_area_m2": 6300.0,
+      "base_elev_m": 36.1108512878418,
+      "height_above_base_m": 0.61871337890625,
+      "ring_median_elev_m": 29.007829666137695,
+      "ring_pixels_retained": 3721,
+      "volume_m3": 237.79959869384766,
+      "volume_m3_by_baseline": {
+        "trimmed_constant": 237.79959869384766,
+        "trimmed_constant_plus_0p5": 0.6424064636230469,
+        "ring_p90": 205.33958587646615,
+        "ring_median": 23947.2166595459,
+        "upper_plane": 3210.361812087054,
+        "full_ring_plane": 8760.09735859648
+      }
+    },
+    {
+      "id": 63,
+      "area_m2": 2826.0,
+      "easting": 734182.3106864827,
+      "northing": 3680334.746284501,
+      "dist_from_site_m": 198.2881808197794,
+      "max_residual_m": 8.558208465576172,
+      "ring_pixels": 10535,
+      "footprint_area_m2": 4579.0,
+      "base_elev_m": 36.34817886352539,
+      "height_above_base_m": 8.06070327758789,
+      "ring_median_elev_m": 36.03855895996094,
+      "ring_pixels_retained": 5723,
+      "volume_m3": 10520.254844665527,
+      "volume_m3_by_baseline": {
+        "trimmed_constant": 10520.254844665527,
+        "trimmed_constant_plus_0p5": 8781.553714752197,
+        "ring_p90": 10032.64677810669,
+        "ring_median": 11781.998767852783,
+        "upper_plane": 11436.790271196309,
+        "full_ring_plane": 11462.80975845174
+      }
+    },
+    {
+      "id": 66,
+      "area_m2": 2744.0,
+      "easting": 734311.8666180758,
+      "northing": 3680225.276239067,
+      "dist_from_site_m": 187.39398383466656,
+      "max_residual_m": 4.972255706787109,
+      "ring_pixels": 12622,
+      "footprint_area_m2": 6508.0,
+      "base_elev_m": 36.407535552978516,
+      "height_above_base_m": 0.6217002868652344,
+      "ring_median_elev_m": 30.50346088409424,
+      "ring_pixels_retained": 1639,
+      "volume_m3": 109.71146774291992,
+      "volume_m3_by_baseline": {
+        "trimmed_constant": 109.71146774291992,
+        "trimmed_constant_plus_0p5": 1.2094650268554688,
+        "ring_p90": 172.70746688842655,
+        "ring_median": 25313.55986881256,
+        "upper_plane": 657.5982675714918,
+        "full_ring_plane": 11314.495783127697
+      }
+    },
+    {
+      "id": 75,
+      "area_m2": 2535.0,
+      "easting": 734782.2534516766,
+      "northing": 3680116.418343195,
+      "dist_from_site_m": 637.6896237287896,
+      "max_residual_m": 3.1619300842285156,
+      "ring_pixels": 15895,
+      "footprint_area_m2": 5329.0,
+      "base_elev_m": 31.80062961578369,
+      "height_above_base_m": 2.9740781784057617,
+      "ring_median_elev_m": 31.78655433654785,
+      "ring_pixels_retained": 15254,
+      "volume_m3": 5164.378052711487,
+      "volume_m3_by_baseline": {
+        "trimmed_constant": 5164.378052711487,
+        "trimmed_constant_plus_0p5": 3230.250433921814,
+        "ring_p90": 3059.699031066899,
+        "ring_median": 5227.428647994995,
+        "upper_plane": 3379.763025382541,
+        "full_ring_plane": 4775.30255088511
+      }
+    },
+    {
+      "id": 62,
+      "area_m2": 2280.0,
+      "easting": 734071.5263157894,
+      "northing": 3680384.881140351,
+      "dist_from_site_m": 255.6661009422179,
+      "max_residual_m": 5.081295013427734,
+      "ring_pixels": 11857,
+      "footprint_area_m2": 3801.0,
+      "base_elev_m": 36.201114654541016,
+      "height_above_base_m": 4.923248291015625,
+      "ring_median_elev_m": 36.077613830566406,
+      "ring_pixels_retained": 8046,
+      "volume_m3": 6834.491241455078,
+      "volume_m3_by_baseline": {
+        "trimmed_constant": 6834.491241455078,
+        "trimmed_constant_plus_0p5": 5198.634548187256,
+        "ring_p90": 6076.834873199457,
+        "ring_median": 7293.1212158203125,
+        "upper_plane": 7473.628390195293,
+        "full_ring_plane": 7578.6467986965245
+      }
+    },
+    {
+      "id": 76,
+      "area_m2": 1717.0,
+      "easting": 734343.8593476994,
+      "northing": 3680076.4248689576,
+      "dist_from_site_m": 208.77460921890284,
+      "max_residual_m": 1.8892459869384766,
+      "ring_pixels": 14780,
+      "footprint_area_m2": 4360.0,
+      "base_elev_m": 34.871028900146484,
+      "height_above_base_m": 0.3162117004394531,
+      "ring_median_elev_m": 34.109893798828125,
+      "ring_pixels_retained": 4560,
+      "volume_m3": 0.3181648254394531,
+      "volume_m3_by_baseline": {
+        "trimmed_constant": 0.3181648254394531,
+        "trimmed_constant_plus_0p5": 0.0,
+        "ring_p90": 0.07187004089355753,
+        "ring_median": 231.66687774658203,
+        "upper_plane": 12.273756737093983,
+        "full_ring_plane": 6051.570096459984
+      }
+    },
+    {
+      "id": 103,
+      "area_m2": 1432.0,
+      "easting": 734203.9587988827,
+      "northing": 3679667.37150838,
+      "dist_from_site_m": 476.29174993563254,
+      "max_residual_m": 1.6350898742675781,
+      "ring_pixels": 10058,
+      "footprint_area_m2": 2821.0,
+      "base_elev_m": 34.453121185302734,
+      "height_above_base_m": 1.2544136047363281,
+      "ring_median_elev_m": 34.434818267822266,
+      "ring_pixels_retained": 9591,
+      "volume_m3": 1816.1350708007812,
+      "volume_m3_by_baseline": {
+        "trimmed_constant": 1816.1350708007812,
+        "trimmed_constant_plus_0p5": 497.1870307922363,
+        "ring_p90": 500.0115440368592,
+        "ring_median": 1866.7032661437988,
+        "upper_plane": 1589.1757384149082,
+        "full_ring_plane": 1785.8413608495166
+      }
+    },
+    {
+      "id": 112,
+      "area_m2": 1129.0,
+      "easting": 734197.7701505758,
+      "northing": 3679592.197077059,
+      "dist_from_site_m": 550.3387422072786,
+      "max_residual_m": 1.4138031005859375,
+      "ring_pixels": 10293,
+      "footprint_area_m2": 2897.0,
+      "base_elev_m": 34.265512466430664,
+      "height_above_base_m": 0.7655963897705078,
+      "ring_median_elev_m": 34.260902404785156,
+      "ring_pixels_retained": 10020,
+      "volume_m3": 1254.433931350708,
+      "volume_m3_by_baseline": {
+        "trimmed_constant": 1254.433931350708,
+        "trimmed_constant_plus_0p5": 150.9639072418213,
+        "ring_p90": 232.38455047607647,
+        "ring_median": 1266.8027381896973,
+        "upper_plane": 1188.5433404270257,
+        "full_ring_plane": 1208.8348525606657
+      }
+    },
+    {
+      "id": 121,
+      "area_m2": 943.0,
+      "easting": 734221.6548250265,
+      "northing": 3679469.905090138,
+      "dist_from_site_m": 674.4650846582115,
+      "max_residual_m": 1.8637504577636719,
+      "ring_pixels": 16411,
+      "footprint_area_m2": 3884.0,
+      "base_elev_m": 34.07162857055664,
+      "height_above_base_m": 1.2203750610351562,
+      "ring_median_elev_m": 34.05037307739258,
+      "ring_pixels_retained": 15234,
+      "volume_m3": 1178.950511932373,
+      "volume_m3_by_baseline": {
+        "trimmed_constant": 1178.950511932373,
+        "trimmed_constant_plus_0p5": 375.41417694091797,
+        "ring_p90": 533.3905563354492,
+        "ring_median": 1233.2691764831543,
+        "upper_plane": 973.7252303277147,
+        "full_ring_plane": 1107.5890539328334
+      }
+    }
+  ],
+  "total_volume_m3": 17354.746086120605,
+  "total_volume_m3_by_baseline": {
+    "trimmed_constant": 17354.746086120605,
+    "trimmed_constant_plus_0p5": 13980.188262939453,
+    "ring_p90": 16109.481651306147,
+    "ring_median": 19075.119983673096,
+    "upper_plane": 18910.418661391603,
+    "full_ring_plane": 19041.456557148264
+  }
+}

@@ -1,0 +1,182 @@
+{
+  "sigma_star_by_epsilon": {
+    "0.0": 0.677550378670874,
+    "0.1": 0.6048655812944067,
+    "0.15": 0.5756494875092091,
+    "0.25": 0.5266799448333191,
+    "0.35": 0.48681440118976277,
+    "0.49": 0.44151728676513236
+  },
+  "sigma_site_star_by_epsilon": {
+    "0.0": 0.677550378670874,
+    "0.1": 0.544379023164966,
+    "0.15": 0.4893020643828277,
+    "0.25": 0.39500995862498933,
+    "0.35": 0.3164293607733458,
+    "0.49": 0.2251738162502175
+  },
+  "invasion_threshold_by_phi": {
+    "0.05": 0.6423701109780381,
+    "0.1": 0.6321015142656762,
+    "0.25": 0.6028021047776851,
+    "0.5": 0.5588245934853667,
+    "0.75": 0.5204020113653881,
+    "1.0": 0.48681440118976277
+  },
+  "sigma_star_by_C_signal": {
+    "0.05": 0.3435542331161855,
+    "0.1": 0.3991452875459588,
+    "0.18": 0.48681440118976277,
+    "0.25": 0.5603660327252934
+  },
+  "sigma_star_by_n_agg": {
+    "5": 0.5106461613619133,
+    "10": 0.4982672925070706,
+    "25": 0.48681440118976277,
+    "50": 0.4808992641607883
+  },
+  "critical_adoption_fraction_by_sigma": {
+    "0.45": NaN,
+    "0.5": 0.8978578006662107,
+    "0.55": 0.5544934841277303,
+    "0.6": 0.26497272939605115,
+    "0.64": 0.06143273512720024
+  },
+  "pp_scenario_equilibrium": {
+    "lambda_W": 0.3432391378197131,
+    "C_model": 0.17999999999999997,
+    "I_g": 15.705365920087699,
+    "M_g": 196.31707400109624,
+    "k_agg": 6.224553763426187,
+    "k_eff": 4.447187634398331,
+    "alpha_eff": 0.8180900109695672,
+    "beta_eff": 0.9852216748768474,
+    "r": 0.8492055769906653,
+    "lambda_C": 5.2030420203959087e-08,
+    "lambda_X": 7.0628122042069515e-06,
+    "B_lambda": 0.19756305160168447
+  },
+  "pp_scenario": {
+    "sigma": 0.64,
+    "epsilon": 0.35,
+    "sigma_site": 0.41600000000000004,
+    "n_agg": 25
+  },
+  "cost_components": {
+    "C_travel": 0.04,
+    "C_opportunity": 0.12,
+    "C_signal": 0.18,
+    "C_exotic": 0.0469,
+    "C_total": 0.38689999999999997
+  },
+  "c_exotic_ablation": {
+    "reference_travel_distance_km": 100.0,
+    "epsilon": 0.35,
+    "n_agg": 25,
+    "C_exotic": 0.0469,
+    "source": "results/analysis/exotic_cost_anchor.json",
+    "with_C_exotic": {
+      "sigma_star": 0.48681440118976277,
+      "sigma_site_star": 0.3164293607733458,
+      "n_roots": 1,
+      "invasion_threshold_phi_0.05": 0.6423701109780381,
+      "invasion_threshold_phi_1.0": 0.48681440118976277,
+      "cost_components": {
+        "C_travel": 0.04,
+        "C_opportunity": 0.12,
+        "C_signal": 0.18,
+        "C_exotic": 0.0469,
+        "C_total": 0.38689999999999997
+      }
+    },
+    "without_C_exotic": {
+      "sigma_star": 0.43425694740793064,
+      "sigma_site_star": 0.2822670158151549,
+      "n_roots": 1,
+      "invasion_threshold_phi_0.05": 0.593143839040066,
+      "invasion_threshold_phi_1.0": 0.43425694740793064,
+      "cost_components": {
+        "C_travel": 0.04,
+        "C_opportunity": 0.12,
+        "C_signal": 0.18,
+        "C_exotic": 0.0,
+        "C_total": 0.33999999999999997
+      }
+    },
+    "sigma_star_shift": 0.05255745378183213
+  },
+  "channel_decomposition": {
+    "with_C_exotic": {
+      "sigma_star_full": 0.48681440118976277,
+      "cost_channels": {
+        "C_travel": {
+          "sigma_star_without": 0.44210216033561534,
+          "delta": 0.044712240854147434
+        },
+        "C_opportunity": {
+          "sigma_star_without": 0.34875409713408395,
+          "delta": 0.13806030405567882
+        },
+        "C_exotic": {
+          "sigma_star_without": 0.43425694740793064,
+          "delta": 0.05255745378183213
+        },
+        "C_signal": {
+          "sigma_star_without": null,
+          "delta": null,
+          "note": "not ablatable in the canonical form: C_signal fixes lambda_W by inversion of C_model, so zeroing it removes the schedule it prices"
+        }
+      },
+      "benefit_channels": {
+        "war_avoidance_w0": {
+          "sigma_star_without": 0.5869230681006166,
+          "delta": 0.1001086669108538
+        },
+        "network_k_max": {
+          "sigma_star_without": 0.5415649222234576,
+          "delta": 0.05475052103369488
+        }
+      }
+    },
+    "without_C_exotic": {
+      "sigma_star_full": 0.43425694740793064,
+      "cost_channels": {
+        "C_travel": {
+          "sigma_star_without": 0.38801062773771156,
+          "delta": 0.04624631967021908
+        },
+        "C_opportunity": {
+          "sigma_star_without": 0.291604222786913,
+          "delta": 0.14265272462101763
+        },
+        "C_exotic": {
+          "sigma_star_without": 0.43425694740793064,
+          "delta": 0.0
+        },
+        "C_signal": {
+          "sigma_star_without": null,
+          "delta": null,
+          "note": "not ablatable in the canonical form: C_signal fixes lambda_W by inversion of C_model, so zeroing it removes the schedule it prices"
+        }
+      },
+      "benefit_channels": {
+        "war_avoidance_w0": {
+          "sigma_star_without": 0.5360568720841639,
+          "delta": 0.10179992467623322
+        },
+        "network_k_max": {
+          "sigma_star_without": 0.487066475075364,
+          "delta": 0.052809527667433354
+        }
+      }
+    }
+  },
+  "sigma_star_by_epsilon_without_C_exotic": {
+    "0.0": 0.6217504107515716,
+    "0.1": 0.5491005291855515,
+    "0.15": 0.5203346772370177,
+    "0.25": 0.47263340725687775,
+    "0.35": 0.43425694740793064,
+    "0.49": 0.3911369329247878
+  }
+}

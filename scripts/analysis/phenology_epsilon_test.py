@@ -29,22 +29,16 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'src'))
 
 from poverty_point.parameters import SimulationParameters, critical_threshold
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import site_inputs as si
 
-# Sites: name, static_epsilon (Table 1 col 5), phenology_peak_count,
-# observed_monument_scale_ordinal (0=minimal, 1=small, 2=mid, 3=very_large)
-SITES = [
-    ('Poverty Point',     0.49, 5, 3),  # very large
-    ('Lower Jackson',     0.48, 2, 0),  # minimal (single mound, ~5500 cal BP)
-    ('Watson Brake',      0.43, 1, 2),  # mid (~7k m^3, episodic)
-    ('Caney',             0.43, 1, 2),  # mid
-    ("Frenchman's Bend",  0.43, 1, 1),  # small
-    ('Insley',            0.43, 1, 2),  # mid (2x WB scale)
-    ('J.W. Copes',        0.42, 2, 0),  # minimal
-    ('Cowpen Slough',     0.42, 2, 0),  # minimal
-    ('Jaketown',          0.40, 3, 1),  # small
-    ('Claiborne',         0.40, 1, 1),  # shell ring (treat as small)
-    ('Cedarland',         0.40, 1, 1),  # small coastal
-]
+
+# Per-site inputs come from data/sites/table2_site_inputs.json via
+# scripts/analysis/site_inputs.py. Static epsilon is Table 2's published value
+# (coastal pair 0.40, not the superseded 0.30; audit A5) and the ordinal
+# monument-scale codes are Table 2's published classes (audit A8).
+SITES = list(zip(si.site_order(), si.epsilon_static(),
+                 si.phenology_peak_count(), si.ordinal_scale()))
 
 # Late Archaic (PP-period) regional sigma; Middle Archaic sigma is
 # slightly lower (~0.56) but we use a single sigma to match the
@@ -122,6 +116,7 @@ def main():
             'sites': rows,
             'sigma_regional': SIGMA_REGIONAL,
             'n_agg': n_agg,
+            **si.provenance_block(),
             'eps_rescaling': {
                 'eps_min': EPS_MIN, 'eps_max': EPS_MAX,
                 'peak_max': PEAK_MAX,
