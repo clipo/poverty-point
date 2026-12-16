@@ -1241,7 +1241,8 @@ def build() -> Dict[str, Any]:
             "sd over rows.poverty_point[*].monument_units, n_replicates, "
             "epsilon_applied, archaeological_volume_m3, archaeological_exotics", "n/a")
         # Per-material simulated counts at the PP scenario, mean and sd across
-        # replicates. Figure 12 panel C compares these against published counts.
+        # replicates. Internal model output: these are not compared with published
+        # counts (comparison withdrawn 2026-12-01; Supplemental section S14).
         materials = sorted(pp_reps[0]["exotics_by_material"])
         manifest["calibration_exotics_by_material"] = ok(
             {

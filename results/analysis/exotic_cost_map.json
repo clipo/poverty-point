@@ -1,0 +1,1391 @@
+{
+ "git_head": "ac95508f4f16a7fd248ef8ee40797518d51faf46",
+ "n_replicates": 24,
+ "duration": 200,
+ "epsilon_applied": 0.35,
+ "carried_value": 0.048,
+ "evaluations": [
+  {
+   "C_exotic": 0.0465,
+   "mean": 0.0476548609225455,
+   "se": 0.0011267428019121565
+  },
+  {
+   "C_exotic": 0.048,
+   "mean": 0.048001483846780525,
+   "se": 0.0007971916645786766
+  },
+  {
+   "C_exotic": 0.049,
+   "mean": 0.04785152700940668,
+   "se": 0.0008926092886932945
+  },
+  {
+   "C_exotic": 0.05,
+   "mean": 0.047848124054767925,
+   "se": 0.0008576113229959797
+  }
+ ],
+ "slope": 0.0459043435605983,
+ "slope_interval_95": [
+  -0.05275399291853639,
+  0.20290945607474656
+ ],
+ "fixed_point": 0.0478132103743925,
+ "fixed_point_interval_95": [
+  0.04535959578633267,
+  0.04888952114742935
+ ],
+ "sigma_star_at": {
+  "0.048": 0.4880254976990399,
+  "0.0478132103743925": 0.48781991241360495,
+  "0.04535959578633267": 0.4851166227130736,
+  "0.04888952114742935": 0.4890041352683423
+ },
+ "rows": [
+  {
+   "C_exotic": 0.0465,
+   "seed": 1008,
+   "counts": {
+    "novaculite": 3387,
+    "crystal_quartz": 1677,
+    "galena": 469,
+    "steatite": 372,
+    "copper": 44
+   },
+   "spend": 336.7494574362037,
+   "attending_band_years": 6895.0,
+   "spend_per_band_year": 0.048839660251806194
+  },
+  {
+   "C_exotic": 0.0465,
+   "seed": 1009,
+   "counts": {
+    "novaculite": 3486,
+    "crystal_quartz": 1693,
+    "galena": 445,
+    "steatite": 350,
+    "copper": 35
+   },
+   "spend": 337.8963683570853,
+   "attending_band_years": 6948.0,
+   "spend_per_band_year": 0.04863217736860755
+  },
+  {
+   "C_exotic": 0.0465,
+   "seed": 1010,
+   "counts": {
+    "novaculite": 3443,
+    "crystal_quartz": 1721,
+    "galena": 497,
+    "steatite": 376,
+    "copper": 45
+   },
+   "spend": 344.7086495604654,
+   "attending_band_years": 6956.0,
+   "spend_per_band_year": 0.04955558504319514
+  },
+  {
+   "C_exotic": 0.0465,
+   "seed": 1011,
+   "counts": {
+    "novaculite": 3450,
+    "crystal_quartz": 1782,
+    "galena": 477,
+    "steatite": 369,
+    "copper": 39
+   },
+   "spend": 345.4930726706292,
+   "attending_band_years": 7076.0,
+   "spend_per_band_year": 0.04882604192631843
+  },
+  {
+   "C_exotic": 0.0465,
+   "seed": 1012,
+   "counts": {
+    "novaculite": 3384,
+    "crystal_quartz": 1704,
+    "galena": 446,
+    "steatite": 385,
+    "copper": 50
+   },
+   "spend": 337.98694078240555,
+   "attending_band_years": 6936.0,
+   "spend_per_band_year": 0.04872937439192698
+  },
+  {
+   "C_exotic": 0.0465,
+   "seed": 1013,
+   "counts": {
+    "novaculite": 3443,
+    "crystal_quartz": 1693,
+    "galena": 453,
+    "steatite": 375,
+    "copper": 29
+   },
+   "spend": 337.52631562076766,
+   "attending_band_years": 6889.0,
+   "spend_per_band_year": 0.04899496525196221
+  },
+  {
+   "C_exotic": 0.0465,
+   "seed": 1014,
+   "counts": {
+    "novaculite": 3448,
+    "crystal_quartz": 1681,
+    "galena": 431,
+    "steatite": 361,
+    "copper": 40
+   },
+   "spend": 335.6572696563514,
+   "attending_band_years": 6855.0,
+   "spend_per_band_year": 0.0489653201540994
+  },
+  {
+   "C_exotic": 0.0465,
+   "seed": 1015,
+   "counts": {
+    "novaculite": 3437,
+    "crystal_quartz": 1717,
+    "galena": 487,
+    "steatite": 378,
+    "copper": 34
+   },
+   "spend": 342.140910755192,
+   "attending_band_years": 6973.0,
+   "spend_per_band_year": 0.04906652957911831
+  },
+  {
+   "C_exotic": 0.0465,
+   "seed": 1016,
+   "counts": {
+    "novaculite": 3252,
+    "crystal_quartz": 1671,
+    "galena": 471,
+    "steatite": 390,
+    "copper": 35
+   },
+   "spend": 329.95424676029046,
+   "attending_band_years": 6757.0,
+   "spend_per_band_year": 0.04883147058758183
+  },
+  {
+   "C_exotic": 0.0465,
+   "seed": 1017,
+   "counts": {
+    "novaculite": 3408,
+    "crystal_quartz": 1782,
+    "galena": 475,
+    "steatite": 404,
+    "copper": 36
+   },
+   "spend": 345.52185434307927,
+   "attending_band_years": 7015.0,
+   "spend_per_band_year": 0.049254719079555136
+  },
+  {
+   "C_exotic": 0.0465,
+   "seed": 1018,
+   "counts": {
+    "novaculite": 3473,
+    "crystal_quartz": 1770,
+    "galena": 464,
+    "steatite": 363,
+    "copper": 44
+   },
+   "spend": 345.12818411295933,
+   "attending_band_years": 7037.0,
+   "spend_per_band_year": 0.04904478955704979
+  },
+  {
+   "C_exotic": 0.0465,
+   "seed": 1019,
+   "counts": {
+    "novaculite": 3381,
+    "crystal_quartz": 1751,
+    "galena": 472,
+    "steatite": 392,
+    "copper": 30
+   },
+   "spend": 340.51684877216405,
+   "attending_band_years": 6999.0,
+   "spend_per_band_year": 0.048652214426655814
+  },
+  {
+   "C_exotic": 0.0465,
+   "seed": 1020,
+   "counts": {
+    "novaculite": 3461,
+    "crystal_quartz": 1759,
+    "galena": 427,
+    "steatite": 344,
+    "copper": 34
+   },
+   "spend": 338.1941268555758,
+   "attending_band_years": 6981.0,
+   "spend_per_band_year": 0.04844494010250334
+  },
+  {
+   "C_exotic": 0.0465,
+   "seed": 1021,
+   "counts": {
+    "novaculite": 3402,
+    "crystal_quartz": 1706,
+    "galena": 495,
+    "steatite": 366,
+    "copper": 37
+   },
+   "spend": 339.8486970481732,
+   "attending_band_years": 6935.0,
+   "spend_per_band_year": 0.049004858983154036
+  },
+  {
+   "C_exotic": 0.0465,
+   "seed": 1022,
+   "counts": {
+    "novaculite": 3381,
+    "crystal_quartz": 1719,
+    "galena": 478,
+    "steatite": 364,
+    "copper": 44
+   },
+   "spend": 338.84987686886353,
+   "attending_band_years": 6905.0,
+   "spend_per_band_year": 0.04907311757695344
+  },
+  {
+   "C_exotic": 0.0465,
+   "seed": 1023,
+   "counts": {
+    "novaculite": 3291,
+    "crystal_quartz": 1632,
+    "galena": 443,
+    "steatite": 323,
+    "copper": 33
+   },
+   "spend": 322.10653433006644,
+   "attending_band_years": 6880.0,
+   "spend_per_band_year": 0.046817810222393376
+  },
+  {
+   "C_exotic": 0.0465,
+   "seed": 1024,
+   "counts": {
+    "novaculite": 3471,
+    "crystal_quartz": 1715,
+    "galena": 408,
+    "steatite": 372,
+    "copper": 40
+   },
+   "spend": 337.69003789405224,
+   "attending_band_years": 6996.0,
+   "spend_per_band_year": 0.04826901627988168
+  },
+  {
+   "C_exotic": 0.0465,
+   "seed": 1025,
+   "counts": {
+    "novaculite": 1498,
+    "crystal_quartz": 794,
+    "galena": 201,
+    "steatite": 176,
+    "copper": 17
+   },
+   "spend": 151.86087164117478,
+   "attending_band_years": 6944.0,
+   "spend_per_band_year": 0.021869365155699132
+  },
+  {
+   "C_exotic": 0.0465,
+   "seed": 1026,
+   "counts": {
+    "novaculite": 3342,
+    "crystal_quartz": 1718,
+    "galena": 443,
+    "steatite": 392,
+    "copper": 38
+   },
+   "spend": 335.3946208263431,
+   "attending_band_years": 6871.0,
+   "spend_per_band_year": 0.048813072453259075
+  },
+  {
+   "C_exotic": 0.0465,
+   "seed": 1027,
+   "counts": {
+    "novaculite": 3427,
+    "crystal_quartz": 1703,
+    "galena": 515,
+    "steatite": 361,
+    "copper": 29
+   },
+   "spend": 341.17235952310494,
+   "attending_band_years": 6989.0,
+   "spend_per_band_year": 0.04881561876135426
+  },
+  {
+   "C_exotic": 0.0465,
+   "seed": 1028,
+   "counts": {
+    "novaculite": 3376,
+    "crystal_quartz": 1745,
+    "galena": 435,
+    "steatite": 360,
+    "copper": 28
+   },
+   "spend": 334.21853734072465,
+   "attending_band_years": 6980.0,
+   "spend_per_band_year": 0.0478823119399319
+  },
+  {
+   "C_exotic": 0.0465,
+   "seed": 1029,
+   "counts": {
+    "novaculite": 3406,
+    "crystal_quartz": 1745,
+    "galena": 482,
+    "steatite": 392,
+    "copper": 28
+   },
+   "spend": 342.01621367807553,
+   "attending_band_years": 6894.0,
+   "spend_per_band_year": 0.04961070694489056
+  },
+  {
+   "C_exotic": 0.0465,
+   "seed": 1030,
+   "counts": {
+    "novaculite": 3365,
+    "crystal_quartz": 1728,
+    "galena": 438,
+    "steatite": 368,
+    "copper": 37
+   },
+   "spend": 334.72648187197336,
+   "attending_band_years": 6861.0,
+   "spend_per_band_year": 0.04878683601107322
+  },
+  {
+   "C_exotic": 0.0465,
+   "seed": 1031,
+   "counts": {
+    "novaculite": 3418,
+    "crystal_quartz": 1658,
+    "galena": 487,
+    "steatite": 372,
+    "copper": 37
+   },
+   "spend": 337.8552492760042,
+   "attending_band_years": 6904.0,
+   "spend_per_band_year": 0.048936160092121116
+  },
+  {
+   "C_exotic": 0.048,
+   "seed": 1008,
+   "counts": {
+    "novaculite": 3374,
+    "crystal_quartz": 1657,
+    "galena": 447,
+    "steatite": 395,
+    "copper": 35
+   },
+   "spend": 333.86059546139546,
+   "attending_band_years": 6799.0,
+   "spend_per_band_year": 0.04910436762191432
+  },
+  {
+   "C_exotic": 0.048,
+   "seed": 1009,
+   "counts": {
+    "novaculite": 3430,
+    "crystal_quartz": 1698,
+    "galena": 452,
+    "steatite": 361,
+    "copper": 39
+   },
+   "spend": 337.23715751239945,
+   "attending_band_years": 6906.0,
+   "spend_per_band_year": 0.04883248733165355
+  },
+  {
+   "C_exotic": 0.048,
+   "seed": 1010,
+   "counts": {
+    "novaculite": 3424,
+    "crystal_quartz": 1675,
+    "galena": 463,
+    "steatite": 380,
+    "copper": 38
+   },
+   "spend": 337.90354537678695,
+   "attending_band_years": 6922.0,
+   "spend_per_band_year": 0.04881588346963117
+  },
+  {
+   "C_exotic": 0.048,
+   "seed": 1011,
+   "counts": {
+    "novaculite": 3384,
+    "crystal_quartz": 1740,
+    "galena": 457,
+    "steatite": 331,
+    "copper": 31
+   },
+   "spend": 334.25943730610504,
+   "attending_band_years": 6891.0,
+   "spend_per_band_year": 0.0485066662757372
+  },
+  {
+   "C_exotic": 0.048,
+   "seed": 1012,
+   "counts": {
+    "novaculite": 3467,
+    "crystal_quartz": 1699,
+    "galena": 417,
+    "steatite": 384,
+    "copper": 49
+   },
+   "spend": 339.40326017959757,
+   "attending_band_years": 6947.0,
+   "spend_per_band_year": 0.0488560904245858
+  },
+  {
+   "C_exotic": 0.048,
+   "seed": 1013,
+   "counts": {
+    "novaculite": 3387,
+    "crystal_quartz": 1694,
+    "galena": 464,
+    "steatite": 381,
+    "copper": 37
+   },
+   "spend": 337.0891721540178,
+   "attending_band_years": 6865.0,
+   "spend_per_band_year": 0.04910257423947819
+  },
+  {
+   "C_exotic": 0.048,
+   "seed": 1014,
+   "counts": {
+    "novaculite": 3433,
+    "crystal_quartz": 1698,
+    "galena": 448,
+    "steatite": 372,
+    "copper": 34
+   },
+   "spend": 337.28723859200716,
+   "attending_band_years": 6878.0,
+   "spend_per_band_year": 0.04903856333120197
+  },
+  {
+   "C_exotic": 0.048,
+   "seed": 1015,
+   "counts": {
+    "novaculite": 3423,
+    "crystal_quartz": 1688,
+    "galena": 438,
+    "steatite": 378,
+    "copper": 38
+   },
+   "spend": 336.3941107354848,
+   "attending_band_years": 6932.0,
+   "spend_per_band_year": 0.04852771360869659
+  },
+  {
+   "C_exotic": 0.048,
+   "seed": 1016,
+   "counts": {
+    "novaculite": 3269,
+    "crystal_quartz": 1667,
+    "galena": 422,
+    "steatite": 385,
+    "copper": 30
+   },
+   "spend": 325.6317308912784,
+   "attending_band_years": 6689.0,
+   "spend_per_band_year": 0.048681676019028015
+  },
+  {
+   "C_exotic": 0.048,
+   "seed": 1017,
+   "counts": {
+    "novaculite": 3378,
+    "crystal_quartz": 1710,
+    "galena": 456,
+    "steatite": 430,
+    "copper": 39
+   },
+   "spend": 340.91014176203555,
+   "attending_band_years": 6884.0,
+   "spend_per_band_year": 0.049522100778912774
+  },
+  {
+   "C_exotic": 0.048,
+   "seed": 1018,
+   "counts": {
+    "novaculite": 3480,
+    "crystal_quartz": 1718,
+    "galena": 476,
+    "steatite": 356,
+    "copper": 42
+   },
+   "spend": 342.80922922839727,
+   "attending_band_years": 6939.0,
+   "spend_per_band_year": 0.04940326116564307
+  },
+  {
+   "C_exotic": 0.048,
+   "seed": 1019,
+   "counts": {
+    "novaculite": 3421,
+    "crystal_quartz": 1762,
+    "galena": 436,
+    "steatite": 377,
+    "copper": 28
+   },
+   "spend": 338.84166138479367,
+   "attending_band_years": 6963.0,
+   "spend_per_band_year": 0.0486631712458414
+  },
+  {
+   "C_exotic": 0.048,
+   "seed": 1020,
+   "counts": {
+    "novaculite": 3479,
+    "crystal_quartz": 1694,
+    "galena": 446,
+    "steatite": 359,
+    "copper": 41
+   },
+   "spend": 339.1309154651251,
+   "attending_band_years": 6980.0,
+   "spend_per_band_year": 0.04858609104084887
+  },
+  {
+   "C_exotic": 0.048,
+   "seed": 1021,
+   "counts": {
+    "novaculite": 3389,
+    "crystal_quartz": 1621,
+    "galena": 463,
+    "steatite": 384,
+    "copper": 36
+   },
+   "spend": 333.21804319138465,
+   "attending_band_years": 6794.0,
+   "spend_per_band_year": 0.049045929230406925
+  },
+  {
+   "C_exotic": 0.048,
+   "seed": 1022,
+   "counts": {
+    "novaculite": 3448,
+    "crystal_quartz": 1682,
+    "galena": 480,
+    "steatite": 358,
+    "copper": 44
+   },
+   "spend": 339.93613363362266,
+   "attending_band_years": 6963.0,
+   "spend_per_band_year": 0.04882035525400297
+  },
+  {
+   "C_exotic": 0.048,
+   "seed": 1023,
+   "counts": {
+    "novaculite": 3264,
+    "crystal_quartz": 1597,
+    "galena": 457,
+    "steatite": 374,
+    "copper": 22
+   },
+   "spend": 322.5005270375476,
+   "attending_band_years": 6913.0,
+   "spend_per_band_year": 0.04665131303884675
+  },
+  {
+   "C_exotic": 0.048,
+   "seed": 1024,
+   "counts": {
+    "novaculite": 3390,
+    "crystal_quartz": 1682,
+    "galena": 433,
+    "steatite": 399,
+    "copper": 41
+   },
+   "spend": 335.98581419870845,
+   "attending_band_years": 6873.0,
+   "spend_per_band_year": 0.04888488494088585
+  },
+  {
+   "C_exotic": 0.048,
+   "seed": 1025,
+   "counts": {
+    "novaculite": 2070,
+    "crystal_quartz": 1084,
+    "galena": 285,
+    "steatite": 237,
+    "copper": 18
+   },
+   "spend": 208.53504472392595,
+   "attending_band_years": 6987.0,
+   "spend_per_band_year": 0.02984614923771661
+  },
+  {
+   "C_exotic": 0.048,
+   "seed": 1026,
+   "counts": {
+    "novaculite": 3441,
+    "crystal_quartz": 1744,
+    "galena": 409,
+    "steatite": 403,
+    "copper": 36
+   },
+   "spend": 339.724635283244,
+   "attending_band_years": 6937.0,
+   "spend_per_band_year": 0.048972846372098026
+  },
+  {
+   "C_exotic": 0.048,
+   "seed": 1027,
+   "counts": {
+    "novaculite": 3442,
+    "crystal_quartz": 1716,
+    "galena": 441,
+    "steatite": 391,
+    "copper": 39
+   },
+   "spend": 340.27188211295146,
+   "attending_band_years": 6957.0,
+   "spend_per_band_year": 0.048910720441706405
+  },
+  {
+   "C_exotic": 0.048,
+   "seed": 1028,
+   "counts": {
+    "novaculite": 3400,
+    "crystal_quartz": 1625,
+    "galena": 416,
+    "steatite": 376,
+    "copper": 33
+   },
+   "spend": 329.20961256456826,
+   "attending_band_years": 6840.0,
+   "spend_per_band_year": 0.04813006031645735
+  },
+  {
+   "C_exotic": 0.048,
+   "seed": 1029,
+   "counts": {
+    "novaculite": 3412,
+    "crystal_quartz": 1717,
+    "galena": 461,
+    "steatite": 430,
+    "copper": 34
+   },
+   "spend": 342.79787154229194,
+   "attending_band_years": 6957.0,
+   "spend_per_band_year": 0.04927380646001034
+  },
+  {
+   "C_exotic": 0.048,
+   "seed": 1030,
+   "counts": {
+    "novaculite": 3453,
+    "crystal_quartz": 1733,
+    "galena": 449,
+    "steatite": 400,
+    "copper": 45
+   },
+   "spend": 343.8649668678271,
+   "attending_band_years": 7004.0,
+   "spend_per_band_year": 0.04909551211705127
+  },
+  {
+   "C_exotic": 0.048,
+   "seed": 1031,
+   "counts": {
+    "novaculite": 3408,
+    "crystal_quartz": 1697,
+    "galena": 474,
+    "steatite": 349,
+    "copper": 34
+   },
+   "spend": 336.27232613316073,
+   "attending_band_years": 6896.0,
+   "spend_per_band_year": 0.048763388360377136
+  },
+  {
+   "C_exotic": 0.049,
+   "seed": 1008,
+   "counts": {
+    "novaculite": 3424,
+    "crystal_quartz": 1665,
+    "galena": 432,
+    "steatite": 368,
+    "copper": 29
+   },
+   "spend": 332.7885869565588,
+   "attending_band_years": 6860.0,
+   "spend_per_band_year": 0.048511455824571253
+  },
+  {
+   "C_exotic": 0.049,
+   "seed": 1009,
+   "counts": {
+    "novaculite": 3550,
+    "crystal_quartz": 1665,
+    "galena": 445,
+    "steatite": 362,
+    "copper": 37
+   },
+   "spend": 340.80861590067343,
+   "attending_band_years": 6959.0,
+   "spend_per_band_year": 0.048973791622456304
+  },
+  {
+   "C_exotic": 0.049,
+   "seed": 1010,
+   "counts": {
+    "novaculite": 3351,
+    "crystal_quartz": 1657,
+    "galena": 465,
+    "steatite": 357,
+    "copper": 37
+   },
+   "spend": 331.44854223765867,
+   "attending_band_years": 6794.0,
+   "spend_per_band_year": 0.04878547869261976
+  },
+  {
+   "C_exotic": 0.049,
+   "seed": 1011,
+   "counts": {
+    "novaculite": 3401,
+    "crystal_quartz": 1690,
+    "galena": 466,
+    "steatite": 363,
+    "copper": 38
+   },
+   "spend": 336.47740811965673,
+   "attending_band_years": 6861.0,
+   "spend_per_band_year": 0.04904203587227179
+  },
+  {
+   "C_exotic": 0.049,
+   "seed": 1012,
+   "counts": {
+    "novaculite": 3430,
+    "crystal_quartz": 1683,
+    "galena": 430,
+    "steatite": 360,
+    "copper": 42
+   },
+   "spend": 334.9438906238121,
+   "attending_band_years": 6942.0,
+   "spend_per_band_year": 0.048248903863989064
+  },
+  {
+   "C_exotic": 0.049,
+   "seed": 1013,
+   "counts": {
+    "novaculite": 3355,
+    "crystal_quartz": 1707,
+    "galena": 498,
+    "steatite": 374,
+    "copper": 34
+   },
+   "spend": 337.9890018811571,
+   "attending_band_years": 6843.0,
+   "spend_per_band_year": 0.04939193363746268
+  },
+  {
+   "C_exotic": 0.049,
+   "seed": 1014,
+   "counts": {
+    "novaculite": 3462,
+    "crystal_quartz": 1718,
+    "galena": 425,
+    "steatite": 375,
+    "copper": 48
+   },
+   "spend": 340.01033457431754,
+   "attending_band_years": 6922.0,
+   "spend_per_band_year": 0.04912024480992741
+  },
+  {
+   "C_exotic": 0.049,
+   "seed": 1015,
+   "counts": {
+    "novaculite": 3338,
+    "crystal_quartz": 1670,
+    "galena": 463,
+    "steatite": 395,
+    "copper": 37
+   },
+   "spend": 334.2799312138,
+   "attending_band_years": 6880.0,
+   "spend_per_band_year": 0.0485871993043314
+  },
+  {
+   "C_exotic": 0.049,
+   "seed": 1016,
+   "counts": {
+    "novaculite": 3342,
+    "crystal_quartz": 1680,
+    "galena": 469,
+    "steatite": 395,
+    "copper": 28
+   },
+   "spend": 334.3769300590862,
+   "attending_band_years": 6868.0,
+   "spend_per_band_year": 0.04868621579194615
+  },
+  {
+   "C_exotic": 0.049,
+   "seed": 1017,
+   "counts": {
+    "novaculite": 3304,
+    "crystal_quartz": 1783,
+    "galena": 465,
+    "steatite": 404,
+    "copper": 38
+   },
+   "spend": 339.72040274267687,
+   "attending_band_years": 6905.0,
+   "spend_per_band_year": 0.04919918939068456
+  },
+  {
+   "C_exotic": 0.049,
+   "seed": 1018,
+   "counts": {
+    "novaculite": 3383,
+    "crystal_quartz": 1671,
+    "galena": 445,
+    "steatite": 366,
+    "copper": 48
+   },
+   "spend": 334.32312768564736,
+   "attending_band_years": 6860.0,
+   "spend_per_band_year": 0.048735149808403405
+  },
+  {
+   "C_exotic": 0.049,
+   "seed": 1019,
+   "counts": {
+    "novaculite": 3372,
+    "crystal_quartz": 1725,
+    "galena": 449,
+    "steatite": 362,
+    "copper": 41
+   },
+   "spend": 335.8471512470682,
+   "attending_band_years": 6892.0,
+   "spend_per_band_year": 0.04872999872998668
+  },
+  {
+   "C_exotic": 0.049,
+   "seed": 1020,
+   "counts": {
+    "novaculite": 3366,
+    "crystal_quartz": 1780,
+    "galena": 466,
+    "steatite": 337,
+    "copper": 31
+   },
+   "spend": 336.7228652225707,
+   "attending_band_years": 6913.0,
+   "spend_per_band_year": 0.04870864533814129
+  },
+  {
+   "C_exotic": 0.049,
+   "seed": 1021,
+   "counts": {
+    "novaculite": 3341,
+    "crystal_quartz": 1774,
+    "galena": 460,
+    "steatite": 361,
+    "copper": 40
+   },
+   "spend": 337.63319330861174,
+   "attending_band_years": 6914.0,
+   "spend_per_band_year": 0.048833264869628544
+  },
+  {
+   "C_exotic": 0.049,
+   "seed": 1022,
+   "counts": {
+    "novaculite": 3365,
+    "crystal_quartz": 1682,
+    "galena": 466,
+    "steatite": 333,
+    "copper": 44
+   },
+   "spend": 332.6387396794751,
+   "attending_band_years": 6826.0,
+   "spend_per_band_year": 0.04873113678281206
+  },
+  {
+   "C_exotic": 0.049,
+   "seed": 1023,
+   "counts": {
+    "novaculite": 3243,
+    "crystal_quartz": 1625,
+    "galena": 426,
+    "steatite": 364,
+    "copper": 26
+   },
+   "spend": 320.1954239551205,
+   "attending_band_years": 6906.0,
+   "spend_per_band_year": 0.0463648166746482
+  },
+  {
+   "C_exotic": 0.049,
+   "seed": 1024,
+   "counts": {
+    "novaculite": 3387,
+    "crystal_quartz": 1660,
+    "galena": 417,
+    "steatite": 374,
+    "copper": 34
+   },
+   "spend": 330.51596332911066,
+   "attending_band_years": 6804.0,
+   "spend_per_band_year": 0.04857671418711209
+  },
+  {
+   "C_exotic": 0.049,
+   "seed": 1025,
+   "counts": {
+    "novaculite": 1893,
+    "crystal_quartz": 978,
+    "galena": 252,
+    "steatite": 188,
+    "copper": 24
+   },
+   "spend": 188.00679897753056,
+   "attending_band_years": 6830.0,
+   "spend_per_band_year": 0.02752661771266919
+  },
+  {
+   "C_exotic": 0.049,
+   "seed": 1026,
+   "counts": {
+    "novaculite": 3407,
+    "crystal_quartz": 1769,
+    "galena": 432,
+    "steatite": 411,
+    "copper": 41
+   },
+   "spend": 342.466727191921,
+   "attending_band_years": 6962.0,
+   "spend_per_band_year": 0.04919085423612769
+  },
+  {
+   "C_exotic": 0.049,
+   "seed": 1027,
+   "counts": {
+    "novaculite": 3443,
+    "crystal_quartz": 1756,
+    "galena": 450,
+    "steatite": 383,
+    "copper": 41
+   },
+   "spend": 342.87267061287525,
+   "attending_band_years": 7010.0,
+   "spend_per_band_year": 0.04891193589342015
+  },
+  {
+   "C_exotic": 0.049,
+   "seed": 1028,
+   "counts": {
+    "novaculite": 3408,
+    "crystal_quartz": 1672,
+    "galena": 432,
+    "steatite": 378,
+    "copper": 34
+   },
+   "spend": 333.7632018259127,
+   "attending_band_years": 6937.0,
+   "spend_per_band_year": 0.04811347871211081
+  },
+  {
+   "C_exotic": 0.049,
+   "seed": 1029,
+   "counts": {
+    "novaculite": 3329,
+    "crystal_quartz": 1761,
+    "galena": 461,
+    "steatite": 435,
+    "copper": 46
+   },
+   "spend": 342.88085621053426,
+   "attending_band_years": 6911.0,
+   "spend_per_band_year": 0.04961378327456725
+  },
+  {
+   "C_exotic": 0.049,
+   "seed": 1030,
+   "counts": {
+    "novaculite": 3389,
+    "crystal_quartz": 1702,
+    "galena": 414,
+    "steatite": 372,
+    "copper": 46
+   },
+   "spend": 334.0394846714877,
+   "attending_band_years": 6887.0,
+   "spend_per_band_year": 0.048502901796353665
+  },
+  {
+   "C_exotic": 0.049,
+   "seed": 1031,
+   "counts": {
+    "novaculite": 3343,
+    "crystal_quartz": 1721,
+    "galena": 458,
+    "steatite": 403,
+    "copper": 34
+   },
+   "spend": 337.16535836151405,
+   "attending_band_years": 6832.0,
+   "spend_per_band_year": 0.04935090139951904
+  },
+  {
+   "C_exotic": 0.05,
+   "seed": 1008,
+   "counts": {
+    "novaculite": 3418,
+    "crystal_quartz": 1683,
+    "galena": 441,
+    "steatite": 338,
+    "copper": 32
+   },
+   "spend": 332.2498328980952,
+   "attending_band_years": 6826.0,
+   "spend_per_band_year": 0.04867416245210888
+  },
+  {
+   "C_exotic": 0.05,
+   "seed": 1009,
+   "counts": {
+    "novaculite": 3526,
+    "crystal_quartz": 1709,
+    "galena": 455,
+    "steatite": 378,
+    "copper": 22
+   },
+   "spend": 342.1430443199491,
+   "attending_band_years": 7051.0,
+   "spend_per_band_year": 0.04852404542900995
+  },
+  {
+   "C_exotic": 0.05,
+   "seed": 1010,
+   "counts": {
+    "novaculite": 3343,
+    "crystal_quartz": 1763,
+    "galena": 478,
+    "steatite": 393,
+    "copper": 28
+   },
+   "spend": 339.5447013450136,
+   "attending_band_years": 6917.0,
+   "spend_per_band_year": 0.04908843448677369
+  },
+  {
+   "C_exotic": 0.05,
+   "seed": 1011,
+   "counts": {
+    "novaculite": 3400,
+    "crystal_quartz": 1683,
+    "galena": 460,
+    "steatite": 348,
+    "copper": 41
+   },
+   "spend": 334.7768549847273,
+   "attending_band_years": 6864.0,
+   "spend_per_band_year": 0.048772851833439296
+  },
+  {
+   "C_exotic": 0.05,
+   "seed": 1012,
+   "counts": {
+    "novaculite": 3376,
+    "crystal_quartz": 1668,
+    "galena": 443,
+    "steatite": 401,
+    "copper": 41
+   },
+   "spend": 335.4662849949764,
+   "attending_band_years": 6854.0,
+   "spend_per_band_year": 0.04894459950320636
+  },
+  {
+   "C_exotic": 0.05,
+   "seed": 1013,
+   "counts": {
+    "novaculite": 3362,
+    "crystal_quartz": 1776,
+    "galena": 453,
+    "steatite": 376,
+    "copper": 29
+   },
+   "spend": 338.0196667089745,
+   "attending_band_years": 6886.0,
+   "spend_per_band_year": 0.04908795624585747
+  },
+  {
+   "C_exotic": 0.05,
+   "seed": 1014,
+   "counts": {
+    "novaculite": 3467,
+    "crystal_quartz": 1688,
+    "galena": 442,
+    "steatite": 343,
+    "copper": 33
+   },
+   "spend": 335.61662575701865,
+   "attending_band_years": 6866.0,
+   "spend_per_band_year": 0.04888095335814428
+  },
+  {
+   "C_exotic": 0.05,
+   "seed": 1015,
+   "counts": {
+    "novaculite": 3310,
+    "crystal_quartz": 1701,
+    "galena": 418,
+    "steatite": 379,
+    "copper": 29
+   },
+   "spend": 328.67084616948546,
+   "attending_band_years": 6809.0,
+   "spend_per_band_year": 0.04827006112050014
+  },
+  {
+   "C_exotic": 0.05,
+   "seed": 1016,
+   "counts": {
+    "novaculite": 3396,
+    "crystal_quartz": 1703,
+    "galena": 479,
+    "steatite": 382,
+    "copper": 44
+   },
+   "spend": 340.21327028601183,
+   "attending_band_years": 6924.0,
+   "spend_per_band_year": 0.04913536543703233
+  },
+  {
+   "C_exotic": 0.05,
+   "seed": 1017,
+   "counts": {
+    "novaculite": 3431,
+    "crystal_quartz": 1742,
+    "galena": 452,
+    "steatite": 427,
+    "copper": 29
+   },
+   "spend": 343.5455539134845,
+   "attending_band_years": 6956.0,
+   "spend_per_band_year": 0.04938837750337615
+  },
+  {
+   "C_exotic": 0.05,
+   "seed": 1018,
+   "counts": {
+    "novaculite": 3520,
+    "crystal_quartz": 1752,
+    "galena": 447,
+    "steatite": 367,
+    "copper": 39
+   },
+   "spend": 344.8456219992908,
+   "attending_band_years": 7042.0,
+   "spend_per_band_year": 0.04896984123818387
+  },
+  {
+   "C_exotic": 0.05,
+   "seed": 1019,
+   "counts": {
+    "novaculite": 3391,
+    "crystal_quartz": 1680,
+    "galena": 457,
+    "steatite": 361,
+    "copper": 37
+   },
+   "spend": 334.4127699731904,
+   "attending_band_years": 6848.0,
+   "spend_per_band_year": 0.048833640475057005
+  },
+  {
+   "C_exotic": 0.05,
+   "seed": 1020,
+   "counts": {
+    "novaculite": 3415,
+    "crystal_quartz": 1769,
+    "galena": 477,
+    "steatite": 343,
+    "copper": 40
+   },
+   "spend": 341.10891628249385,
+   "attending_band_years": 6984.0,
+   "spend_per_band_year": 0.04884148285831814
+  },
+  {
+   "C_exotic": 0.05,
+   "seed": 1021,
+   "counts": {
+    "novaculite": 3359,
+    "crystal_quartz": 1644,
+    "galena": 460,
+    "steatite": 362,
+    "copper": 42
+   },
+   "spend": 331.76106545322887,
+   "attending_band_years": 6736.0,
+   "spend_per_band_year": 0.04925193964566937
+  },
+  {
+   "C_exotic": 0.05,
+   "seed": 1022,
+   "counts": {
+    "novaculite": 3398,
+    "crystal_quartz": 1713,
+    "galena": 438,
+    "steatite": 350,
+    "copper": 36
+   },
+   "spend": 334.06680936415984,
+   "attending_band_years": 6896.0,
+   "spend_per_band_year": 0.0484435628428306
+  },
+  {
+   "C_exotic": 0.05,
+   "seed": 1023,
+   "counts": {
+    "novaculite": 3197,
+    "crystal_quartz": 1531,
+    "galena": 428,
+    "steatite": 335,
+    "copper": 32
+   },
+   "spend": 311.3751443909253,
+   "attending_band_years": 6758.0,
+   "spend_per_band_year": 0.04607504356184156
+  },
+  {
+   "C_exotic": 0.05,
+   "seed": 1024,
+   "counts": {
+    "novaculite": 3405,
+    "crystal_quartz": 1693,
+    "galena": 447,
+    "steatite": 354,
+    "copper": 35
+   },
+   "spend": 334.2372463737377,
+   "attending_band_years": 6912.0,
+   "spend_per_band_year": 0.04835608309805233
+  },
+  {
+   "C_exotic": 0.05,
+   "seed": 1025,
+   "counts": {
+    "novaculite": 1942,
+    "crystal_quartz": 956,
+    "galena": 263,
+    "steatite": 204,
+    "copper": 20
+   },
+   "spend": 190.92056751015193,
+   "attending_band_years": 6735.0,
+   "spend_per_band_year": 0.028347523015612757
+  },
+  {
+   "C_exotic": 0.05,
+   "seed": 1026,
+   "counts": {
+    "novaculite": 3395,
+    "crystal_quartz": 1693,
+    "galena": 424,
+    "steatite": 366,
+    "copper": 37
+   },
+   "spend": 333.05552335617307,
+   "attending_band_years": 6846.0,
+   "spend_per_band_year": 0.04864965284197678
+  },
+  {
+   "C_exotic": 0.05,
+   "seed": 1027,
+   "counts": {
+    "novaculite": 3488,
+    "crystal_quartz": 1678,
+    "galena": 493,
+    "steatite": 344,
+    "copper": 32
+   },
+   "spend": 340.20241730951767,
+   "attending_band_years": 6981.0,
+   "spend_per_band_year": 0.04873261958308518
+  },
+  {
+   "C_exotic": 0.05,
+   "seed": 1028,
+   "counts": {
+    "novaculite": 3384,
+    "crystal_quartz": 1653,
+    "galena": 465,
+    "steatite": 363,
+    "copper": 39
+   },
+   "spend": 333.62986986850063,
+   "attending_band_years": 6876.0,
+   "spend_per_band_year": 0.04852092348291167
+  },
+  {
+   "C_exotic": 0.05,
+   "seed": 1029,
+   "counts": {
+    "novaculite": 3338,
+    "crystal_quartz": 1665,
+    "galena": 472,
+    "steatite": 407,
+    "copper": 35
+   },
+   "spend": 335.4082069226706,
+   "attending_band_years": 6802.0,
+   "spend_per_band_year": 0.04931023330236263
+  },
+  {
+   "C_exotic": 0.05,
+   "seed": 1030,
+   "counts": {
+    "novaculite": 3359,
+    "crystal_quartz": 1659,
+    "galena": 416,
+    "steatite": 381,
+    "copper": 39
+   },
+   "spend": 330.1275162325739,
+   "attending_band_years": 6787.0,
+   "spend_per_band_year": 0.04864115459445615
+  },
+  {
+   "C_exotic": 0.05,
+   "seed": 1031,
+   "counts": {
+    "novaculite": 3432,
+    "crystal_quartz": 1728,
+    "galena": 437,
+    "steatite": 359,
+    "copper": 36
+   },
+   "spend": 337.2385742598735,
+   "attending_band_years": 6937.0,
+   "spend_per_band_year": 0.048614469404623536
+  }
+ ]
+}

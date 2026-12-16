@@ -2,100 +2,100 @@
   "epsilon": 0.35,
   "n_agg": 25,
   "travel_distance": 100.0,
-  "sigma_star_full": 0.48681440118976277,
-  "sigma_star_nostock": 0.6528899312884116,
+  "sigma_star_full": 0.4880254976990399,
+  "sigma_star_nostock": 0.6539687828228841,
   "n_roots_nostock": 1,
-  "threshold_shift": -0.16607553009864878,
+  "threshold_shift": -0.16594328512384415,
   "rows": [
     {
       "sigma": 0.3,
-      "full_advantage": -0.13273413185760718,
-      "nostock_advantage": -0.19030027586206893,
-      "diff": 0.05756614400446175
+      "full_advantage": -0.13364610443302893,
+      "nostock_advantage": -0.19110896551724138,
+      "diff": 0.05746286108421245
     },
     {
       "sigma": 0.325,
-      "full_advantage": -0.11383528788935632,
-      "nostock_advantage": -0.17536141841132996,
-      "diff": 0.06152613052197364
+      "full_advantage": -0.11473180651202503,
+      "nostock_advantage": -0.17614754926108367,
+      "diff": 0.061415742749058644
     },
     {
       "sigma": 0.35,
-      "full_advantage": -0.09528746623550793,
-      "nostock_advantage": -0.16064478448275865,
-      "diff": 0.06535731824725072
+      "full_advantage": -0.09616856398223805,
+      "nostock_advantage": -0.16140862068965522,
+      "diff": 0.06524005670741717
     },
     {
       "sigma": 0.375,
-      "full_advantage": -0.07709066689606148,
-      "nostock_advantage": -0.14615037407635456,
-      "diff": 0.06905970718029308
+      "full_advantage": -0.07795637684366774,
+      "nostock_advantage": -0.14689217980295555,
+      "diff": 0.0689358029592878
     },
     {
       "sigma": 0.4,
-      "full_advantage": -0.05924488987101778,
-      "nostock_advantage": -0.13187818719211825,
-      "diff": 0.07263329732110047
+      "full_advantage": -0.06009524509631475,
+      "nostock_advantage": -0.1325982266009852,
+      "diff": 0.07250298150467044
     },
     {
       "sigma": 0.425,
-      "full_advantage": -0.04175013516037629,
-      "nostock_advantage": -0.11782822383004932,
-      "diff": 0.07607808866967303
+      "full_advantage": -0.042585168740178536,
+      "nostock_advantage": -0.11852676108374388,
+      "diff": 0.07594159234356535
     },
     {
       "sigma": 0.45,
-      "full_advantage": -0.024606402764137003,
-      "nostock_advantage": -0.10400048399014777,
-      "diff": 0.07939408122601077
+      "full_advantage": -0.025426147775259256,
+      "nostock_advantage": -0.1046777832512315,
+      "diff": 0.07925163547597225
     },
     {
       "sigma": 0.475,
-      "full_advantage": -0.00781369268230031,
-      "nostock_advantage": -0.09039496767241384,
-      "diff": 0.08258127499011353
+      "full_advantage": -0.008618182201557134,
+      "nostock_advantage": -0.09105129310344834,
+      "diff": 0.0824331109018912
     },
     {
       "sigma": 0.5,
-      "full_advantage": 0.008627995085134288,
-      "nostock_advantage": -0.07701167487684724,
-      "diff": 0.08563966996198152
+      "full_advantage": 0.007838727980928273,
+      "nostock_advantage": -0.07764729064039405,
+      "diff": 0.08548601862132232
     },
     {
       "sigma": 0.525,
-      "full_advantage": 0.02471866053816646,
-      "nostock_advantage": -0.06385060560344824,
-      "diff": 0.0885692661416147
+      "full_advantage": 0.023944582772196576,
+      "nostock_advantage": -0.06446577586206897,
+      "diff": 0.08841035863426555
     },
     {
       "sigma": 0.55,
-      "full_advantage": 0.04045830367679637,
-      "nostock_advantage": -0.05091175985221674,
-      "diff": 0.09137006352901311
+      "full_advantage": 0.03969938217224811,
+      "nostock_advantage": -0.05150674876847283,
+      "diff": 0.09120613094072094
     },
     {
       "sigma": 0.575,
-      "full_advantage": 0.055846924501023854,
-      "nostock_advantage": -0.038195137623152686,
-      "diff": 0.09404206212417654
+      "full_advantage": 0.055103126181082485,
+      "nostock_advantage": -0.0387702093596059,
+      "diff": 0.09387333554068839
     },
     {
       "sigma": 0.6000000000000001,
-      "full_advantage": 0.07088452301084908,
-      "nostock_advantage": -0.025700738916256127,
-      "diff": 0.0965852619271052
+      "full_advantage": 0.07015581479869998,
+      "nostock_advantage": -0.026256157635467958,
+      "diff": 0.09641197243416794
     },
     {
       "sigma": 0.625,
-      "full_advantage": 0.08557109920627182,
-      "nostock_advantage": -0.013428563731527121,
-      "diff": 0.09899966293779894
+      "full_advantage": 0.08485744802510048,
+      "nostock_advantage": -0.013964593596059116,
+      "diff": 0.0988220416211596
     },
     {
       "sigma": 0.65,
-      "full_advantage": 0.0999066530872923,
-      "nostock_advantage": -0.0013786120689655013,
-      "diff": 0.1012852651562578
+      "full_advantage": 0.09920802586028404,
+      "nostock_advantage": -0.0018955172413792631,
+      "diff": 0.1011035431016633
     }
   ]
 }

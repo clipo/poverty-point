@@ -36,7 +36,6 @@ import json
 import sys
 
 import numpy as np
-from scipy.stats import spearmanr
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import site_inputs as si
@@ -148,15 +147,15 @@ def main():
               f'{result["cv_observed"]:8.3f} '
               f'{result["snr"]:8.3f} '
               f'{result["mean_total_productivity"]:10.2f} '
-              f'{n_agg:6d} {scale:6d}')
+              f'{n_agg:6d} {str(scale):>6s}')
 
     # Spearman: variance-based eps vs observed monument scale ordinal
     eps_vars = [r['eps_var'] for r in rows]
     flag_sums = [r['flag_sum'] for r in rows]
     scales = [r['observed_scale'] for r in rows]
 
-    rho_var, p_var = spearmanr(eps_vars, scales)
-    rho_static, p_static = spearmanr(flag_sums, scales)
+    rho_var, p_var = si.spearman_known(eps_vars, scales)
+    rho_static, p_static = si.spearman_known(flag_sums, scales)
 
     print()
     print('Spearman correlations against observed ordinal monument scale:')

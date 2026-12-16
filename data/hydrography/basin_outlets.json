@@ -1,0 +1,110 @@
+{
+  "domain": [
+    -105.0,
+    25.0,
+    -70.0,
+    52.0
+  ],
+  "q_min": 5.0,
+  "lake_buffer_km": 5.0,
+  "grid_km": 25.0,
+  "cell_area_km2": 625.0,
+  "great_lakes": [
+    "Lake Superior",
+    "Lake Michigan",
+    "Lake Huron",
+    "Lake Erie",
+    "Lake Ontario"
+  ],
+  "basin_order": [
+    "upper_mississippi",
+    "missouri",
+    "ohio",
+    "tennessee",
+    "arkansas",
+    "red"
+  ],
+  "outlets": {
+    "upper_mississippi": {
+      "hyriv_id": 70599209,
+      "lon": -90.12,
+      "lat": 38.81,
+      "note": "Mississippi above the Missouri confluence",
+      "code": 1,
+      "dis_av_cms": 3593.997,
+      "upland_skm": 446350.8,
+      "end_lon": -90.11875000000076,
+      "end_lat": 38.80624999999946,
+      "n_reaches_q5": 3593
+    },
+    "missouri": {
+      "hyriv_id": 70599208,
+      "lon": -90.12,
+      "lat": 38.81,
+      "note": "Missouri at its mouth",
+      "code": 2,
+      "dis_av_cms": 2933.591,
+      "upland_skm": 1326743.0,
+      "end_lon": -90.11875000000076,
+      "end_lat": 38.80624999999946,
+      "n_reaches_q5": 4909
+    },
+    "ohio": {
+      "hyriv_id": 70641426,
+      "lon": -88.56,
+      "lat": 37.07,
+      "note": "Ohio above the Tennessee confluence (includes the Cumberland)",
+      "code": 3,
+      "dis_av_cms": 5668.67,
+      "upland_skm": 418652.2,
+      "end_lon": -88.55625000000077,
+      "end_lat": 37.068749999999476,
+      "n_reaches_q5": 5196
+    },
+    "tennessee": {
+      "hyriv_id": 70641722,
+      "lon": -88.56,
+      "lat": 37.07,
+      "note": "Tennessee at its mouth",
+      "code": 4,
+      "dis_av_cms": 2140.635,
+      "upland_skm": 105801.0,
+      "end_lon": -88.55625000000077,
+      "end_lat": 37.068749999999476,
+      "n_reaches_q5": 1828
+    },
+    "arkansas": {
+      "hyriv_id": 70725521,
+      "lon": -91.11,
+      "lat": 33.77,
+      "note": "Arkansas at its mouth (the White River is not included)",
+      "code": 5,
+      "dis_av_cms": 1316.605,
+      "upland_skm": 409027.0,
+      "end_lon": -91.10625000000076,
+      "end_lat": 33.77291666666621,
+      "n_reaches_q5": 2007
+    },
+    "red": {
+      "hyriv_id": 70778686,
+      "lon": -91.83,
+      "lat": 31.26,
+      "note": "Red above the Black River confluence (excludes the Ouachita-Black-Tensas drainage)",
+      "code": 6,
+      "dis_av_cms": 1100.036,
+      "upland_skm": 175914.2,
+      "end_lon": -91.83125000000075,
+      "end_lat": 31.2645833333329,
+      "n_reaches_q5": 1205
+    }
+  },
+  "n_reaches": 61849,
+  "n_land_points": 10555,
+  "n_lake_nodes": {
+    "Lake Superior": 2199,
+    "Lake Michigan": 806,
+    "Lake Huron": 794,
+    "Lake Erie": 373,
+    "Lake Ontario": 411
+  }
+}

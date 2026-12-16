@@ -37,6 +37,10 @@ import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 
+import sys as _sys
+_sys.path.insert(0, str(__import__('pathlib').Path(__file__).resolve().parent))
+from fig_style import apply_style, panel_label, OI, C_AGG, C_IND, light_grid  # noqa: E402
+
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 IN_PATH = PROJECT_ROOT / 'results' / 'analysis' / 'price_decomposition.json'
 OUTPUT_DIR = PROJECT_ROOT / 'figures' / 'supplemental'
@@ -48,15 +52,12 @@ SCENARIO_POSITION = {
     'pp_scenario': 'above $\\sigma^*$, PP',
 }
 SCENARIO_COLOR = {
-    'low_sigma': '#56B4E9',
-    'near_threshold': '#666666',
-    'pp_scenario': '#E69F00',
+    'low_sigma': OI['sky'],
+    'near_threshold': OI['gray'],
+    'pp_scenario': OI['orange'],
 }
 
-plt.rcParams['font.family'] = 'sans-serif'
-plt.rcParams['font.sans-serif'] = ['Arial', 'Helvetica', 'DejaVu Sans']
-plt.rcParams['font.size'] = 9
-plt.rcParams['svg.fonttype'] = 'none'
+apply_style(9)
 
 
 def load_data():
@@ -132,10 +133,7 @@ def binned_by_replicate(scen, key, width=10):
 
 
 def _letter(ax, text):
-    ax.text(0.015, 0.97, text, transform=ax.transAxes, fontsize=9,
-            fontweight='bold', va='top', ha='left',
-            bbox=dict(boxstyle='square,pad=0.18', facecolor='white',
-                      edgecolor='none', alpha=0.75))
+    panel_label(ax, text.strip('()'), x=0.0, y=1.01)
 
 
 def main():
@@ -157,9 +155,10 @@ def main():
                       linewidth=1.2, elinewidth=0.7, color=SCENARIO_COLOR[name],
                       label=scenario_label(name, scen), alpha=0.9)
     ax_S.axhline(0, color='black', linewidth=0.7, linestyle='--', alpha=0.6)
-    ax_S.axvline(burn_in, color='#CC79A7', linewidth=0.9, linestyle=':')
-    ax_S.annotate('burn-in', xy=(burn_in + 4, 0.93), xycoords=('data', 'axes fraction'),
-                  color='#CC79A7', fontsize=7.5)
+    ax_S.axvline(burn_in, color=OI['gray'], linewidth=0.9, linestyle=':')
+    ax_S.annotate('end of burn-in', xy=(burn_in, 1.01),
+                  xycoords=('data', 'axes fraction'), ha='center', va='bottom',
+                  color=OI['gray'], fontsize=7.5)
     ax_S.set_xlabel('Simulated year')
     ax_S.set_ylabel('Person-weighted selection $S_{person}(t)$')
     # Room below the lowest series for the shared scenario legend.
@@ -197,7 +196,10 @@ def main():
                       linewidth=1.2, elinewidth=0.7, color=SCENARIO_COLOR[name],
                       alpha=0.9)
     ax_T.axhline(0, color='black', linewidth=0.7, linestyle='--', alpha=0.6)
-    ax_T.axvline(burn_in, color='#CC79A7', linewidth=0.9, linestyle=':')
+    ax_T.axvline(burn_in, color=OI['gray'], linewidth=0.9, linestyle=':')
+    ax_T.annotate('end of burn-in', xy=(burn_in, 1.01),
+                  xycoords=('data', 'axes fraction'), ha='center', va='bottom',
+                  color=OI['gray'], fontsize=7.5)
     ax_T.set_xlabel('Simulated year')
     ax_T.set_ylabel('Person-weighted transmission $T_{person}(t)$')
     _letter(ax_T, '(C)')
@@ -235,12 +237,11 @@ def main():
     ax_bar.set_ylabel('Post-burn-in mean $\\pm$ across-replicate SD')
     lo_b, hi_b = ax_bar.get_ylim()
     ax_bar.set_ylim(lo_b - 0.35 * (hi_b - lo_b), hi_b)
-    ax_bar.legend(fontsize=7, loc='lower left', framealpha=0.9)
+    ax_bar.legend(fontsize=7, loc='lower right', framealpha=0.9)
     _letter(ax_bar, '(D)')
 
     for ax in axes.flat:
-        ax.grid(True, color='0.9', linewidth=0.5)
-        ax.set_axisbelow(True)
+        light_grid(ax, 'y')
         ax.tick_params(labelsize=8)
 
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)

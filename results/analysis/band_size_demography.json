@@ -1,0 +1,101 @@
+{
+ "git_head": "ac95508f4f16a7fd248ef8ee40797518d51faf46",
+ "duration": 200,
+ "burn_in": 50,
+ "mean": {
+  "mean_size": 23.28653333333333,
+  "first_10": 24.8864,
+  "last_10": 24.465600000000002,
+  "pct_floor": 1.0186666666666668,
+  "pct_ceiling": 0.6719999999999999,
+  "mean_fitness": 0.37020799251780756,
+  "mean_resources": 0.7549365506156025,
+  "crude_birth_rate": 0.036869976960820464,
+  "excess_mortality": 0.00824817523262589,
+  "adoption": 0.7873333333333334
+ },
+ "capacity_sweep": [
+  {
+   "K": 37.5,
+   "adoption": 0.7873333333333334,
+   "mean_size": 18.416746666666665
+  },
+  {
+   "K": 62.5,
+   "adoption": 0.7873333333333334,
+   "mean_size": 23.28653333333333
+  },
+  {
+   "K": 101.25,
+   "adoption": 0.7873333333333334,
+   "mean_size": 26.202266666666667
+  }
+ ],
+ "rows": [
+  {
+   "seed": 42,
+   "mean_size": 23.149866666666668,
+   "first_10": 25.394,
+   "last_10": 21.828,
+   "pct_floor": 0.8533333333333334,
+   "pct_ceiling": 0.013333333333333334,
+   "mean_fitness": 0.3714928527978389,
+   "mean_resources": 0.7800429098243362,
+   "crude_birth_rate": 0.03786449073322058,
+   "excess_mortality": 0.009065566972307976,
+   "adoption": 0.7844000000000001
+  },
+  {
+   "seed": 101,
+   "mean_size": 20.900933333333334,
+   "first_10": 25.684,
+   "last_10": 22.444,
+   "pct_floor": 0.9866666666666666,
+   "pct_ceiling": 0.37333333333333335,
+   "mean_fitness": 0.36340722391731234,
+   "mean_resources": 0.8239021535436578,
+   "crude_birth_rate": 0.03796957824234007,
+   "excess_mortality": 0.009045848032304777,
+   "adoption": 0.7924000000000001
+  },
+  {
+   "seed": 7,
+   "mean_size": 20.631333333333334,
+   "first_10": 25.296,
+   "last_10": 22.44,
+   "pct_floor": 0.6,
+   "pct_ceiling": 0.6,
+   "mean_fitness": 0.37501620691225823,
+   "mean_resources": 0.5893401304958027,
+   "crude_birth_rate": 0.032610050192113355,
+   "excess_mortality": 0.0064885126183474974,
+   "adoption": 0.7804
+  },
+  {
+   "seed": 2024,
+   "mean_size": 32.1552,
+   "first_10": 25.046,
+   "last_10": 31.402,
+   "pct_floor": 0.18666666666666668,
+   "pct_ceiling": 2.2800000000000002,
+   "mean_fitness": 0.3823074414532922,
+   "mean_resources": 0.7475738615288314,
+   "crude_birth_rate": 0.03802225790842591,
+   "excess_mortality": 0.007604783466852432,
+   "adoption": 0.7870666666666667
+  },
+  {
+   "seed": 314,
+   "mean_size": 19.595333333333333,
+   "first_10": 23.012,
+   "last_10": 24.214,
+   "pct_floor": 2.466666666666667,
+   "pct_ceiling": 0.09333333333333334,
+   "mean_fitness": 0.3588162375083362,
+   "mean_resources": 0.8338236976853846,
+   "crude_birth_rate": 0.037883507728002426,
+   "excess_mortality": 0.009036165073316777,
+   "adoption": 0.7924000000000001
+  }
+ ]
+}

@@ -1,19 +1,24 @@
 #!/usr/bin/env python3
 """
-Create Figure 15: Exotic Distance Decay
+Create Figure S11: the exotic acquisition rule and the simulated counts.
 
 2 panels (1x2):
-  A. Theoretical decay curve p(d) = exp(-d/500) with material markers at
-     250, 300, 800, 900, 1600 km
-  B. Simulated vs predicted material frequencies (multiple seeds, error bars)
+  A. The distance weight exp(-d/500) in the acquisition rule, with a marker
+     at each of the five source distances, and the probability that a
+     band's one acquisition in a year is each material (first success in the
+     nearest-first loop, zero prestige, resources above every cost gate).
+  B. Simulated counts by material (multiple seeds, error bars) beside the
+     first-success probabilities of panel A scaled to the simulated total.
 
-Panel A is analytical; panel B uses simulation output. The former panel C,
-which compared the analytic curve with the published counts at Poverty Point,
-was dropped on 2026-09-03 (ruling P2-14 follow-up): it is the same test on the
-same audited counts as main-text Figure 12 panel C, differing only in how the
-predicted curve is normalized, and reported the same Spearman rho of -0.400.
-The published counts are still loaded here, because the distance guard below
-compares the reference file with the model's own EXOTIC_SOURCES.
+Until 2026-12-01 panel A labeled the distance weight as the acquisition
+probability, and panel B scaled the distance weight alone. The weight is one
+factor of the rule: the probability also carries the capped value-to-cost
+ratio, the prestige term, and the order of the loop (Codex spec audit
+2026-11-30, finding on Figure S11). No archaeological comparison is made
+here or anywhere else: the comparison of counts with the published inventory
+was withdrawn on 2026-12-01 (Supplemental section S14). The published
+inventory is still loaded, because the distance guard below compares the
+reference file with the model's own EXOTIC_SOURCES.
 
 Output: figures/supplemental/figure_S11_exotic_distance_decay.png + .pdf
 """
@@ -28,21 +33,24 @@ sys.path.insert(0, str(_REPO_ROOT))
 import numpy as np
 import matplotlib.pyplot as plt
 from pathlib import Path
-from scipy.stats import spearmanr
 
 from src.poverty_point.integrated_simulation import IntegratedSimulation
 from src.poverty_point.parameters import default_parameters
 from src.poverty_point.environmental_scenarios import get_scenario
 from src.poverty_point.agents import EXOTIC_SOURCES
-from src.poverty_point.signaling_core import AggregationParams
+from src.poverty_point.signaling_core import (
+    AggregationParams, exotic_signaling_cost, exotic_signal_value)
+
+import sys as _sys
+_sys.path.insert(0, str(__import__('pathlib').Path(__file__).resolve().parent))
+from fig_style import apply_style, panel_label, OI, C_AGG, C_IND, light_grid  # noqa: E402
 
 PROJECT_ROOT = _REPO_ROOT
 OUTPUT_DIR = PROJECT_ROOT / 'figures' / 'supplemental'
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
 # Publication formatting
-plt.rcParams['font.family'] = 'sans-serif'
-plt.rcParams['font.size'] = 9
+apply_style(9)
 
 # Published counts and source distances come from the single source of record
 # shared with Figure 12 Panel C (ruling P2-14). The approximate figures this
@@ -81,6 +89,26 @@ DISTANCE_LAMBDA = float(_REFERENCE['decay_lambda_km'])  # km, model decay consta
 # for the aggregation site (Ruling P2-10); before that fix this script ran
 # at an environment-derived epsilon near 0.49.
 EPS = 0.35
+
+
+def first_success_probabilities(prestige=0.0, rho_exotic=0.70, order=None):
+    """Probability that a band's one acquisition in a year is each material.
+
+    Mirrors Band.acquire_exotic (src/poverty_point/agents.py): materials are
+    tried in the order of EXOTIC_SOURCES and the loop stops at the first
+    success. Assumes the band's resources clear every cost gate.
+    """
+    base_prob = 0.25 * (1 + prestige / (1 + prestige))
+    out, untried = {}, 1.0
+    for material in (order or list(EXOTIC_SOURCES)):
+        distance = EXOTIC_SOURCES[material]
+        cost = exotic_signaling_cost(distance)
+        value = exotic_signal_value(distance, rho_exotic)
+        p = min(base_prob * np.exp(-distance / 500.0)
+                * min(value / (cost + 0.01), 2.0), 0.5)
+        out[material] = untried * p
+        untried *= 1.0 - p
+    return out
 
 
 def run_multi_seed_simulations(n_seeds=5, duration=500):
@@ -158,7 +186,7 @@ def _write_provenance(epsilon_applied, n_seeds=5, duration=500):
 
 
 def create_exotic_distance_decay_figure():
-    """Create Figure 15: Exotic Distance Decay."""
+    """Create Figure S11."""
     print("Running multi-seed simulations...")
     all_counts, epsilon_applied = run_multi_seed_simulations(n_seeds=5)
     _write_provenance(epsilon_applied, n_seeds=5)
@@ -172,18 +200,18 @@ def create_exotic_distance_decay_figure():
 
     # Colors for materials (colorblind-safe)
     material_colors = {
-        'novaculite': '#d95f02',
-        'crystal_quartz': '#7570b3',
-        'galena': '#1b9e77',
-        'steatite': '#e7298a',
-        'copper': '#66a61e',
+        'novaculite': OI['purple'],
+        'crystal_quartz': OI['green'],
+        'galena': OI['gray'],
+        'steatite': OI['blue'],
+        'copper': OI['orange'],
     }
 
     # constrained_layout, not bbox_inches='tight' plus manual gridspec
     # margins, so the saved canvas is exactly the declared 7 in (2100 px at
     # 300 dpi) and the panels fill it rather than leaving a band of white
     # between the rows.
-    fig = plt.figure(figsize=(7.0, 3.4), layout='constrained')
+    fig = plt.figure(figsize=(7.0, 3.5), layout='constrained')
     gs = fig.add_gridspec(1, 2)
     ax_a = fig.add_subplot(gs[0, 0])
     ax_b = fig.add_subplot(gs[0, 1])
@@ -193,18 +221,20 @@ def create_exotic_distance_decay_figure():
     d = np.linspace(0, 2000, 500)
     p = np.exp(-d / DISTANCE_LAMBDA)
 
-    ax.plot(d, p, 'k-', linewidth=1.6, label=f'$p(d) = \\exp(-d/{int(DISTANCE_LAMBDA)})$')
+    ax.plot(d, p, 'k-', linewidth=1.6,
+            label=f'Distance weight $\\exp(-d/{int(DISTANCE_LAMBDA)})$')
+    first = first_success_probabilities()
 
     # Per-material label offsets (dx km, dy probability), tuned for the
     # narrower 2-column panel so the five nearby-distance labels
-    # (novaculite/crystal_quartz at ~250-300 km, galena/steatite at
-    # ~800-900 km) do not overlap each other.
+    # (novaculite/crystal_quartz at ~260-300 km, galena/steatite at
+    # ~600-650 km) do not overlap each other.
     label_offsets = {
-        'novaculite': (40, 0.18),
-        'crystal_quartz': (180, -0.05),
-        'galena': (40, 0.17),
-        'steatite': (180, -0.09),
-        'copper': (40, 0.15),
+        'novaculite': (120, 0.16),
+        'crystal_quartz': (230, 0.02),
+        'galena': (330, 0.02),
+        'steatite': (160, 0.12),
+        'copper': (-60, 0.20),
     }
     for mat in materials_sorted:
         dist = EXOTIC_SOURCES[mat]
@@ -212,17 +242,29 @@ def create_exotic_distance_decay_figure():
         ax.plot(dist, prob, 'o', color=material_colors[mat], markersize=7,
                 markeredgecolor='black', markeredgewidth=0.6, zorder=3)
         label_name = mat.replace('_', ' ').title()
+        ax.plot(dist, first[mat], 's', color=material_colors[mat], markersize=6,
+                markeredgecolor='black', markeredgewidth=0.6, zorder=3)
         offset_x, offset_y = label_offsets[mat]
         ax.annotate(f'{label_name}\n({int(dist)} km)',
                     xy=(dist, prob), xytext=(dist + offset_x, prob + offset_y),
-                    fontsize=6, ha='left',
-                    arrowprops=dict(arrowstyle='-', color='gray', lw=0.5))
+                    fontsize=7, ha='left', va='center',
+                    arrowprops=dict(arrowstyle='-', color='gray', lw=0.5,
+                                    shrinkB=4))
 
     ax.set_xlabel('Distance from Poverty Point (km)', fontsize=8)
-    ax.set_ylabel('Acquisition probability', fontsize=8)
-    ax.text(0.02, 0.97, '(A)', transform=ax.transAxes, fontsize=9,
-            fontweight='bold', va='top')
-    ax.legend(loc='upper right', fontsize=6.5)
+    ax.set_ylabel('Weight or probability', fontsize=8)
+    panel_label(ax, 'A', x=0.0, y=1.01)
+    from matplotlib.lines import Line2D
+    ax.legend(handles=[
+        Line2D([], [], color='k', linewidth=1.6,
+               label=f'Distance weight $\\exp(-d/{int(DISTANCE_LAMBDA)})$'),
+        Line2D([], [], marker='o', linestyle='none', markerfacecolor='0.6',
+               markeredgecolor='black', markersize=6,
+               label='Weight at each source'),
+        Line2D([], [], marker='s', linestyle='none', markerfacecolor='0.6',
+               markeredgecolor='black', markersize=6,
+               label='Probability of acquisition\n(zero prestige)')],
+        loc='upper right', fontsize=6.5)
     ax.set_ylim(-0.05, 1.05)
     ax.set_xlim(-50, 2050)
     ax.tick_params(labelsize=7)
@@ -239,10 +281,10 @@ def create_exotic_distance_decay_figure():
     sim_means = [np.mean(sim_counts[m]) for m in materials_sorted]
     sim_stds = [np.std(sim_counts[m], ddof=1) for m in materials_sorted]
 
-    # Predicted relative frequencies from model
-    raw_probs = np.array([np.exp(-EXOTIC_SOURCES[m] / DISTANCE_LAMBDA)
-                          for m in materials_sorted])
-    # Scale predicted to match simulated total
+    # The rule's first-success probabilities at zero prestige, as shares
+    first = first_success_probabilities()
+    raw_probs = np.array([first[m] for m in materials_sorted])
+    # Scale the rule's shares to the simulated total
     total_sim = sum(sim_means)
     predicted = raw_probs / raw_probs.sum() * total_sim
 
@@ -250,34 +292,40 @@ def create_exotic_distance_decay_figure():
     bar_width = 0.35
 
     bars_sim = ax.bar(x_pos - bar_width / 2, sim_means, bar_width,
-                      yerr=sim_stds, capsize=4,
+                      yerr=sim_stds, capsize=3, error_kw={'elinewidth': 0.8},
                       color=[material_colors[m] for m in materials_sorted],
-                      edgecolor='black', linewidth=0.5, alpha=0.8,
+                      edgecolor='black', linewidth=0.5,
                       label='Simulated (5 seeds)')
     bars_pred = ax.bar(x_pos + bar_width / 2, predicted, bar_width,
                        color='white',
                        edgecolor=[material_colors[m] for m in materials_sorted],
-                       linewidth=1.5, hatch='///', alpha=0.8,
-                       label='Predicted (decay model)')
+                       linewidth=1.2, hatch='///',
+                       label='Rule at zero prestige, scaled')
 
-    ax.set_xlabel('Material', fontsize=8)
     ax.set_ylabel('Simulated item count', fontsize=8)
     # Headroom above the tallest error bar (novaculite) so the corner
     # label and legend do not collide with the bar/whisker.
     ax.set_ylim(0, (max(sim_means) + max(sim_stds)) * 1.28)
-    ax.text(0.02, 0.97, '(B)', transform=ax.transAxes, fontsize=9,
-            fontweight='bold', va='top')
+    panel_label(ax, 'B', x=0.0, y=1.01)
     labels = [m.replace('_', ' ').title() for m in materials_sorted]
     ax.set_xticks(x_pos)
-    ax.set_xticklabels(labels, rotation=30, ha='right', fontsize=6.5)
+    ax.set_xticklabels([l.replace(' ', '\n') for l in labels], fontsize=7)
     ax.tick_params(axis='y', labelsize=7)
-    ax.legend(loc='upper right', fontsize=6.5)
+    # Neutral handles: the bars are colored by material, so a handle taken
+    # from the first bar would suggest the key applies to novaculite only.
+    from matplotlib.patches import Patch
+    ax.legend(handles=[
+        Patch(facecolor='0.6', edgecolor='black', linewidth=0.5,
+              label='Simulated (5 seeds)'),
+        Patch(facecolor='white', edgecolor='0.4', linewidth=1.2, hatch='///',
+              label='Rule at zero prestige, scaled')],
+        loc='upper right', fontsize=7)
 
     return fig
 
 
 def main():
-    print("Creating Figure 15: Exotic Distance Decay")
+    print("Creating Figure S11: exotic acquisition rule")
     print("=" * 60)
 
     fig = create_exotic_distance_decay_figure()

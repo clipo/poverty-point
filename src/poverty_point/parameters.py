@@ -10,7 +10,7 @@ docs/THEORETICAL_DERIVATION.md
 """
 
 from dataclasses import dataclass, field
-from typing import Dict, List
+from typing import Dict, List, Optional
 import numpy as np
 
 from .signaling_core import (
@@ -219,8 +219,9 @@ class PopulationParameters:
     death_rate: float = 0.02      # Per capita annual (non-shortfall)
 
     # Anchors the birth-rate coefficient above. A crude birth rate of 0.04
-    # per year is the forager value; see the ODD demography paragraph.
-    # [CITE-CHECK: forager crude birth rate]
+    # per year is a modeling assumption with no source for the value
+    # itself; the ODD demography paragraph compares it with Gurven and
+    # Kaplan (2007).
     crude_birth_rate: float = 0.04
 
     # Expected per-capita annual excess mortality from shortfalls, the
@@ -229,8 +230,8 @@ class PopulationParameters:
     # shortfall year itself the per-event fraction is about 0.055 for an
     # aggregator and 0.064 for an independent, so a shortfall year roughly
     # triples that year's deaths against the 0.020 baseline (not doubles,
-    # as this comment said until 2026-09-10). [CITE-CHECK: crisis
-    # mortality anchor]
+    # as this comment said until 2026-09-10). The ratio is a modeling
+    # assumption with no source.
     expected_shortfall_mortality: float = 0.012
 
     # The interior equilibrium the carrying capacity is derived to produce,
@@ -254,8 +255,8 @@ class PopulationParameters:
     # shortfall year at Poverty Point parameters and has no source. This scale sets expected per-capita annual excess mortality to
     # expected_shortfall_mortality above. Multiplying the fraction preserves both the
     # alpha(k) dependence and the tie-strength ordering of help, so
-    # aggregators still lose fewer members than independents.
-    # [CITE-CHECK: crisis mortality anchor]
+    # aggregators still lose fewer members than independents. The anchor
+    # is a modeling assumption with no source.
     shortfall_mortality_scale: float = 0.13575
 
     # Band size constraints. Safety limits on the demographic draw, not
@@ -309,6 +310,20 @@ class SimulationParameters:
     memory_adjustment: float = 0.05  # Band.decide_strategy fitness-diff nudge
                                       # from recent-vs-long-term fitness history;
                                       # 0.0 disables the memory effect entirely.
+    # tau of the logit choice rule, in fitness units.
+    decision_temperature: float = 0.1
+    # Partner scarcity (framework eq. krare). True: the integrated simulation
+    # evaluates aggregator fitness at phi = attending bands / all bands, last
+    # year's share in the decision and this year's in realized fitness. False:
+    # phi = 1, the form used for every result reported before 2026-12-15 and
+    # kept as the comparison case.
+    partner_scarcity_in_decision: bool = True
+    # Partner scarcity in the fitness a band realizes each winter, which feeds
+    # the memory adjustment and reproduction. None follows
+    # partner_scarcity_in_decision, so the published runs set both together.
+    # The factorial in scripts/analysis/scarcity_pathway_factorial.py sets
+    # them separately (Codex repair check 2026-12-15, F4).
+    partner_scarcity_in_fitness: Optional[bool] = None
 
     # Phase space parameters (set per run)
     sigma: float = 0.5            # Environmental uncertainty
@@ -380,7 +395,8 @@ def lambda_W(params: SimulationParameters) -> float:
 def W_aggregator(sigma: float, epsilon: float, n: float,
                  params: SimulationParameters,
                  travel_distance: float = 100.0,
-                 M_g: float = -1.0) -> float:
+                 M_g: float = -1.0,
+                 phi: float = 1.0) -> float:
     """
     Fitness for the aggregator strategy (canonical MLS form).
 
@@ -399,8 +415,10 @@ def W_aggregator(sigma: float, epsilon: float, n: float,
         integrated ABM's fitness comparison directly; monument
         feedback reaches it only through n_attending -> M_g(n) and the
         epsilon-network coupling.
-    phi = 1 in both cases because the ABM forms ties explicitly rather
-    than through the analytical partner-availability function.
+    phi is partner availability. The core class leaves it at 1. The
+    integrated class passes the attending share of all bands when
+    ``partner_scarcity_in_decision`` is True (the default since
+    2026-12-15) and 1 otherwise.
     """
     if M_g < 0:
         M_g = equilibrium_state(
@@ -408,7 +426,7 @@ def W_aggregator(sigma: float, epsilon: float, n: float,
             params.conflict, params.aggregation, int(n),
         )['M_g']
     return aggregation_expected_fitness(
-        sigma, epsilon, int(n), travel_distance, M_g, 1.0,
+        sigma, epsilon, int(n), travel_distance, M_g, phi,
         params.signaling, params.network, params.conflict, params.aggregation,
     )
 

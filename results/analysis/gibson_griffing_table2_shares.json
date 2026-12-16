@@ -1,0 +1,167 @@
+{
+  "source": "Gibson and Griffing 1994, Table 2, p. 224",
+  "note": "Descriptive shares of samples. Not a measure of the amount of non-local stone at a site. No model is fitted.",
+  "rows": [
+    {
+      "site": "Poverty Point",
+      "distance_km": null,
+      "source_group": null,
+      "cell_sum": 3046,
+      "printed_total": 3046,
+      "cells_match_printed_total": true,
+      "nonlocal_count": 1606,
+      "nonlocal_share": 0.5272488509520683,
+      "most_common_nonlocal_class": "NGF",
+      "hinterland": false
+    },
+    {
+      "site": "Locality 2",
+      "distance_km": 1.0,
+      "source_group": null,
+      "cell_sum": 10867,
+      "printed_total": 10867,
+      "cells_match_printed_total": true,
+      "nonlocal_count": 8211,
+      "nonlocal_share": 0.7555903193153585,
+      "most_common_nonlocal_class": null,
+      "hinterland": false
+    },
+    {
+      "site": "Alexander Point",
+      "distance_km": 2.0,
+      "source_group": null,
+      "cell_sum": 1089,
+      "printed_total": 1119,
+      "cells_match_printed_total": false,
+      "nonlocal_count": 753,
+      "nonlocal_share": 0.6914600550964187,
+      "most_common_nonlocal_class": "NGF",
+      "hinterland": false
+    },
+    {
+      "site": "Arledge",
+      "distance_km": 7.0,
+      "source_group": "WHOAA",
+      "cell_sum": 564,
+      "printed_total": 564,
+      "cells_match_printed_total": true,
+      "nonlocal_count": 318,
+      "nonlocal_share": 0.5638297872340425,
+      "most_common_nonlocal_class": "NGF",
+      "hinterland": true
+    },
+    {
+      "site": "West of Neeley",
+      "distance_km": 9.0,
+      "source_group": "WHOAA",
+      "cell_sum": 455,
+      "printed_total": 455,
+      "cells_match_printed_total": true,
+      "nonlocal_count": 115,
+      "nonlocal_share": 0.25274725274725274,
+      "most_common_nonlocal_class": "NOV",
+      "hinterland": true
+    },
+    {
+      "site": "Aaron",
+      "distance_km": 10.0,
+      "source_group": "WHOAA",
+      "cell_sum": 1745,
+      "printed_total": 1745,
+      "cells_match_printed_total": true,
+      "nonlocal_count": 1421,
+      "nonlocal_share": 0.8143266475644699,
+      "most_common_nonlocal_class": "NGF",
+      "hinterland": true
+    },
+    {
+      "site": "Copes",
+      "distance_km": 11.5,
+      "source_group": "SCOT",
+      "cell_sum": 639,
+      "printed_total": 639,
+      "cells_match_printed_total": true,
+      "nonlocal_count": 351,
+      "nonlocal_share": 0.5492957746478874,
+      "most_common_nonlocal_class": "NGF",
+      "hinterland": true
+    },
+    {
+      "site": "Owens",
+      "distance_km": 12.0,
+      "source_group": "WHOAA",
+      "cell_sum": 1141,
+      "printed_total": 1141,
+      "cells_match_printed_total": true,
+      "nonlocal_count": 431,
+      "nonlocal_share": 0.37773882559158634,
+      "most_common_nonlocal_class": "NOV",
+      "hinterland": true
+    },
+    {
+      "site": "Hendrix",
+      "distance_km": 14.5,
+      "source_group": "WHOAA",
+      "cell_sum": 2606,
+      "printed_total": 2606,
+      "cells_match_printed_total": true,
+      "nonlocal_count": 664,
+      "nonlocal_share": 0.2547966231772832,
+      "most_common_nonlocal_class": "NOV",
+      "hinterland": true
+    },
+    {
+      "site": "Terral Lewis",
+      "distance_km": 17.0,
+      "source_group": "SCOT",
+      "cell_sum": 488,
+      "printed_total": 488,
+      "cells_match_printed_total": true,
+      "nonlocal_count": 302,
+      "nonlocal_share": 0.6188524590163934,
+      "most_common_nonlocal_class": "NGF",
+      "hinterland": true
+    },
+    {
+      "site": "Stockland",
+      "distance_km": 24.0,
+      "source_group": "SCOT",
+      "cell_sum": 406,
+      "printed_total": 406,
+      "cells_match_printed_total": true,
+      "nonlocal_count": 116,
+      "nonlocal_share": 0.2857142857142857,
+      "most_common_nonlocal_class": "NGF",
+      "hinterland": true
+    },
+    {
+      "site": "Insley",
+      "distance_km": 32.0,
+      "source_group": null,
+      "cell_sum": 1308,
+      "printed_total": 1308,
+      "cells_match_printed_total": true,
+      "nonlocal_count": 428,
+      "nonlocal_share": 0.327217125382263,
+      "most_common_nonlocal_class": "NOV",
+      "hinterland": true
+    }
+  ],
+  "poverty_point_share": 0.5272488509520683,
+  "hinterland_share_min": 0.25274725274725274,
+  "hinterland_share_max": 0.8143266475644699,
+  "hinterland_sites_above_poverty_point": [
+    "Aaron",
+    "Arledge",
+    "Copes",
+    "Terral Lewis"
+  ],
+  "pooled_core_and_localities": {
+    "nonlocal_count": 10570,
+    "cell_sum": 15002,
+    "nonlocal_share": 0.7045727236368484
+  },
+  "rows_not_matching_printed_total": [
+    "Alexander Point"
+  ]
+}

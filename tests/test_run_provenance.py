@@ -102,9 +102,15 @@ class TestCExoticIsRecorded:
     def test_the_sweep_is_the_file_that_needed_this(self):
         """The BL-8 case, kept explicit so the fix is not silently reverted.
 
-        The sweep stamps a git_head whose tree carries a different C_exotic
-        than the run used. Its own recorded threshold is the witness: that
-        number is a function of the cost, and it agrees with the stamped one.
+        The sweep once stamped a git_head whose tree carried a different
+        C_exotic than the run used. Its own recorded threshold is the witness:
+        that number is a function of the cost, and it agrees with the stamped
+        one. Until 2026-11-17 the file also carried a hand-written
+        code_state_note, because that run had been launched from a dirty
+        tree. The current file was produced by
+        scripts/run_shock_correlation_rerun.sh, which refuses to start with
+        uncommitted changes under src/ or scripts/, so its stamped head is
+        the tree it ran from and no note is needed.
         """
         from poverty_point.signaling_core import critical_threshold
 
@@ -114,7 +120,6 @@ class TestCExoticIsRecorded:
             agg_params=AggregationParams(C_exotic=data["C_exotic_applied"]),
         )["sigma_star"]
         assert data["sigma_star_regional"] == pytest.approx(expected, abs=1e-9)
-        assert "code_state_note" in data
 
 
 class TestCheckpointsCannotOutliveTheirRun:

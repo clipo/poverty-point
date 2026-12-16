@@ -28,12 +28,16 @@ class Strategy(Enum):
 
 
 # ── Archaeological exotic-goods sources ──────────────────────────────────
-# Distances (km) from Poverty Point (Macon Ridge, Louisiana).
+# Straight-line distances (km) from Poverty Point. Gibson 1999:59 gives 260
+# to the Ouachita Mountains, 650 to the Ozark Rim galena quarries and 600 to
+# the closest soapstone. Crystal quartz and copper are approximate. Until
+# 2026-12-15 novaculite, galena and steatite were 250, 800 and 900, which no
+# held source supports (Codex audit 2026-12-15, F6).
 EXOTIC_SOURCES: Dict[str, float] = {
-    'novaculite':    250.0,   # Ouachita Mountains, AR
+    'novaculite':    260.0,   # Ouachita Mountains, AR
     'crystal_quartz': 300.0,  # Arkansas
-    'galena':        800.0,   # Missouri / Illinois
-    'steatite':      900.0,   # Appalachian region
+    'galena':        650.0,   # Missouri / Illinois
+    'steatite':      600.0,   # Appalachian region
     'copper':       1600.0,   # Great Lakes
 }
 
@@ -145,7 +149,8 @@ class Band:
                         params: SimulationParameters,
                         rng: np.random.Generator,
                         M_g: float = 0.0,
-                        destination: Optional[Tuple[float, float]] = None) -> Strategy:
+                        destination: Optional[Tuple[float, float]] = None,
+                        phi: float = 1.0) -> Strategy:
         """
         Decide whether to aggregate from the canonical fitness comparison.
 
@@ -167,6 +172,7 @@ class Band:
             sigma, epsilon, expected_n, params,
             travel_distance=travel_dist,
             M_g=M_g,
+            phi=phi,
         )
         E_W_ind = W_independent(sigma, params)
 
@@ -191,8 +197,8 @@ class Band:
                     fitness_diff += adj
 
         # Probabilistic choice (sigmoid with temperature)
-        temperature = 10.0  # inverse temperature; tau = 1/temperature = 0.1 in the manuscript's Boltzmann convention
-        p_aggregate = 1.0 / (1.0 + np.exp(-temperature * fitness_diff))
+        x = np.clip(fitness_diff / params.decision_temperature, -700.0, 700.0)
+        p_aggregate = 1.0 / (1.0 + np.exp(-x))
 
         if rng.random() < p_aggregate:
             return Strategy.AGGREGATOR

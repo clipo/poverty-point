@@ -58,7 +58,7 @@ Three caveats, all carried into the output file:
    records whether it does.
 
 The anchor is a fixed point, and this script evaluates the map once
-------------------------------------------------------------------
+-------------------------------------------------------------------
 C_total is charged in ``parameters.W_aggregator``, which the agent-based
 model calls for its own strategy decision (integrated_simulation.py,
 agents.py, core_simulation.py). C_exotic is therefore a simulation
@@ -67,29 +67,18 @@ the anchor is read off runs that were themselves made at some value of the
 anchor. What this script computes is one evaluation of that map, F(x), not
 its fixed point.
 
-Evaluating the map means regenerating BOTH inputs at the candidate value.
-The spend comes from the calibration cache and the denominator from the
-Figure 8 ensemble, so a pass that reruns the calibration alone holds
-attendance fixed and evaluates something else. Two full evaluations are on
-record:
+The full map is evaluated by ``scripts/analysis/exotic_cost_map.py``, which
+runs the scenario at four values of C_exotic and divides each run's spend by
+that run's own attendance. It saves every run in
+``results/analysis/exotic_cost_map.json``, and this script recomputes the
+evaluations and the fixed point from those rows. The single pass computed
+below takes spend and attendance from different sets of runs and is reported
+for comparison only.
 
-    F(0.0485) = 0.046502      re-evaluated 2026-09-10 under the corrected partner-formation code
-    F(0.0469) = 0.046634      partner-cohort batch, 2026-09-10
-
-giving a secant slope of about -0.08 and an affine fixed point of about 0.046654 (before the correction the pair was 0.046745 and 0.046670, slope 0.047, fixed point 0.046659). An
-earlier iterate table, 0.0485 -> 0.046745 -> 0.046962 -> 0.046896, is
-withdrawn: its last two passes held attendance at 36.714 and its apparent
-contraction of -0.12 was an artifact of that.
-
-``AggregationParams.C_exotic`` carries **0.0469**, not the fixed point.
-That is the value every committed simulation and every analytical threshold
-was computed at, which is what makes the agent-based crossover and the
-mean-field threshold comparable. The residual is 0.00023 and it moves
-nothing that is reported: sigma* is 0.48681 at 0.0469 against 0.48654 at
-the fixed point, both 0.487 at three decimals, and the two flip points that
-carry the conclusions do not move at all. The output records the
-single-pass value, the fixed point and the carried default side by side,
-so the file cannot be read as contradicting the code.
+``AggregationParams.C_exotic`` carries **0.048**, which lies inside the 95%
+interval of the fixed point. It was 0.0465 until 2026-12-15, when partner
+scarcity entered the model and the source distances were corrected. Earlier
+evaluations describe superseded code and are withdrawn.
 
 Schedule
 --------
@@ -155,8 +144,11 @@ R2_LOOP_FIX_COMMIT = "b9bc115"
 # module docstring. These record what the two full-map evaluations gave, so the
 # output can state the fixed point and the residual rather than a bare value
 # that contradicts AggregationParams.C_exotic.
-FULL_MAP_EVALUATIONS = {0.0485: 0.046502, 0.0469: 0.046634}
-CARRIED_DEFAULT = 0.0469   # AggregationParams.C_exotic; every result ran at it
+# Since 2026-12-15 (partner scarcity, published source distances). Earlier
+# evaluations in the docstring describe the model before that change.
+# The evaluations are reduced here from the saved per-run rows, not hardcoded.
+FULL_MAP_FILE = ROOT / "results" / "analysis" / "exotic_cost_map.json"
+CARRIED_DEFAULT = 0.048   # AggregationParams.C_exotic; every result ran at it
 ACQUIRE_BASE_PROB_LIMIT = 0.50  # 0.25*(1 + prestige/(1+prestige)) as prestige -> inf
 
 
@@ -170,26 +162,33 @@ def _git_head() -> str:
 
 
 def fixed_point_from_full_map() -> Dict[str, Any]:
-    """The fixed point of the full map, from the two evaluations on record.
+    """The fixed point of the full map, reduced from the saved runs.
 
-    A full evaluation is a complete batch: the calibration cache AND the
-    Figure 8 ensemble regenerated at one value of C_exotic, then this script
-    run against both. Two such evaluations exist, so the map is fitted as a
-    line through them and solved for F(x) = x.
+    scripts/analysis/exotic_cost_map.py runs the scenario at four values of
+    C_exotic and saves every replicate. The means are recomputed here from
+    those rows, fitted with a least-squares line, and solved for F(x) = x. The
+    interval is the one that script obtained by resampling seeds.
     """
-    xs = sorted(FULL_MAP_EVALUATIONS)
-    (x0, y0), (x1, y1) = ((x, FULL_MAP_EVALUATIONS[x]) for x in xs)
-    slope = (y1 - y0) / (x1 - x0)
-    star = x1 + (y1 - x1) / (1.0 - slope)
+    saved = json.loads(FULL_MAP_FILE.read_text())
+    by_cost: Dict[float, list] = {}
+    for row in saved["rows"]:
+        by_cost.setdefault(row["C_exotic"], []).append(
+            row["spend"] / row["attending_band_years"])
+    xs = np.array(sorted(by_cost))
+    ys = np.array([np.mean(by_cost[x]) for x in xs])
+    ses = [float(np.std(by_cost[x], ddof=1) / np.sqrt(len(by_cost[x]))) for x in xs]
+    slope, intercept = np.polyfit(xs, ys, 1)
+    star = intercept / (1.0 - slope)
     return {
-        "evaluations": {str(k): v for k, v in FULL_MAP_EVALUATIONS.items()},
-        "slope": round(slope, 4),
-        "fixed_point": round(star, 6),
+        "evaluations": {str(x): round(float(y), 6) for x, y in zip(xs, ys)},
+        "standard_errors": {str(x): round(s, 6) for x, s in zip(xs, ses)},
+        "replicates_per_evaluation": saved["n_replicates"],
+        "slope": round(float(slope), 4),
+        "fixed_point": round(float(star), 6),
+        "fixed_point_interval_95": saved["fixed_point_interval_95"],
+        "source": str(FULL_MAP_FILE.relative_to(ROOT)),
         "note": (
-            "a full evaluation regenerates the calibration cache and the Figure 8 "
-            "ensemble at one C_exotic and re-runs this script against both; "
-            "iterating the calibration alone holds the attendance denominator "
-            "fixed and converges on the wrong value"
+            "each evaluation divides a run's spend by that run's own attendance"
         ),
     }
 
@@ -415,17 +414,17 @@ def main() -> None:
             "residual_from_fixed_point": round(
                 fixed_point["fixed_point"] - CARRIED_DEFAULT, 6),
             "why": (
-                "AggregationParams.C_exotic carries 0.0469, which is what every "
-                "committed simulation and every analytical threshold was computed "
-                "at, so the agent-based crossover and the mean-field threshold are "
-                "comparable. The fixed point of the full map is about 0.04666. "
-                "Moving the default there would put the analytical layer at a value "
-                "no simulation ran at, reintroducing the mismatch ruling R14 exists "
-                "to remove, and would buy nothing: sigma* is 0.48681 at 0.0469 "
-                "against 0.48654 at the fixed point, identical at the three decimals "
-                "everything is reported to, and the two flip points that carry the "
-                "conclusions (0.0341 and 0.0147) are properties of the threshold "
-                "function and do not move at all."
+                "AggregationParams.C_exotic carries 0.048, the value every committed "
+                "simulation and every analytical threshold is computed at. It was "
+                "moved from 0.0465 on 2026-12-15, when partner scarcity entered "
+                "the band decision and the source distances were corrected. The "
+                "evaluations listed under fixed_point give a fixed point whose 95% "
+                "interval contains it. The "
+                "single-pass value in this file takes attendance from the Figure 8 "
+                "ensemble, a different set of runs, and is about 0.0008 higher. "
+                "Carrying it would raise sigma* by 0.0009. The two flip points are "
+                "properties of the threshold function and do not depend on where "
+                "the default sits."
             ),
         },
         "re_derive_after_rerun": False,

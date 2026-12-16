@@ -115,3 +115,42 @@ class TestEnvironment:
         """Covariance matrix should be positive semi-definite."""
         eigvals = np.linalg.eigvalsh(self.env.cov_matrix)
         assert eigvals.min() >= -1e-10  # Allow small numerical error
+
+    def test_shock_matrix_is_the_configured_correlation_matrix(self):
+        """Unit diagonal, and each off-diagonal entry equals the configured
+        zone correlation. Expected values come from the config, not from
+        the matrix builder (Codex audit 2026-11-16, F1)."""
+        from src.poverty_point.environment import ResourceZone as Z
+        m = self.env.cov_matrix
+        assert np.allclose(np.diag(m), 1.0)
+        expected = {
+            frozenset({Z.AQUATIC, Z.TERRESTRIAL}): self.config.aquatic_terrestrial_cov,
+            frozenset({Z.AQUATIC, Z.MAST}): self.config.aquatic_mast_cov,
+            frozenset({Z.TERRESTRIAL, Z.MAST}): self.config.terrestrial_mast_cov,
+        }
+        seen = set()
+        zones = [p.zone_type for p in self.env.patches]
+        for i in range(len(zones)):
+            for j in range(i + 1, len(zones)):
+                key = frozenset({zones[i], zones[j]})
+                if key in expected:
+                    assert m[i, j] == pytest.approx(expected[key])
+                    seen.add(key)
+        assert seen == set(expected)
+
+    def test_sampled_shocks_recover_correlations_and_variances(self):
+        """Shocks drawn the way advance_year draws them have standard
+        deviation equal to patch variability and the configured
+        aquatic-terrestrial correlation."""
+        from src.poverty_point.environment import ResourceZone as Z
+        rng = np.random.default_rng(20261117)
+        patches = self.env.patches
+        var = np.array([p.variability for p in patches])
+        draws = rng.multivariate_normal(
+            np.zeros(len(patches)), self.env.cov_matrix, size=100_000) * var
+        assert np.allclose(draws.std(axis=0), var, rtol=0.02)
+        r = np.corrcoef(draws.T)
+        aq = [i for i, p in enumerate(patches) if p.zone_type == Z.AQUATIC]
+        te = [i for i, p in enumerate(patches) if p.zone_type == Z.TERRESTRIAL]
+        mean_r = np.mean([r[i, j] for i in aq for j in te])
+        assert mean_r == pytest.approx(self.config.aquatic_terrestrial_cov, abs=0.01)

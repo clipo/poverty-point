@@ -194,14 +194,14 @@ def main():
         n_acc = int(np.sum(access >= 0.5))
         print(f'{site:22s} {n_acc:>4d} {result["eps_water_route"]:8.3f} '
               f'{result["cv"]:8.3f} {result["independent_regimes"]:6d} '
-              f'{SITE_SCALE[site]:6d}')
+              f'{str(SITE_SCALE[site]):>6s}')
 
     # Spearman: water-route eps vs observed monument scale
     eps_vals = [r['eps_water_route'] for r in rows]
     indep_vals = [r['independent_regimes'] for r in rows]
     scales = [r['monument_scale'] for r in rows]
-    rho_eps_scale, p_eps = spearmanr(eps_vals, scales)
-    rho_indep_scale, p_indep = spearmanr(indep_vals, scales)
+    rho_eps_scale, p_eps = si.spearman_known(eps_vals, scales)
+    rho_indep_scale, p_indep = si.spearman_known(indep_vals, scales)
 
     print()
     print('Spearman correlations:')

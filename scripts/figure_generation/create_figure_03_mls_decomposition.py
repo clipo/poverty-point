@@ -84,22 +84,12 @@ def load_empirical_price(burn_in: int = 50):
 
 
 # ── Style ──────────────────────────────────────────────────────────────────
-plt.rcParams.update({
-    "font.family": "sans-serif",
-    "font.sans-serif": ["Arial", "DejaVu Sans"],
-    "font.size": 9,
-    "axes.labelsize": 9,
-    "xtick.labelsize": 8,
-    "ytick.labelsize": 8,
-    "legend.fontsize": 8,
-    "figure.dpi": 300,
-    "savefig.dpi": 300,
-    "axes.spines.top": False,
-    "axes.spines.right": False,
-})
 
-C_AGG = "#D55E00"   # Aggregator (orange)
-C_IND = "#5E3C99"   # Independent (purple)
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from fig_style import apply_style, panel_label, C_AGG, C_IND  # noqa: E402
+
+apply_style(9)
+
 C_WITHIN = "#B2182B"  # within-group selection (red)
 C_BETWEEN = "#2166AC"  # between-group selection (blue)
 C_NET = "#1B7837"   # net selection (green)
@@ -156,7 +146,8 @@ def draw_panel_a(ax) -> None:
     # Trimmed from (-1.6, 9): the panel is drawn at equal aspect, so a
     # shorter y span lets the same width map to more inches and keeps the
     # two group labels from colliding at the 7 in page width.
-    ax.set_ylim(-1.0, 8.9)
+    ax.set_ylim(-0.75, 8.6)
+    ax.set_xlim(-1.0, 11.0)
     ax.set_aspect("equal")
     ax.axis("off")
 
@@ -238,7 +229,7 @@ def draw_panel_a(ax) -> None:
               bbox_to_anchor=(0.5, 0.0), ncol=2, frameon=False, fontsize=9)
 
     # Panel label
-    ax.text(0.0, 8.5, "(A)", fontsize=13, fontweight="bold")
+    panel_label(ax, "A", inside=True)
 
 
 # ── Panel B: decomposition vs sigma ───────────────────────────────────────
@@ -285,14 +276,17 @@ def draw_panel_b(ax) -> None:
         # horizontally, so the label clears both the 8 pt marker and the
         # error-bar caps. A fixed (8, -6) offset from the centre put every
         # label on top of its own marker.
-        for sig, S, sd in zip(sigmas, S_means, S_sds):
-            above = S > 0
-            ax.annotate(f"σ={sig:.2f}",
-                        xy=(sig, S + sd if above else S - sd),
-                        xytext=(0, 9 if above else -17),
-                        textcoords="offset points", ha="center",
-                        va="bottom" if above else "top",
-                        fontsize=8, color="black", alpha=0.85)
+        # Labels sit beside the markers, on the side away from the net
+        # curve, so they clear the curve, the threshold line, and the
+        # region labels.
+        for i, (sig, S, sd) in enumerate(zip(sigmas, S_means, S_sds)):
+            right = (i == 0)
+            ax.annotate(rf"$\sigma$ = {sig:.2f}",
+                        xy=(sig, S),
+                        xytext=(11 if right else -11, 0),
+                        textcoords="offset points",
+                        ha="left" if right else "right", va="center",
+                        fontsize=8, color="black")
 
     # Threshold marker
     ax.axvline(SIGMA_STAR, color=C_THRESH, linewidth=1.0, linestyle="--",
@@ -309,27 +303,29 @@ def draw_panel_b(ax) -> None:
                 xy=(0.365, -0.080), ha="center", va="center",
                 fontsize=9, color=C_IND)
     ax.annotate("Aggregators favored\n(net selection > 0)",
-                xy=(0.66, 0.105), ha="center", va="center",
-                fontsize=9, color=C_AGG)
+                xy=(0.708, 0.019), ha="center", va="center",
+                fontsize=8.5, color=C_AGG)
 
     ax.set_xlim(0.0, 0.8)
-    ax.set_ylim(-0.18, 0.20)
+    ax.set_ylim(-0.125, 0.20)
     ax.set_xlabel(r"Environmental uncertainty $\sigma$")
     ax.set_ylabel("Selection coefficient on aggregator strategy")
-    ax.legend(loc="lower right", framealpha=0.92, fontsize=8)
+    # Legend below the axes so it covers neither the curves nor the
+    # threshold line.
+    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.13), ncol=2,
+              frameon=False, fontsize=8)
 
     # Panel label, placed in axes fraction to match panel A's inset position
     # rather than floating outside the data area on the left.
-    ax.text(0.015, 0.975, "(B)", fontsize=13, fontweight="bold",
-            transform=ax.transAxes, ha="left", va="top")
+    panel_label(ax, "B", inside=True)
 
 
 def main() -> None:
     # Stacked rather than side by side: at the 7 in page width two panels
     # abreast leave 3.5 in each, too narrow for panel A's text. constrained
     # layout with no tight savefig bbox keeps the canvas at exactly 7 in.
-    fig = plt.figure(figsize=(7.0, 9.6), layout="constrained")
-    gs = fig.add_gridspec(2, 1, height_ratios=[1.15, 1.0])
+    fig = plt.figure(figsize=(7.0, 9.4), layout="constrained")
+    gs = fig.add_gridspec(2, 1, height_ratios=[1.12, 1.0])
     ax_a = fig.add_subplot(gs[0, 0])
     ax_b = fig.add_subplot(gs[1, 0])
 

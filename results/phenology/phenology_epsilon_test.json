@@ -6,10 +6,10 @@
       "eps_phen": 0.5,
       "peak_count": 5,
       "monument_scale": 3,
-      "sigma_star_static": 0.44151728676513236,
-      "sigma_star_phen": 0.43864857738581076,
-      "margin_static": 0.19848271323486766,
-      "margin_phen": 0.20135142261418926
+      "sigma_star_static": 0.4426882142797629,
+      "sigma_star_phen": 0.439816515032081,
+      "margin_static": 0.1973117857202371,
+      "margin_phen": 0.200183484967919
     },
     {
       "name": "Lower Jackson",
@@ -17,10 +17,10 @@
       "eps_phen": 0.26,
       "peak_count": 2,
       "monument_scale": 0,
-      "sigma_star_static": 0.4444293882192638,
-      "sigma_star_phen": 0.5223377842653689,
-      "margin_static": 0.1955706117807362,
-      "margin_phen": 0.11766221573463109
+      "sigma_star_static": 0.44560329278145483,
+      "sigma_star_phen": 0.5235711520528984,
+      "margin_static": 0.19439670721854518,
+      "margin_phen": 0.11642884794710162
     },
     {
       "name": "Watson Brake",
@@ -28,10 +28,10 @@
       "eps_phen": 0.18000000000000002,
       "peak_count": 1,
       "monument_scale": 2,
-      "sigma_star_static": 0.4596817067606854,
-      "sigma_star_phen": 0.5597836482322569,
-      "margin_static": 0.1803182932393146,
-      "margin_phen": 0.08021635176774311
+      "sigma_star_static": 0.4608704565032588,
+      "sigma_star_phen": 0.5610315489635836,
+      "margin_static": 0.1791295434967412,
+      "margin_phen": 0.07896845103641636
     },
     {
       "name": "Frenchman's Bend",
@@ -39,10 +39,10 @@
       "eps_phen": 0.18000000000000002,
       "peak_count": 1,
       "monument_scale": 2,
-      "sigma_star_static": 0.4596817067606854,
-      "sigma_star_phen": 0.5597836482322569,
-      "margin_static": 0.1803182932393146,
-      "margin_phen": 0.08021635176774311
+      "sigma_star_static": 0.4608704565032588,
+      "sigma_star_phen": 0.5610315489635836,
+      "margin_static": 0.1791295434967412,
+      "margin_phen": 0.07896845103641636
     },
     {
       "name": "Caney",
@@ -50,21 +50,21 @@
       "eps_phen": 0.18000000000000002,
       "peak_count": 1,
       "monument_scale": 2,
-      "sigma_star_static": 0.4596817067606854,
-      "sigma_star_phen": 0.5597836482322569,
-      "margin_static": 0.1803182932393146,
-      "margin_phen": 0.08021635176774311
+      "sigma_star_static": 0.4608704565032588,
+      "sigma_star_phen": 0.5610315489635836,
+      "margin_static": 0.1791295434967412,
+      "margin_phen": 0.07896845103641636
     },
     {
       "name": "Insley",
       "eps_static": 0.43,
       "eps_phen": 0.18000000000000002,
       "peak_count": 1,
-      "monument_scale": 2,
-      "sigma_star_static": 0.4596817067606854,
-      "sigma_star_phen": 0.5597836482322569,
-      "margin_static": 0.1803182932393146,
-      "margin_phen": 0.08021635176774311
+      "monument_scale": null,
+      "sigma_star_static": 0.4608704565032588,
+      "sigma_star_phen": 0.5610315489635836,
+      "margin_static": 0.1791295434967412,
+      "margin_phen": 0.07896845103641636
     },
     {
       "name": "Cowpen Slough",
@@ -72,10 +72,10 @@
       "eps_phen": 0.26,
       "peak_count": 2,
       "monument_scale": 0,
-      "sigma_star_static": 0.46287938949941043,
-      "sigma_star_phen": 0.5223377842653689,
-      "margin_static": 0.17712061050058958,
-      "margin_phen": 0.11766221573463109
+      "sigma_star_static": 0.46407089714867505,
+      "sigma_star_phen": 0.5235711520528984,
+      "margin_static": 0.17592910285132496,
+      "margin_phen": 0.11642884794710162
     },
     {
       "name": "J.W. Copes",
@@ -83,10 +83,10 @@
       "eps_phen": 0.33999999999999997,
       "peak_count": 3,
       "monument_scale": 0,
-      "sigma_star_static": 0.46287938949941043,
-      "sigma_star_phen": 0.49047560041376637,
-      "margin_static": 0.17712061050058958,
-      "margin_phen": 0.14952439958623365
+      "sigma_star_static": 0.46407089714867505,
+      "sigma_star_phen": 0.49168937168688875,
+      "margin_static": 0.17592910285132496,
+      "margin_phen": 0.14831062831311126
     },
     {
       "name": "Jaketown",
@@ -94,10 +94,10 @@
       "eps_phen": 0.33999999999999997,
       "peak_count": 3,
       "monument_scale": 1,
-      "sigma_star_static": 0.46943303495217586,
-      "sigma_star_phen": 0.49047560041376637,
-      "margin_static": 0.17056696504782415,
-      "margin_phen": 0.14952439958623365
+      "sigma_star_static": 0.4706303334426353,
+      "sigma_star_phen": 0.49168937168688875,
+      "margin_static": 0.16936966655736474,
+      "margin_phen": 0.14831062831311126
     },
     {
       "name": "Claiborne",
@@ -105,10 +105,10 @@
       "eps_phen": 0.18000000000000002,
       "peak_count": 1,
       "monument_scale": 0,
-      "sigma_star_static": 0.46943303495217586,
-      "sigma_star_phen": 0.5597836482322569,
-      "margin_static": 0.17056696504782415,
-      "margin_phen": 0.08021635176774311
+      "sigma_star_static": 0.4706303334426353,
+      "sigma_star_phen": 0.5610315489635836,
+      "margin_static": 0.16936966655736474,
+      "margin_phen": 0.07896845103641636
     },
     {
       "name": "Cedarland",
@@ -116,10 +116,10 @@
       "eps_phen": 0.18000000000000002,
       "peak_count": 1,
       "monument_scale": 0,
-      "sigma_star_static": 0.46943303495217586,
-      "sigma_star_phen": 0.5597836482322569,
-      "margin_static": 0.17056696504782415,
-      "margin_phen": 0.08021635176774311
+      "sigma_star_static": 0.4706303334426353,
+      "sigma_star_phen": 0.5610315489635836,
+      "margin_static": 0.16936966655736474,
+      "margin_phen": 0.07896845103641636
     }
   ],
   "sigma_regional": 0.64,
@@ -147,29 +147,29 @@
   },
   "spearman": {
     "eps_static_vs_scale": {
-      "rho": 0.6181674021645308,
-      "p": 0.04265179256452414,
-      "n": 11
+      "rho": 0.5866072106954828,
+      "p": 0.07465988325442836,
+      "n": 10
     },
     "eps_phen_vs_scale": {
-      "rho": -0.04826587280883124,
-      "p": 0.8879318197571042,
-      "n": 11
+      "rho": 0.04225456891223992,
+      "p": 0.9077329861369914,
+      "n": 10
     },
     "margin_static_vs_scale": {
-      "rho": 0.6181674021645308,
-      "p": 0.04265179256452414,
-      "n": 11
+      "rho": 0.5866072106954828,
+      "p": 0.07465988325442836,
+      "n": 10
     },
     "margin_phen_vs_scale": {
-      "rho": -0.04826587280883124,
-      "p": 0.8879318197571042,
-      "n": 11
+      "rho": 0.04225456891223992,
+      "p": 0.9077329861369914,
+      "n": 10
     },
     "peaks_vs_scale": {
-      "rho": -0.04826587280883124,
-      "p": 0.8879318197571042,
-      "n": 11
+      "rho": 0.04225456891223992,
+      "p": 0.9077329861369914,
+      "n": 10
     }
   }
 }

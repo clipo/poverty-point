@@ -170,9 +170,9 @@ class TestShortfallMortalityScale:
     def test_expected_annual_mortality_matches_the_anchor(self):
         """About 0.012 per capita per year at default parameters.
 
-        A shortfall year roughly doubles that year's deaths against the
-        baseline rate of 0.020 when one occurs, the anchor rulings R12 and
-        R13 set. [CITE-CHECK: crisis mortality anchor]
+        The per-event loss in a shortfall year is roughly three times the
+        baseline rate of 0.020, the anchor rulings R12 and R13 set. The
+        ratio is a modeling assumption with no source.
         """
         original = Band.suffer_shortfall
         rates = []
@@ -323,7 +323,7 @@ class TestRateAnchors:
     def test_crude_birth_rate_matches_its_anchor(self):
         """b * W * (0.5 + R) is about 0.04 per year at the long-run means.
 
-        [CITE-CHECK: forager crude birth rate]
+        The 0.04 target is a modeling assumption.
         """
         b_max, _mu = self._realized()
         assert 0.030 < b_max < 0.050
@@ -331,7 +331,7 @@ class TestRateAnchors:
     def test_expected_shortfall_mortality_matches_its_anchor(self):
         """About 0.012 per capita per year, against a baseline of 0.020.
 
-        [CITE-CHECK: forager crude birth rate]
+        The anchor is a modeling assumption.
         """
         _b_max, mu = self._realized()
         assert 0.005 < mu < 0.022

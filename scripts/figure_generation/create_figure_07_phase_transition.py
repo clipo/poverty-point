@@ -58,23 +58,14 @@ OUTPUT_DIR = PROJECT / "figures" / "manuscript"
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 SUMMARY_PATH = PROJECT / "results" / "ablation" / "phase_transition_summary.json"
 
-plt.rcParams.update({
-    "font.family": "sans-serif",
-    "font.sans-serif": ["Arial", "DejaVu Sans"],
-    "font.size": 9,
-    "axes.labelsize": 9,
-    "xtick.labelsize": 8,
-    "ytick.labelsize": 8,
-    "legend.fontsize": 8,
-    "figure.dpi": 300,
-    "savefig.dpi": 300,
-    "axes.spines.top": False,
-    "axes.spines.right": False,
-})
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from fig_style import apply_style, panel_label, C_AGG, C_IND, OI  # noqa: E402
 
-C_SIGNAL = "#D55E00"   # orange
-C_RANDOM = "#5E3C99"   # purple
-C_THRESH = "#666666"
+apply_style(9)
+
+C_SIGNAL = C_AGG
+C_RANDOM = C_IND
+C_THRESH = OI["gray"]
 
 
 def load_sweep():
@@ -165,7 +156,7 @@ def main() -> None:
     add_threshold_band(ax_a)
     ax_a.set_xlabel(r"$\sigma$ (regional)")
     ax_a.set_ylabel("Strategy dominance")
-    ax_a.text(0.02, 0.95, "(A)", transform=ax_a.transAxes, fontsize=9,
+    ax_a.text(0.03, 0.96, "(A)", transform=ax_a.transAxes, fontsize=11,
               fontweight="bold", va="top")
     ax_a.legend(loc="lower right", fontsize=7, framealpha=0.9)
     add_site_axis(ax_a)
@@ -184,7 +175,7 @@ def main() -> None:
         print("WARNING: Panel B (aggregation size) has no data; sweep JSON lacks "
               "agg_size_signal/agg_size_random (re-run the sweep script).")
     ax_b.set_xlabel(r"$\sigma$ (regional)")
-    ax_b.text(0.02, 0.95, "(B)", transform=ax_b.transAxes, fontsize=9,
+    ax_b.text(0.03, 0.96, "(B)", transform=ax_b.transAxes, fontsize=11,
               fontweight="bold", va="top")
     add_site_axis(ax_b)
 
@@ -202,7 +193,7 @@ def main() -> None:
         print("WARNING: Panel C (monument investment) has no data; sweep JSON lacks "
               "monument_signal/monument_random (re-run the sweep script).")
     ax_c.set_xlabel(r"$\sigma$ (regional)")
-    ax_c.text(0.02, 0.95, "(C)", transform=ax_c.transAxes, fontsize=9,
+    ax_c.text(0.03, 0.96, "(C)", transform=ax_c.transAxes, fontsize=11,
               fontweight="bold", va="top")
     add_site_axis(ax_c)
 
@@ -220,7 +211,7 @@ def main() -> None:
         ax_d.text(0.5, 0.5, "requires monument investment,\nnot recorded by the current sweep script",
                    ha="center", va="center", fontsize=8, color=C_THRESH, transform=ax_d.transAxes)
         print("WARNING: Panel D (joint signature) has no data; requires the monument field.")
-    ax_d.text(0.02, 0.95, "(D)", transform=ax_d.transAxes, fontsize=9,
+    ax_d.text(0.03, 0.96, "(D)", transform=ax_d.transAxes, fontsize=11,
               fontweight="bold", va="top")
 
     out_png = OUTPUT_DIR / "figure_07_phase_transition.png"

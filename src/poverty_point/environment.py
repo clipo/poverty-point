@@ -291,36 +291,44 @@ class Environment:
 
     def _build_covariance_matrix(self) -> np.ndarray:
         """
-        Build covariance matrix for annual productivity shocks.
+        Build the correlation matrix of the standardized annual shocks.
 
-        Patches of different zone types can have correlated shocks.
-        Negative correlation = buffering effect.
+        Entry (i, j) is the correlation between the annual productivity
+        drivers of patches i and j, taken from ``zone_correlation``. The
+        diagonal is 1. ``advance_year`` draws standardized shocks from this
+        matrix and multiplies each by its patch's ``variability``, so a
+        patch's shock has standard deviation ``variability`` and pairs of
+        patches have exactly the configured correlations. Negative
+        correlation is buffering.
+
+        Until 2026-11-17 the off-diagonal entries were additionally scaled
+        by the two patches' standard deviations while the diagonal stayed
+        at 1, which reduced a configured -0.30 to about -0.0045 (Codex audit
+        2026-11-16, finding F1).
         """
         n = len(self.patches)
-        cov = np.eye(n)
+        corr = np.eye(n)
 
         for i, patch_i in enumerate(self.patches):
             for j, patch_j in enumerate(self.patches):
                 if i >= j:
                     continue
-
-                # Base covariance on zone types
-                cov_val = self.zone_correlation(
+                corr[i, j] = self.zone_correlation(
                     patch_i.zone_type, patch_j.zone_type
                 )
+                corr[j, i] = corr[i, j]
 
-                # Scale by variance
-                var_i = patch_i.variability ** 2
-                var_j = patch_j.variability ** 2
-                cov[i, j] = cov_val * np.sqrt(var_i * var_j)
-                cov[j, i] = cov[i, j]
+        # A configuration whose pairwise correlations are jointly impossible
+        # must not be silently altered: adding a ridge would change every
+        # correlation and inflate the shock variances.
+        min_eig = float(np.linalg.eigvalsh(corr).min())
+        if min_eig <= 0:
+            raise ValueError(
+                "Configured zone correlations do not form a valid correlation "
+                f"matrix (smallest eigenvalue {min_eig:.4g})."
+            )
 
-        # Ensure positive semi-definite
-        eigvals = np.linalg.eigvalsh(cov)
-        if eigvals.min() < 0:
-            cov += np.eye(n) * (abs(eigvals.min()) + 0.01)
-
-        return cov
+        return corr
 
     def advance_year(self) -> None:
         """Advance to a new year with correlated productivity shocks."""

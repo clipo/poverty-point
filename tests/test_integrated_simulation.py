@@ -224,3 +224,42 @@ class TestScenarioComparison:
         high = self._run_short(create_high_sigma_scenario())
         low = self._run_short(create_low_sigma_scenario())
         assert high.final_strategy_dominance > low.final_strategy_dominance
+
+
+class TestPrimedInitialAttendance:
+    """Codex audit 2026-11-16, F10: the starting adoption fraction must reach
+    the first strategy decision when the run is primed."""
+
+    def _sim(self, phi0):
+        p = default_parameters(sigma=0.5, epsilon=0.35, seed=7)
+        p.duration = 3
+        p.burn_in = 0
+        p.population.initial_aggregator_fraction = phi0
+        return IntegratedSimulation(
+            params=p, seed=7,
+            shortfall_params=ShortfallParams(mean_interval=20, magnitude_mean=0.5))
+
+    def test_priming_sets_last_years_attendance_and_stock(self):
+        lo, hi = self._sim(0.1), self._sim(0.9)
+        n_lo, n_hi = lo.prime_initial_attendance(), hi.prime_initial_attendance()
+        assert n_lo == sum(b.strategy == Strategy.AGGREGATOR for b in lo.bands)
+        assert n_hi > n_lo
+        assert hi.aggregation_site.n_attending == n_hi
+        assert hi.aggregation_site.effective_M_g > lo.aggregation_site.effective_M_g > 0
+        lo.step_year()
+        hi.step_year()
+        assert hi.last_expected_n == n_hi
+        assert lo.last_expected_n == max(5, n_lo)
+
+    def test_unprimed_run_ignores_the_starting_fraction(self):
+        """Documents the defect the priming exists to remove."""
+        lo, hi = self._sim(0.1), self._sim(0.9)
+        lo.step_year()
+        hi.step_year()
+        assert lo.last_expected_n == hi.last_expected_n == 5
+
+    def test_priming_twice_is_refused(self):
+        s = self._sim(0.5)
+        s.prime_initial_attendance()
+        with pytest.raises(RuntimeError):
+            s.prime_initial_attendance()

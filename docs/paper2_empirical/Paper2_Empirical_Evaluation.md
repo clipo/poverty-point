@@ -54,7 +54,7 @@ Before presenting the empirical tests, we summarize the regional record at the l
 
 ### 2.1 Site inventory
 
-We evaluate eleven Middle Archaic and Late Archaic monument-building sites in the Lower Mississippi Valley (Table 1). Site selection is intentionally over-inclusive within the LMV: the eleven sites span the full range of zone-access settings and observed monument scales documented for the region, allowing the framework's screening claims to be evaluated against the available variation. Coordinate sources, parish-level locality verification, and the underlying Saucier (1994) geomorphic context for each site are documented in the project repository (`docs/site_coordinates.csv`); sites are mapped in Figure 1.
+We evaluate eleven Middle Archaic and Late Archaic monument-building sites in the Lower Mississippi Valley (Table 1). Site selection is intentionally over-inclusive within the LMV: the eleven sites span the full range of zone-access settings and observed monument scales documented for the region, allowing the framework's screening claims to be evaluated against the available variation. Coordinate sources, parish-level locality verification, and the underlying Saucier (1994) geomorphic context for each site are documented in the project repository (`data/site_coordinates.csv`, with the reconciliation recorded in `data/site_coordinates_audit.md`); sites are mapped in Figure 1.
 
 **Table 1.** *The eleven LMV sites. Coordinates are decimal degrees (NAD83). "Period" abbreviates Middle Archaic (MA), Late Archaic (LA), or Late Archaic Poverty Point period (LA-PP). Monument scale is ordinal: very large (PP type-site, ~750k m³ core), mid (~5-15k m³, multi-mound), small (1-2 mounds, <5k m³), minimal (single mound or non-mound construction).*
 

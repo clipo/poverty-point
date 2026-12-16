@@ -10,12 +10,12 @@
         "low": 100,
         "high": 100,
         "source": "At least 100 documented construction events: 64 distinct ridge construction components (Hargrave et al. 2021), 16 sequential prepared activity surfaces beneath Mound C (Ortmann 2010), the build-decommission-rebuild cycles in the 36 plaza post circles (Clay 2023), and Mound A (Ortmann and Kidder 2013). The manuscript states only the 'at least 100' lower bound, so 100 is used as both ends here and every Poverty Point density and every ratio below is a lower bound on the event side.",
-        "caveat": "None of these components is independently dated into the 3300-3225 cal BP earthwork window (audit C8)."
+        "caveat": "None of these components is independently dated into a construction window (audit C8)."
       },
       "construction_window_years": {
         "low": 75,
-        "high": 75,
-        "source": "Active earthwork construction compressed into roughly 75 years, 3300-3225 cal BP (Kidder and Grooms 2024), from Bayesian modeling of 157 radiocarbon dates."
+        "high": 265,
+        "source": "Low: 3300-3225 cal BP, the published estimate (Spivey et al. 2015, cited in Kidder and Grooms 2024:113); not a lower limit set by the dates. Mid: midpoint of the Model 5 Start boundary (3400-3200 cal BP, 95.4% hpd; Kidder and Grooms 2024:109) to the midpoint of the site occupation End boundary (3250-3135 cal BP, 95.4% hpd; Kidder and Grooms 2024:106, Table 2). High: older limit of the first to younger limit of the second. Model 5 dates material beneath the earthworks; no construction surface is dated, so the window is not modeled."
       },
       "occupation_span_years": {
         "low": 164,
@@ -25,19 +25,19 @@
     },
     "Watson Brake": {
       "events": {
-        "low": 11,
-        "high": 20,
-        "source": "11 mounds with episodic construction and 200-plus-year inter-stage gaps (Saunders et al. 2005b); the manuscript's 11-20 range counts mound stages. Both the 11-mound count and the inter-stage gaps are verified against the source."
+        "low": 6,
+        "high": 32,
+        "source": "Saunders et al. 2005b:639 report fills per mound: five mounds with one fill, two with two, two with three, two with four, Mound A with at least six, and three in its attached platform. That is at least 32 fill units if each is one event (ridge fills, one or two per ridge, are not counted), and at least 6 events if fills in different mounds were raised together. The authors give no site-wide count and state that further subdivision into building stages cannot be supported by the dates (2005b:650). Revised 2026-11-29 from 11-20, which is not in the source."
       },
       "construction_window_years": {
         "low": 500,
-        "high": 700,
-        "source": "At least 500 years: Saunders et al. 2005b put minor earthworks at ca. 3500 B.C., substantial mound-raising from ca. 3350 B.C., and abandonment some time after 3000 B.C. The 700-year figure the manuscript uses is its own 5400-4700 cal BP occupation bracket applied to construction (audit A12), so it is carried here as the upper end of the span, not as the cited value."
+        "high": 825,
+        "source": "At least five centuries (Saunders et al. 2005b:663): earthworks begun ca. 3500 B.C., last dated fill ca. 3000 B.C., and no absolute date for the end (2005b:631, 646, 648). The upper end runs to 2675 B.C., the close of ENSO Pulse 4 (2975-2675 B.C.), the interval in which the authors place the end of building (2005b:664). Revised 2026-11-29 from 500-700; the 700 was the manuscript's own 5400-4700 cal BP bracket, which is not in the source."
       },
       "occupation_span_years": {
-        "low": 700,
-        "high": 700,
-        "source": "5400-4700 cal BP occupation bracket as stated in \u00a75.1. Watson Brake has no Bayesian occupation model comparable to Poverty Point's, so the occupation and the upper construction span coincide."
+        "low": 500,
+        "high": 825,
+        "source": "Same bracket as construction. Watson Brake has no Bayesian occupation model, and the source gives no separate occupation span."
       }
     }
   },
@@ -51,10 +51,10 @@
         ],
         "years": [
           75,
-          75
+          265
         ],
         "density_per_year": [
-          1.3333333333333333,
+          0.37735849056603776,
           1.3333333333333333
         ]
       },
@@ -78,31 +78,31 @@
       "construction_window": {
         "denominator": "dated construction window per site",
         "events": [
-          11,
-          20
+          6,
+          32
         ],
         "years": [
           500,
-          700
+          825
         ],
         "density_per_year": [
-          0.015714285714285715,
-          0.04
+          0.007272727272727273,
+          0.064
         ]
       },
       "occupation_span": {
         "denominator": "full occupation span per site",
         "events": [
-          11,
-          20
+          6,
+          32
         ],
         "years": [
-          700,
-          700
+          500,
+          825
         ],
         "density_per_year": [
-          0.015714285714285715,
-          0.02857142857142857
+          0.007272727272727273,
+          0.064
         ]
       }
     }
@@ -112,43 +112,56 @@
       "poverty_point_denominator": "dated construction window per site",
       "watson_brake_denominator": "dated construction window per site",
       "ratio_range": [
-        33.33333333333333,
-        84.84848484848484
+        5.89622641509434,
+        183.33333333333331
       ]
     },
     "PP_construction_window_over_WB_occupation_span": {
       "poverty_point_denominator": "dated construction window per site",
       "watson_brake_denominator": "full occupation span per site",
       "ratio_range": [
-        46.666666666666664,
-        84.84848484848484
+        5.89622641509434,
+        183.33333333333331
       ]
     },
     "PP_occupation_span_over_WB_construction_window": {
       "poverty_point_denominator": "full occupation span per site",
       "watson_brake_denominator": "dated construction window per site",
       "ratio_range": [
-        6.297229219143577,
-        38.80266075388026
+        3.9357682619647356,
+        83.84146341463415
       ]
     },
     "PP_occupation_span_over_WB_occupation_span": {
       "poverty_point_denominator": "full occupation span per site",
       "watson_brake_denominator": "full occupation span per site",
       "ratio_range": [
-        8.816120906801007,
-        38.80266075388026
+        3.9357682619647356,
+        83.84146341463415
       ]
     }
   },
   "like_for_like_ratio_range": [
-    33.33333333333333,
-    84.84848484848484
+    5.89622641509434,
+    183.33333333333331
   ],
   "full_ratio_range": [
-    6.297229219143577,
-    84.84848484848484
+    3.9357682619647356,
+    183.33333333333331
   ],
+  "poverty_point_construction_window": {
+    "low": 75,
+    "mid": 108,
+    "high": 265,
+    "source": "Low: 3300-3225 cal BP, the published estimate (Spivey et al. 2015, cited in Kidder and Grooms 2024:113); not a lower limit set by the dates. Mid: midpoint of the Model 5 Start boundary (3400-3200 cal BP, 95.4% hpd; Kidder and Grooms 2024:109) to the midpoint of the site occupation End boundary (3250-3135 cal BP, 95.4% hpd; Kidder and Grooms 2024:106, Table 2). High: older limit of the first to younger limit of the second. Model 5 dates material beneath the earthworks; no construction surface is dated, so the window is not modeled."
+  },
+  "superseded_2026_11_19": {
+    "like_for_like_ratio_range_with_75_year_window": [
+      33.3,
+      84.8
+    ],
+    "note": "Before 2026-11-19 the Poverty Point window was fixed at 75 years and attributed to Bayesian modeling by Kidder and Grooms 2024, which gave a like-for-like range of 33x to 85x."
+  },
   "published_headline": {
     "ratio_range": [
       47,

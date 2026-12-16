@@ -5,12 +5,12 @@ Agent-based model of aggregation-based signaling (group-level index signaling vi
 ## Authors
 
 - Carl P. Lipo (Binghamton University, ORCID 0000-0003-4391-3590) — corresponding author
+- Beau DiNapoli (Binghamton University, ORCID 0000-0003-2180-2195)
 - Diana M. Greenlee (Station Archaeologist, Poverty Point World Heritage Site, University of Louisiana at Monroe)
-- Robert J. DiNapoli (Binghamton University, ORCID 0000-0003-2180-2195)
 
 ## The Puzzle
 
-Poverty Point encompasses approximately 140 hectares of constructed landscape, including six concentric C-shaped ridges, 36 timber post circles, and Mound A (22 m high, 238,500 cubic meters of fill built in fewer than 90 days). Total earthwork volume is estimated at 750,000 to 1,000,000 cubic meters. Bayesian modeling of 157 radiocarbon dates places the occupation at 164-397 years (3535-3135 cal BP), with active earthwork construction compressed to roughly 75 years (ca. 3300-3225 cal BP). The site also served as a focal point for long-distance exchange networks spanning 1,600+ km (copper, galena, steatite, novaculite). Standard models of hunter-gatherer behavior predict mobility and minimal investment in fixed infrastructure, making this combination of massive collective construction and extensive individual exotic goods acquisition paradoxical.
+Poverty Point's earthwork complex covers approximately 200 hectares, including six concentric C-shaped ridges, 36 timber post circles, and Mound A (22 m high, 238,500 cubic meters of fill built in fewer than 90 days). Total earthwork volume is estimated at 750,000 to 1,000,000 cubic meters. Bayesian modeling of 157 radiocarbon dates places the occupation at 164-397 years (3535-3135 cal BP), with active earthwork construction compressed to roughly 75 years (ca. 3300-3225 cal BP). The site also served as a focal point for long-distance exchange networks spanning 1,600+ km (copper, galena, steatite, novaculite). Standard models of hunter-gatherer behavior predict mobility and minimal investment in fixed infrastructure, making this combination of massive collective construction and extensive individual exotic goods acquisition paradoxical.
 
 ## The Hypothesis
 
@@ -21,28 +21,29 @@ Poverty Point represents an **adaptive signaling system** operating through seas
 3. **Monument construction** functions as a group-level *index* signal of collective cooperative-labor mobilization (the signal is hard to fake because the underlying labor is required to produce it)
 4. **Exotic goods** function as band-level *index* signals of long-distance network access (a galena nodule from Potosi cannot be produced by a band that has not directly or indirectly accessed Potosi material)
 5. Both signal types solve free-rider, partner-identification, and commitment problems without requiring aggrandizers, religious motivation, or incipient complexity
-6. **Multi-drainage shortfall buffering** is the framework's distinctive prediction: aggregation concentrates at sites where multiple resource zones, drawing on independent shortfall drivers, deliver productivity during the periods when surrounding areas are in shortfall. Poverty Point's confluence position integrates four canoe-accessible drainages (Bayou Maçon, Mississippi, Tensas, Yazoo) with non-synchronized hydrographs, the strongest shortfall buffering of any LMV mound-building site
+6. **Multi-drainage shortfall buffering** is the ecological condition the framework relies on: a gathering place pays best where resource zones with different shortfall drivers are within reach. Modern gauges show three flow regimes among the four drainages near Poverty Point (Bayou Maçon with the Tensas, the Mississippi, the Yazoo). They are low together more often than independence predicts, so the gauges do not by themselves show buffering
 
 The framework treats convergence dynamics (Grooms et al. 2023; Kidder and Grooms 2024) as the contingent historical fact that supplied attained aggregation size at Poverty Point: multiple groups with independent histories converged on the type-site over a compressed window. Jaketown developed Poverty Point cultural traits 400+ years before the type-site, and exchange networks were distributed rather than radiating from a single center (Ward et al. 2022).
 
 ## Key Results
 
-The framework delivers three classes of empirical evaluation: independent tests with stated bounds, calibration anchors, and consistency demonstrations conditional on inputs the framework does not derive. The §6 status table and the §7.4 audit in the manuscript catalog each evaluation explicitly. Headline findings:
+Values are from the runs of 2026-12-15 (partner scarcity in the band decision and in realized fitness, published source distances, $C_{exotic} = 0.048$). `results/analysis/canonical_results_manifest.json` holds the machine-checked copies.
 
-- **Maintenance threshold and its simulation test (§2.4, §4.1)**: the two canonical fitness functions cross once, at $\sigma^* = 0.487$ at PP-scenario parameters ($\varepsilon = 0.35$, $n_{agg} = 25$; $0.678$ with no ecotone advantage, $0.442$ at the rubric value $\varepsilon = 0.49$). The agent-based sweep crosses parity at realized regional $\sigma = 0.474$ under the signal-conditional partner rule, against the analytical $0.487$, with the two layers evaluated at the same 100 km travel distance. The §4.2 phase-space boundary tracks the analytical $\sigma^*(\varepsilon)$ line across the joint $(\sigma, \varepsilon)$ plane, sitting below it by 0.008 to 0.024.
-- **Mean-field bistability not reproduced (§2.5, §4.1)**: the general framework's mean-field treatment predicts a bistable band from $0.487$ to $0.653$ on the regional axis. Final adoption in the simulation is graded in $\sigma$ and independent of the starting fraction at every value tested (one of which lies inside the band), so the band is reported as an open prediction of the mean-field description rather than a result.
-- **Signaling-vs-cooperation ablation (§4.3)**: the random-partner control crosses at $0.493$, a shift of $+0.019$ on the regional axis (about 4% of the threshold). The factorial channel ablation puts the main effects on strategy dominance at $+0.76$ for ecotone buffering, $+0.16$ for war avoidance, $+0.13$ for network buffering, and $-0.14$ for monument stock. The framework's discriminating empirical content lies on the spatial-flow dimension (§6.1), not the threshold-location dimension.
-- **Person-weighted Price decomposition (§2.1, §S5.5)**: realized selection on the persons in aggregating bands is positive at and above the threshold (about $+0.0005$ per year, a cumulative displacement near $+0.05$ over 150 years) and indistinguishable from zero below it. It is two orders of magnitude smaller than the expected-fitness contrast the bands choose on, so the equilibrium is held mainly by the payoff-biased strategy-choice rule with realized differential reproduction adding a small push in the same direction.
-- **Paleoclimate threshold proximity (§6.2, necessity condition met on the balance of the propagated probability)**: the proxy-derived regional $\sigma_{LMV} \approx 0.64$ (95% CI 0.41-0.94) exceeds $\sigma^*$ with propagated probability $0.848$, $0.689$, and $0.764$ under the rubric, flat, and GIS-mixture ecotone priors; joint propagation over the five $\sigma^*$-defining parameters gives $0.846$. Every gap interval crosses zero. The calculation is forward uncertainty propagation, not Bayesian updating.
-- **Type-site calibration (anchor, not test; §6.1)**: the PP-scenario run accumulates $4{,}199 \pm 179$ investment units over eight 200-year replicates, giving a scaling factor of $178.6$ m³ per unit against the 750,000 m³ target.
-- **Exotic distance decay (fails; §6.1)**: the uniform-acquisition decay curve returns Spearman $\rho = -0.40$ and log-space $R^2 = -1.27$ against the five published counts. The model underproduces all three distant materials (copper 54 against 155 recovered, galena 353 against 740, steatite 240 against 2,221 fragments) and overproduces both near ones (novaculite 3,664 against 101, crystal quartz 1,828 against 395); no material's replicate interval contains its count. Reported as the clearest negative result.
-- **Hub concentration of durable exotics (§6.1, §7.2)**: the framework's discriminating claim, argued from its receiver structure rather than derived from its equations (the simulation carries no deposition state). The record matches: 95.7% of regional steatite and 97% of regional galena sit at the type-site, with hinterland quantities one to two orders of magnitude smaller.
-- **Watson Brake (§6.3, fit rather than prediction)**: the equilibrium stock is proportional to attendance, so predicted volume scales as $n_{agg}^{\alpha+1}$ and additive labor (Erasmus's 2.6 m³ per person-day) is $\alpha = 0$, which overpredicts the 37,546 m³ LiDAR volume 6.4-fold; $\alpha = 1$ still overpredicts twofold. The exponent fitted on the four sites with verified volumes, $\alpha = 1.5$, brings Watson Brake to a ratio of $1.16$ while missing Jaketown by 2.5 and Lower Jackson by 5. Watson Brake is inside the fitted set, so this is calibration, not a passed test.
-- **Construction tempo (§6.8)**: at Poverty Point 83% of labor over the 75-year active window is renewal of a near-saturated stock (cumulative maintenance-to-new ratio 5.01), against 3.06 for an episodic Watson Brake history. The event-density contrast runs 33 to 85 times on like-for-like construction windows and 6 to 85 times across every pairing of denominators, so its direction is supported and an order-of-magnitude claim holds only on the narrow denominators.
-- **Cross-LMV screening (§6.4, sample-selection-bounded)**: all nine interior monument-building sites fall in the high-$\varepsilon$ band ($0.40$ to $0.49$) and the coastal Pearl River pair sits at the band's lower edge, so the screen discriminates weakly. The qualitative rubric does not track either GIS index (Saucier-geomorphic $\rho = 0.28$, EPA Level IV $\rho = 0.07$), and against the ordinal monument classes it correlates at $\rho = +0.62$ ($p = 0.043$) with a multiplicity caveat.
-- **Multi-drainage shortfall buffering (§6.5, descriptive)**: modern USGS gauge data identify three substantively independent shortfall regimes at Poverty Point's confluence (Macon Ridge: Bayou Maçon + Tensas at $r = 0.90$ functioning as one; Mississippi mainstem; Yazoo Basin), the strongest multi-regime buffering among LMV mound-building sites. The temporal phenology hierarchy (§6.7, Figure 15) converges on the same conclusion. Modern-as-proxy concession explicit.
-- **Cross-site magnitude (§6.6, withdrawn)**: the framework does not predict monument magnitude, which depends on attained crowd size; the crowd sizes earlier drafts used are unsourced and are withdrawn as inputs, and the cross-site magnitude correlation with them.
-- **The visitor-band outflow asymmetry test (§7.4(f))** is identified as the genuinely signaling-discriminating empirical work the framework calls for; not performed in this article.
+- **Maintenance threshold (§2.4)**: the two fitness functions cross once, at regional $\sigma^* = 0.488$ for $\varepsilon = 0.35$, 25 attending bands, and full attendance ($0.679$ with no ecotone advantage, $0.443$ at $\varepsilon = 0.49$).
+- **Simulated even split (§4.1)**: half the bands gather at regional $\sigma = 0.545$. The equations at half attendance give $0.560$, and the memory adjustment lowers the simulated value. With partner scarcity removed, the split falls at $0.477$. Scarcity in the decision alone gives $0.534$, and in realized fitness alone $0.490$ (§S7.1). Because bands choose with the same fitness functions, this checks the implementation and does not test the theory.
+- **Dependence on the starting state (§2.5, §4.1, §S5.6)**: the mean-field treatment predicts an interval of history dependence from $0.488$ to $0.654$. The simulation does not show it at the calibrated choice randomness. It appears at $\sigma = 0.55$ when bands almost always choose the better-paying strategy.
+- **Signal-based versus random partner choice (§4.3)**: the even split is $0.545$ against $0.566$, a difference of $0.021$ with a 95% bootstrap interval of $[0.020, 0.023]$. The control changes three rules at once, so the shift is not attributable to partner choice alone.
+- **Factorial channel ablation (§S5.4)**: main effects on strategy dominance are $+0.83$ for ecotone buffering, $+0.09$ for war avoidance, $+0.05$ for network buffering, and $-0.26$ for monument stock including its labor cost.
+- **Price decomposition (§S5.5)**: realized selection on persons in aggregating bands is positive at and above the threshold (cumulative displacement of about $+0.10$ over 150 years) and indistinguishable from zero below it. Most change comes from bands switching strategy.
+- **Uncertainty against the threshold (§6.2)**: the scenario value $\sigma_{LMV} \approx 0.64$ (assumed range 0.41 to 0.93) exceeds $\sigma^*$ with propagated probability $0.846$, $0.686$, and $0.762$ under the rubric, flat, and GIS-mixture ecotone priors, and exceeds the simulated even split with $0.743$, $0.530$, and $0.624$. Every gap interval includes zero. This is forward uncertainty propagation, not Bayesian updating.
+- **Volume calibration (§6.1)**: the Poverty Point scenario accumulates $3{,}928 \pm 137$ investment units over eight 200-year replicates, which gives $190.9$ m³ per unit against the 750,000 m³ anchor. This is a fit, not a test.
+- **Exotic goods (§6.1, §S14)**: the comparison of simulated with published counts is withdrawn, because the published counts are in mixed units and depend on unrecorded collection effort. The exotic-goods part of the model is untested.
+- **Hub concentration (§6.1)**: published counts place 95.7% of regional steatite and 97% of regional galena at the type site. They are not normalized for excavation effort, and other accounts expect the same pattern.
+- **Watson Brake (§6.3)**: the volume is not predicted. Additive labor overpredicts the 37,546 m³ LiDAR volume 6.4-fold. Two extensions can reach it on fitted or assumed inputs.
+- **Construction tempo (§6.8)**: counts of construction events per year are 4 to 183 times higher at Poverty Point than at Watson Brake. The model sets labor and not event counts, so the contrast is descriptive.
+- **Decline (§7.3, §S24)**: in simulated declines, building and exotic acquisition both fall with attendance, and neither consistently ends first.
+- **Cross-site screening and location (§6.4, §6.6, §6.9)**: all eleven sites meet the condition on site geography, so the screen does not discriminate. The static rubric correlates with ordinal monument class at Spearman $\rho = 0.59$ ($p = 0.075$, ten sites). River connectivity does not distinguish the Poverty Point location.
+- **What remains to be done (§7.4, Table 4)**: no prediction yet separates the framework from the cultural-historical accounts. Table 4 lists the data to generate and the results that would count against it.
 
 ## Manuscript
 
@@ -53,12 +54,12 @@ The primary submission targets **Journal of Archaeological Method and Theory** (
 | **Main text** | `docs/jamt/Manuscript.{md,docx}` |
 | **Supplemental** | `docs/jamt/Supplemental.{md,docx}` |
 | **Reference template** (pandoc styling) | `docs/jamt/reference_template.docx` |
-| **Outline** | `docs/jamt/Merged_JAMT_Outline.md` |
-| **Peer-review report** | `docs/jamt/peer_review_report.md` |
-| **Source-check report** | `docs/jamt/source_check_report.md` |
+| **Outline** | `docs/jamt/Merged_JAMT_Outline.md` (working repository only, not in the public copy) |
+| **Peer-review report** | `docs/jamt/peer_review_report.md` (working repository only, not in the public copy) |
+| **Source-check report** | `docs/jamt/source_check_report.md` (working repository only, not in the public copy) |
 | **Change log** | `CHANGELOG.md` |
 
-The manuscript opens with Poverty Point as the canonical case, develops the multilevel-selection threshold framework, formalizes it in an ABM (motivated by Lewontin's 1974 distinction between dynamic and empirical sufficiency), validates the analytical predictions against agent-based simulation in §4 (phase transition, phase-space structure, signaling-vs-cooperation ablation, sensitivity), and evaluates the framework against the LMV record in §6 (eight evaluations catalogued in the §6 status table as calibration anchors, independent tests with stated bounds, or consistency demonstrations). Engages explicitly with cultural-historical accounts (Sanger 2023/2024 institutional flexibility; Kidder and Grooms 2025 revitalization; Sassaman 2005 structure-event-process; Carballo 2013 collective-action institutions; Peacock and Rafferty 2013 bet-hedging) and with the methodological challenge of evaluating mechanistic models against records assembled under culture-historical paradigms (Perreault 2019).
+The manuscript opens with Poverty Point as the canonical case, develops the multilevel-selection threshold framework, formalizes it in an ABM (motivated by Lewontin's 1974 distinction between dynamic and empirical sufficiency), checks the analytical threshold against agent-based simulation in §4 (phase transition, phase-space structure, signaling-vs-cooperation ablation, sensitivity), and evaluates the framework against the LMV record in §6 (twelve evaluations, with the status of each tabulated in §S7.0). Engages explicitly with cultural-historical accounts (Sanger 2023/2024 institutional flexibility; Kidder and Grooms 2025 revitalization; Sassaman 2005 structure-event-process; Carballo 2013 collective-action institutions; Peacock and Rafferty 2013 bet-hedging) and with the methodological challenge of evaluating mechanistic models against records assembled under culture-historical paradigms (Perreault 2019).
 
 Supplemental structure:
 
@@ -74,10 +75,17 @@ Supplemental structure:
 - **§S15** Modern hydrograph data: empirical test of multi-drainage independence
 - **§S16** Seasonal resource phenology
 - **§S17** Six numbered model components used in §6 (regime switching, per-event labor scaling, regional band allocation, water-route catchment, per-site $n_{agg}$ scale ratios, seasonally resolved aggregation timing) plus a consolidated list of priority follow-up work
+- **§S18** Extended technical text for main §2.4 and §4
+- **§S19** River connectivity of the Poverty Point location
+- **§S20** Full-length version of main-text sections 1 to 8
+- **§S21** Macon Ridge locality tests
+- **§S22** Poverty Point tree-ring chronology and the regional drought record
+- **§S23** Labor required for Mound A
+- **§S24** Simulated decline of building and exotic acquisition
 
 ### Predecessor manuscripts (archival)
 
-Older drafts are preserved in `docs/_archive/` for version history but are not part of the active build. See `docs/_archive/README.md` for what each contains and how to rebuild any archived draft if needed:
+Older drafts are preserved in `docs/_archive/` of the authors' working repository, which is not part of the public copy. They are kept for version history but are not part of the active build. See `docs/_archive/README.md` for what each contains and how to rebuild any archived draft if needed:
 
 - `docs/_archive/manuscript_AA/` — single-file *American Antiquity*–format draft
 - `docs/_archive/manuscript_v2.0/` — split *JAS v2* draft (separate main and supplemental)
@@ -99,7 +107,7 @@ poverty-point-signaling/
 │   ├── environmental_scenarios.py  # Scenario definitions
 │   └── parameters.py               # Model parameters
 ├── scripts/
-│   ├── figure_generation/          # Active scripts producing Figures 1-15 + S01-S11
+│   ├── figure_generation/          # Active scripts producing Figures 1-16 + S01-S12
 │   │   ├── README.md               # Figure-to-script mapping; "active vs archive" convention
 │   │   └── _archive/               # Legacy figure scripts from earlier drafts (16 scripts)
 │   ├── analysis/                   # GIS ε, sigma comparison, sensitivity, partial correlations
@@ -249,7 +257,7 @@ Build the active JAMT manuscript and supplemental Word documents:
 make manuscript
 ```
 
-Build an archived draft (e.g., AA single-file):
+Build an archived draft (e.g., AA single-file; working repository only):
 ```bash
 pandoc docs/_archive/manuscript_AA/Poverty_Point_AA.md \
     -o docs/_archive/manuscript_AA/Poverty_Point_AA.docx \

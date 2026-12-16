@@ -59,8 +59,10 @@ SITES = [
     ('Cedarland', '22HA506', -89.580423, 30.218646),  # Hancock County, MS; adjacent to Claiborne
 ]
 
-# Foraging buffer radius (km). 25 km is a typical ethnographic
-# day-trip radius for mobile foragers (Kelly 2013).
+# Foraging buffer radius (km). A modeling choice. Kelly (2013:97) gives
+# 20-30 km as the maximum comfortable daily ROUND trip, a one-way distance
+# of 10-15 km, so 25 km is about twice a day-trip radius. Sensitivity at
+# 10 and 15 km: gis_buffer_sensitivity.py.
 BUFFER_KM = 25.0
 
 

@@ -48,7 +48,7 @@
         "source": "Computed from zone_weights via the \u00a7S6 rubric (H/Hmax x 0.5); matches Manuscript.md Table 2 column epsilon"
       },
       "sigma_star_table2": {
-        "value": 0.39,
+        "value": 0.44,
         "source": "Manuscript.md Table 2 column \"Predicted sigma*\" (regional axis, n_agg = 25)"
       },
       "monument_class": {
@@ -128,7 +128,7 @@
         "source": "Computed from zone_weights via the \u00a7S6 rubric (H/Hmax x 0.5); matches Manuscript.md Table 2 column epsilon"
       },
       "sigma_star_table2": {
-        "value": 0.39,
+        "value": 0.45,
         "source": "Manuscript.md Table 2 column \"Predicted sigma*\" (regional axis, n_agg = 25)"
       },
       "monument_class": {
@@ -208,7 +208,7 @@
         "source": "Computed from zone_weights via the \u00a7S6 rubric (H/Hmax x 0.5); matches Manuscript.md Table 2 column epsilon"
       },
       "sigma_star_table2": {
-        "value": 0.41,
+        "value": 0.46,
         "source": "Manuscript.md Table 2 column \"Predicted sigma*\" (regional axis, n_agg = 25)"
       },
       "monument_class": {
@@ -288,7 +288,7 @@
         "source": "Computed from zone_weights via the \u00a7S6 rubric (H/Hmax x 0.5); matches Manuscript.md Table 2 column epsilon"
       },
       "sigma_star_table2": {
-        "value": 0.41,
+        "value": 0.46,
         "source": "Manuscript.md Table 2 column \"Predicted sigma*\" (regional axis, n_agg = 25)"
       },
       "monument_class": {
@@ -368,13 +368,13 @@
         "source": "Computed from zone_weights via the \u00a7S6 rubric (H/Hmax x 0.5); matches Manuscript.md Table 2 column epsilon"
       },
       "sigma_star_table2": {
-        "value": 0.41,
+        "value": 0.46,
         "source": "Manuscript.md Table 2 column \"Predicted sigma*\" (regional axis, n_agg = 25)"
       },
       "monument_class": {
         "class": "mid",
         "ordinal": 2,
-        "table2_text": "mid (Middle Archaic; ~1.2x WB)",
+        "table2_text": "mid; six mounds, volume unverified",
         "source": "Manuscript.md Table 2 column \"Observed monuments\"; ordinal mapping from the Table 2 caption (very large = 3, mid = 2, small = 1, minimal = 0)"
       },
       "phenology_access": {
@@ -448,14 +448,14 @@
         "source": "Computed from zone_weights via the \u00a7S6 rubric (H/Hmax x 0.5); matches Manuscript.md Table 2 column epsilon"
       },
       "sigma_star_table2": {
-        "value": 0.41,
+        "value": 0.46,
         "source": "Manuscript.md Table 2 column \"Predicted sigma*\" (regional axis, n_agg = 25)"
       },
       "monument_class": {
-        "class": "mid",
-        "ordinal": 2,
-        "table2_text": "mid",
-        "source": "Manuscript.md Table 2 column \"Observed monuments\"; ordinal mapping from the Table 2 caption (very large = 3, mid = 2, small = 1, minimal = 0)"
+        "class": "unknown",
+        "ordinal": null,
+        "table2_text": "unknown",
+        "source": "No mound at Insley is dated to the Poverty Point period. Griffing 1990:220-221 did not find the supposed half circle of mounds and judged the two large standing mounds Coles Creek in form. Coded 2 (mid) until 2026-12-15 (Codex audit 2026-12-15, F5)."
       },
       "phenology_access": {
         "order": [
@@ -528,7 +528,7 @@
         "source": "Computed from zone_weights via the \u00a7S6 rubric (H/Hmax x 0.5); matches Manuscript.md Table 2 column epsilon"
       },
       "sigma_star_table2": {
-        "value": 0.41,
+        "value": 0.46,
         "source": "Manuscript.md Table 2 column \"Predicted sigma*\" (regional axis, n_agg = 25)"
       },
       "monument_class": {
@@ -608,7 +608,7 @@
         "source": "Computed from zone_weights via the \u00a7S6 rubric (H/Hmax x 0.5); matches Manuscript.md Table 2 column epsilon"
       },
       "sigma_star_table2": {
-        "value": 0.41,
+        "value": 0.46,
         "source": "Manuscript.md Table 2 column \"Predicted sigma*\" (regional axis, n_agg = 25)"
       },
       "monument_class": {
@@ -688,7 +688,7 @@
         "source": "Computed from zone_weights via the \u00a7S6 rubric (H/Hmax x 0.5); matches Manuscript.md Table 2 column epsilon"
       },
       "sigma_star_table2": {
-        "value": 0.42,
+        "value": 0.47,
         "source": "Manuscript.md Table 2 column \"Predicted sigma*\" (regional axis, n_agg = 25)"
       },
       "monument_class": {
@@ -768,7 +768,7 @@
         "source": "Computed from zone_weights via the \u00a7S6 rubric (H/Hmax x 0.5); matches Manuscript.md Table 2 column epsilon"
       },
       "sigma_star_table2": {
-        "value": 0.42,
+        "value": 0.47,
         "source": "Manuscript.md Table 2 column \"Predicted sigma*\" (regional axis, n_agg = 25)"
       },
       "monument_class": {
@@ -848,7 +848,7 @@
         "source": "Computed from zone_weights via the \u00a7S6 rubric (H/Hmax x 0.5); matches Manuscript.md Table 2 column epsilon"
       },
       "sigma_star_table2": {
-        "value": 0.42,
+        "value": 0.47,
         "source": "Manuscript.md Table 2 column \"Predicted sigma*\" (regional axis, n_agg = 25)"
       },
       "monument_class": {

@@ -104,8 +104,24 @@ def epsilon_water_route(names: list[str] | None = None) -> list[float]:
     return [recorded[name] for name in (names or site_order())]
 
 
-def ordinal_scale(names: list[str] | None = None) -> list[int]:
-    """Table 2's published monument classes as ordinal codes (A8)."""
+def spearman_known(x, outcome):
+    """Spearman correlation over the sites whose outcome is known.
+
+    A monument class of None means that no evidence establishes the site's
+    monument outcome for its period. Such a site is dropped, not coded.
+    """
+    from scipy.stats import spearmanr
+    pairs = [(a, b) for a, b in zip(x, outcome) if b is not None]
+    return spearmanr([a for a, _ in pairs], [b for _, b in pairs])
+
+
+def n_known(outcome) -> int:
+    """Number of sites with a known outcome."""
+    return sum(b is not None for b in outcome)
+
+
+def ordinal_scale(names: list[str] | None = None) -> list[int | None]:
+    """Table 2's monument classes as ordinal codes (A8); None where unknown."""
     return list(_column(lambda s: s["monument_class"]["ordinal"], names))
 
 
@@ -237,5 +253,5 @@ if __name__ == "__main__":
                    epsilon_water_route(), ordinal_scale(), n_agg(),
                    observed_volume_m3()):
         print(f"{row[0]:22s} {row[1]:7.2f} {row[2]:7.3f} {row[3]:7.4f} "
-              f"{row[4]:4d} {row[5]:6d} {row[6]:9,.0f}")
+              f"{str(row[4]):>4s} {row[5]:6d} {row[6] if row[6] is None else round(row[6])!s:>9}")
     print(f"\nRead from {SITE_INPUTS_PATH}")

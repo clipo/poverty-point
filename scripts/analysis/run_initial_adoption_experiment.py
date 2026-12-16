@@ -79,7 +79,8 @@ N_AGG = 25
 # analytical sigma* and the ABM crossover as they stood when this grid
 # was designed, 0.434 and 0.473, which the
 # original three targets straddled without sampling.
-SIGMA_REGIONAL_TARGETS = [0.45, 0.47, 0.49, 0.50, 0.55]
+# 0.60 and 0.64 added 2026-12-15 so that the scenario value is tested.
+SIGMA_REGIONAL_TARGETS = [0.45, 0.47, 0.49, 0.50, 0.55, 0.60, 0.64]
 PHI0_GRID = [0.1, 0.3, 0.5, 0.7, 0.9]
 N_REPLICATES = 5
 DURATION = 200
@@ -187,7 +188,13 @@ def main():
             "mean_sigma_regional": _empty_cell_dict(),
         }
     # Backward-compatible init for a resumed run from an older partial file.
-    for key in ("final_strategy_dominance", "final_adoption_fraction", "mean_sigma_regional"):
+    results["initial_state"] = (
+        "primed: initial aggregators registered as the previous year's "
+        "attendees and site stock set to its steady state for that "
+        "attendance (IntegratedSimulation.prime_initial_attendance); ties "
+        "start empty; seed shared across phi0")
+    for key in ("final_strategy_dominance", "final_adoption_fraction", "mean_sigma_regional",
+                "primed_attendance", "first_year_attendance", "attendance_first_20_years"):
         results.setdefault(key, _empty_cell_dict())
         for s in sigma_targets:
             results[key].setdefault(str(s), {})
@@ -212,7 +219,16 @@ def main():
             already = len(results["final_strategy_dominance"][str(sigma_target)][str(phi0)])
             for rep in range(already, n_replicates):
                 sim_count += 1
-                seed = 42 + rep + int(round(sigma_target * 1000)) + int(round(phi0 * 100000))
+                # The seed does not depend on phi0 (common random numbers):
+                # within a sigma cell and replicate, runs at different
+                # starting fractions share one random stream, so a
+                # difference between them is an effect of the starting
+                # state and not of the draw. Until 2026-11-17 the seed
+                # included phi0 and the starting state was not primed, so
+                # the starting fraction changed labels only and every
+                # difference across phi0 was a seed difference (Codex audit
+                # 2026-11-16, finding F10).
+                seed = 42 + rep + int(round(sigma_target * 1000))
                 t1 = time.time()
                 try:
                     sp = ShortfallParams(mean_interval=T, magnitude_mean=MAG, magnitude_std=0.15)
@@ -227,10 +243,15 @@ def main():
                     assert abs(sim.aggregation_site.ecotone_advantage - EPS) < 1e-12, (
                         f"site epsilon {sim.aggregation_site.ecotone_advantage} != EPS {EPS}"
                     )
+                    primed_n = sim.prime_initial_attendance()
                     results["epsilon_applied"] = float(sim.epsilon_applied)
                     results["mean_travel_distance_km"] = float(
                         sim.mean_travel_distance_km)
                     res = sim.run(verbose=False)
+                    att = [int(y.aggregation_size) for y in res.yearly_states]
+                    results["primed_attendance"][str(sigma_target)][str(phi0)].append(int(primed_n))
+                    results["first_year_attendance"][str(sigma_target)][str(phi0)].append(att[0])
+                    results["attendance_first_20_years"][str(sigma_target)][str(phi0)].append(att[:20])
                     dom = float(res.final_strategy_dominance)
                     adoption = (dom + 1.0) / 2.0
                     results["final_strategy_dominance"][str(sigma_target)][str(phi0)].append(dom)

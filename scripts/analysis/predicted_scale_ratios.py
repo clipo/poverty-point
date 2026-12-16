@@ -151,10 +151,10 @@ def main():
         obs_str = 'UNVERIF' if obs is None else f'{obs:,.0f}'
         print(f'{r["name"]:22s} {r["n_agg"]:6d} {r["eps_static"]:7.3f} '
               f'{r["M_g_static"]:7.2f} {r["predicted_volume_static_m3"]:12,.0f} '
-              f'{obs_str:>8s} {log_str:>10s} {r["observed_scale_ordinal"]:6d}')
+              f'{obs_str:>8s} {log_str:>10s} {str(r["observed_scale_ordinal"]):>6s}')
 
-    # The ordinal correlation runs over all eleven sites: Table 2 publishes a
-    # monument class for every one of them. The volume correlation runs over
+    # The ordinal correlation runs over the ten sites with a known
+    # monument class (Insley's is unknown). The volume correlation runs over
     # the six with a volume under ruling R5. The five UNVERIFIED sites are
     # dropped and named rather than zero-filled, which would have asserted an
     # absence of earthwork that nobody has observed.
@@ -168,16 +168,16 @@ def main():
     v_pred_phen = [r['predicted_volume_phen_m3'] for r in vol_rows]
     v_obs = [r['observed_volume_m3'] for r in vol_rows]
 
-    rho_pv_os, p_pv_os = spearmanr(pred_static, obs_scale)
-    rho_pp_os, p_pp_os = spearmanr(pred_phen, obs_scale)
+    rho_pv_os, p_pv_os = si.spearman_known(pred_static, obs_scale)
+    rho_pp_os, p_pp_os = si.spearman_known(pred_phen, obs_scale)
     rho_pv_ov, p_pv_ov = spearmanr(v_pred_static, v_obs)
     rho_pp_ov, p_pp_ov = spearmanr(v_pred_phen, v_obs)
 
     print()
     print('Spearman correlations:')
-    print(f'  Pred static volume    vs observed ordinal scale (n = {len(rows)}): '
+    print(f'  Pred static volume    vs observed ordinal scale (n = {si.n_known(obs_scale)}): '
           f'rho = {rho_pv_os:+.3f}, p = {p_pv_os:.3f}')
-    print(f'  Pred phenology volume vs observed ordinal scale (n = {len(rows)}): '
+    print(f'  Pred phenology volume vs observed ordinal scale (n = {si.n_known(obs_scale)}): '
           f'rho = {rho_pp_os:+.3f}, p = {p_pp_os:.3f}')
     print(f'  Pred static volume    vs observed m3 (n = {len(vol_rows)}): '
           f'rho = {rho_pv_ov:+.3f}, p = {p_pv_ov:.3f}')
@@ -214,9 +214,9 @@ def main():
             },
             'spearman': {
                 'pred_static_vs_ordinal': {
-                    'rho': float(rho_pv_os), 'p': float(p_pv_os), 'n': len(rows)},
+                    'rho': float(rho_pv_os), 'p': float(p_pv_os), 'n': si.n_known(obs_scale)},
                 'pred_phen_vs_ordinal': {
-                    'rho': float(rho_pp_os), 'p': float(p_pp_os), 'n': len(rows)},
+                    'rho': float(rho_pp_os), 'p': float(p_pp_os), 'n': si.n_known(obs_scale)},
                 'pred_static_vs_volume': {
                     'rho': float(rho_pv_ov), 'p': float(p_pv_ov), 'n': len(vol_rows),
                     'withdrawn': True,

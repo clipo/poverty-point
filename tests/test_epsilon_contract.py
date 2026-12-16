@@ -138,9 +138,9 @@ class TestEpsilonConsistencyAcrossUseSites:
         seen = []
         original = integ.W_aggregator
 
-        def spy(sigma, epsilon, n, p):
+        def spy(sigma, epsilon, n, p, **kw):
             seen.append(epsilon)
-            return original(sigma, epsilon, n, p)
+            return original(sigma, epsilon, n, p, **kw)
 
         monkeypatch.setattr(integ, "W_aggregator", spy)
         sim.run(verbose=False)
@@ -166,9 +166,9 @@ class TestEpsilonConsistencyAcrossUseSites:
         seen = []
         original = integ.W_aggregator
 
-        def spy(sigma, epsilon, n, p):
+        def spy(sigma, epsilon, n, p, **kw):
             seen.append(epsilon)
-            return original(sigma, epsilon, n, p)
+            return original(sigma, epsilon, n, p, **kw)
 
         integ.W_aggregator = spy
         try:

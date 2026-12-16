@@ -129,7 +129,7 @@ def main():
         rho_vol, p_vol = spearmanr(
             [r['predicted_volume_m3'] for r in vol_rows],
             [r['observed_volume_m3'] for r in vol_rows])
-        rho_sc, p_sc = spearmanr(pred, obs_sc)
+        rho_sc, p_sc = si.spearman_known(pred, obs_sc)
 
         if abs(mean_log) < best_meanlog:
             best_meanlog = abs(mean_log)

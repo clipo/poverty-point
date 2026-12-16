@@ -151,44 +151,54 @@ class AggregationParams:
     exotic acquisition spend per attending band-year at the calibrated
     Poverty Point equilibrium, derived in
     scripts/analysis/exotic_cost_anchor.py and recorded with its full
-    derivation in results/analysis/exotic_cost_anchor.json: 344.38 resource
-    units per 200-year run over 7,384.8 attending band-years, from a
+    derivation in results/analysis/exotic_cost_anchor.json, from a
     calibration cache that runs one aggregation phase per simulated year
     (ruling R2, commit b9bc115) with bands a mean 100 km from the site
     (ruling R1).
 
-    That quotient is 0.04667, not the 0.0469 carried here, and the
-    difference is deliberate. The anchor is a fixed point rather than a
-    constant: C_total is charged in parameters.W_aggregator, which the
-    agent-based model calls for its own strategy decision, so C_exotic
-    changes the very runs the anchor is read off. Evaluating that map means
-    regenerating both the calibration cache and the Figure 8 ensemble at a
-    candidate value, and two full evaluations are on record:
+    The anchor is a fixed point rather than a constant: C_total is charged
+    in parameters.W_aggregator, which the agent-based model calls for its
+    own strategy decision, so C_exotic changes the very runs the anchor is
+    read off. Evaluating that map means regenerating both the calibration
+    cache and the Figure 8 ensemble at a candidate value. Under the
+    simulation as corrected on 2026-11-17 (Codex audit findings F1 and F2)
+    three full evaluations were made before the default was set:
 
-        F(0.0485) = 0.046502      re-evaluated 2026-09-10 under the corrected partner-formation code
-        F(0.0469) = 0.046634      partner-cohort batch, 2026-09-10
+        F(0.0485) = 0.046667
+        F(0.0469) = 0.046328
+        F(0.0462) = 0.046539
 
-    a secant slope of about -0.08 and an affine fixed point of about 0.046654.
+    Each is a mean over eight calibration replicates with a standard error
+    near 0.00016, which is the size of the differences among them: the map
+    is flat to within its noise, at about 0.0465. A least-squares line
+    through the three has slope +0.08 and a fixed point of 0.04645. The
+    default was re-anchored from 0.0469 on 2026-11-17 at the author's
+    direction, first to 0.0462 (a two-point secant estimate that the third
+    evaluation did not support) and then to 0.0465, and every simulation
+    and analytical result was regenerated at it by
+    scripts/run_exotic_reanchor_rerun.sh. The evaluation of the map at
+    0.0465 itself, which is the check that the default sits on the fixed
+    point, is recorded in results/analysis/exotic_cost_anchor.json. The
+    fixed point is known to about 0.0002.
 
-    The default stays at 0.0469 because that is what every committed
-    simulation and every analytical threshold was computed at, which is
-    what makes the agent-based crossover and the mean-field threshold
-    comparable. Moving it to the fixed point would put this layer at a
-    value no simulation ran at. The residual of 0.00023 changes nothing
-    reported: sigma* is 0.48681 here against 0.48654 at the fixed point,
-    both 0.487 at three decimals, and the two flip points that carry the
-    conclusions do not move at all.
+    On 2026-12-15 partner scarcity entered the fitness comparison and the
+    source distances were corrected to the published values, which changes
+    both the acquisition costs and attendance, and the default moved to
+    0.048. The values above describe the model before that change. The
+    evaluations of the map that support 0.048 are computed, with their
+    standard errors, from saved replicate records by
+    scripts/analysis/exotic_cost_map.py (results/analysis/exotic_cost_map.json).
 
-    An earlier iterate table, 0.0485 -> 0.046745 -> 0.046962 -> 0.046896,
-    is withdrawn. Its last two passes reran the calibration while holding
-    the Figure 8 attendance denominator fixed, so they iterated a partial
-    map. Re-deriving after any change means iterating the full map, not
-    running the anchor script once.
+    Values under earlier code (0.0469 carried from 2026-09-10; an iterate
+    table 0.0485 -> 0.046745 -> 0.046962 -> 0.046896 that iterated a
+    partial map) are withdrawn. Re-deriving after any change to the
+    simulation means iterating the full map, not running the anchor script
+    once.
     """
     C_travel_per_km: float = 0.0004   # Travel cost per km
     C_opportunity: float = 0.12        # Opportunity cost of aggregation
     C_signal: float = 0.18            # Macroscopic signaling cost (earthwork labor diversion)
-    C_exotic: float = 0.0469          # Exotic-goods acquisition cost; fixed point, see above
+    C_exotic: float = 0.048           # Exotic-goods acquisition cost; fixed point, see above
     f_agg: float = 0.25               # Fraction of year in aggregation
     delta_net: float = 0.40           # Network decay during dispersal
 

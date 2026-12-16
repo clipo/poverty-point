@@ -26,8 +26,9 @@ numbering; the output stem is authoritative and is given where it differs.
 | Figure 13 | `create_figure_12_gis_ecoregions.py` | `figure_13_gis_ecoregions` |
 | Figure 14 | `create_figure_13_multi_drainage.py` | `figure_14_multi_drainage` |
 | Figure 15 | `create_figure_14_seasonal_phenology.py` | writes `figure_14_seasonal_phenology`; the Makefile renames it to `figure_15_seasonal_phenology` |
+| Figure 16 | `create_figure_16_connectivity.py` | reads `results/connectivity/reference_fields.npz` and `connectivity.json` |
 
-**Supplemental figures (S01-S11).** Output stems match the supplemental figure
+**Supplemental figures (S01-S12).** Output stems match the supplemental figure
 numbers; the script names do not. `figures/supplemental/README.md` carries the
 authoritative mapping.
 
@@ -35,7 +36,7 @@ authoritative mapping.
 |---|---|---|
 | Figure S01 | `create_figure_S01_sensitivity_tornado.py` | `figure_S01_sensitivity_tornado` |
 | Figure S02 | `create_figure_S02_joint_mc_diagnostic.py` | `figure_S02_joint_mc_diagnostic` |
-| Figure S03 | (no source script; static asset) | `figure_S03_conceptual_signaling_system` |
+| Figure S03 | `create_figure_S03_conceptual_signaling_system.py` | `figure_S03_conceptual_signaling_system` |
 | Figure S04 | `create_figure_S04_factorial_ablation.py` | `figure_S04_factorial_ablation` |
 | Figure S05 | `create_figure_S03_price_decomposition.py` | `figure_S05_price_decomposition` |
 | Figure S06 | `create_figure_S10_initial_adoption.py` | `figure_S06_initial_adoption` |
@@ -43,6 +44,7 @@ authoritative mapping.
 | Figures S08 + S09 | `create_figures_S06_S07_sigma_sweeps.py` (multi-output) | `figure_S08_sigma_vs_aggregation`, `figure_S09_sigma_vs_cost` |
 | Figure S10 | `create_figure_S08_obligation_network.py` (runs its own 500-year simulation) | `figure_S10_obligation_network` |
 | Figure S11 | `create_figure_S09_exotic_distance_decay.py` | `figure_S11_exotic_distance_decay` |
+| Figure S12 | `create_figure_S12_tree_ring_drought.py` (reads the Stahle et al. 2013 workbook in `pdfs/`, which is not tracked, and `data/raw/noaa_louisiana_division_2/`) | `figure_S12_tree_ring_drought` |
 
 The testable-predictions summary that was Figure S04 in earlier versions of the
 supplement has been withdrawn; its script is in `_archive/` and its render in

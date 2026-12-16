@@ -1,0 +1,235 @@
+{
+  "radii_km": [
+    10.0,
+    15.0,
+    25.0
+  ],
+  "by_radius": {
+    "10": {
+      "Poverty Point": {
+        "n_l4_classes": 3,
+        "H": 1.0181658552874133,
+        "epsilon_gis_l4": 0.3163110075329181
+      },
+      "Lower Jackson": {
+        "n_l4_classes": 3,
+        "H": 1.0244418360742178,
+        "epsilon_gis_l4": 0.3182607505886514
+      },
+      "Watson Brake": {
+        "n_l4_classes": 5,
+        "H": 1.433227902933513,
+        "epsilon_gis_l4": 0.445257282639102
+      },
+      "Caney": {
+        "n_l4_classes": 2,
+        "H": 0.6691794627070482,
+        "epsilon_gis_l4": 0.20789228883486
+      },
+      "Frenchman's Bend": {
+        "n_l4_classes": 4,
+        "H": 1.1247756229064865,
+        "epsilon_gis_l4": 0.3494311940264242
+      },
+      "Insley": {
+        "n_l4_classes": 3,
+        "H": 1.0473573997472316,
+        "epsilon_gis_l4": 0.3253798707162357
+      },
+      "J.W. Copes": {
+        "n_l4_classes": 3,
+        "H": 0.8575217583376618,
+        "epsilon_gis_l4": 0.2664041128000872
+      },
+      "Cowpen Slough": {
+        "n_l4_classes": 3,
+        "H": 0.9233264273246331,
+        "epsilon_gis_l4": 0.28684748264945553
+      },
+      "Jaketown": {
+        "n_l4_classes": 2,
+        "H": 0.5518196420359562,
+        "epsilon_gis_l4": 0.17143241058655964
+      },
+      "Claiborne": {
+        "n_l4_classes": 4,
+        "H": 1.1528028946832323,
+        "epsilon_gis_l4": 0.3581383555640686
+      },
+      "Cedarland": {
+        "n_l4_classes": 4,
+        "H": 1.1814338870368846,
+        "epsilon_gis_l4": 0.36703307344428526
+      }
+    },
+    "15": {
+      "Poverty Point": {
+        "n_l4_classes": 3,
+        "H": 1.0068762509447,
+        "epsilon_gis_l4": 0.3128036947451763
+      },
+      "Lower Jackson": {
+        "n_l4_classes": 3,
+        "H": 1.0152303147378043,
+        "epsilon_gis_l4": 0.3153990305852739
+      },
+      "Watson Brake": {
+        "n_l4_classes": 5,
+        "H": 1.4473049231028137,
+        "epsilon_gis_l4": 0.4496305548419454
+      },
+      "Caney": {
+        "n_l4_classes": 6,
+        "H": 0.8774807016459398,
+        "epsilon_gis_l4": 0.27260470716725116
+      },
+      "Frenchman's Bend": {
+        "n_l4_classes": 5,
+        "H": 1.3089943137238262,
+        "epsilon_gis_l4": 0.4066619481282488
+      },
+      "Insley": {
+        "n_l4_classes": 3,
+        "H": 1.0712225153445778,
+        "epsilon_gis_l4": 0.332793985735203
+      },
+      "J.W. Copes": {
+        "n_l4_classes": 3,
+        "H": 1.0527523056819024,
+        "epsilon_gis_l4": 0.32705589247917266
+      },
+      "Cowpen Slough": {
+        "n_l4_classes": 3,
+        "H": 1.0492155515786092,
+        "epsilon_gis_l4": 0.3259571380395111
+      },
+      "Jaketown": {
+        "n_l4_classes": 2,
+        "H": 0.5605894751351361,
+        "epsilon_gis_l4": 0.17415691242394848
+      },
+      "Claiborne": {
+        "n_l4_classes": 4,
+        "H": 1.2791536184549,
+        "epsilon_gis_l4": 0.397391414907183
+      },
+      "Cedarland": {
+        "n_l4_classes": 4,
+        "H": 1.28557756270505,
+        "epsilon_gis_l4": 0.3993871253973238
+      }
+    },
+    "25": {
+      "Poverty Point": {
+        "n_l4_classes": 4,
+        "H": 1.072444392628062,
+        "epsilon_gis_l4": 0.3331735832561898
+      },
+      "Lower Jackson": {
+        "n_l4_classes": 4,
+        "H": 1.0891219366598515,
+        "epsilon_gis_l4": 0.33835475362099326
+      },
+      "Watson Brake": {
+        "n_l4_classes": 7,
+        "H": 1.7340728368961653,
+        "epsilon_gis_l4": 0.5
+      },
+      "Caney": {
+        "n_l4_classes": 6,
+        "H": 1.6045341827758925,
+        "epsilon_gis_l4": 0.49847657072685975
+      },
+      "Frenchman's Bend": {
+        "n_l4_classes": 6,
+        "H": 1.6620575333290877,
+        "epsilon_gis_l4": 0.5
+      },
+      "Insley": {
+        "n_l4_classes": 3,
+        "H": 1.0678989755519657,
+        "epsilon_gis_l4": 0.33176147004542855
+      },
+      "J.W. Copes": {
+        "n_l4_classes": 3,
+        "H": 1.0915057145800815,
+        "epsilon_gis_l4": 0.33909531587002867
+      },
+      "Cowpen Slough": {
+        "n_l4_classes": 5,
+        "H": 1.2841376682997137,
+        "epsilon_gis_l4": 0.3989397970492676
+      },
+      "Jaketown": {
+        "n_l4_classes": 3,
+        "H": 0.511394875435751,
+        "epsilon_gis_l4": 0.1588737507314966
+      },
+      "Claiborne": {
+        "n_l4_classes": 5,
+        "H": 1.2696948769406335,
+        "epsilon_gis_l4": 0.39445289163729147
+      },
+      "Cedarland": {
+        "n_l4_classes": 5,
+        "H": 1.270670884003812,
+        "epsilon_gis_l4": 0.3947561052796563
+      }
+    }
+  },
+  "rank_agreement": {
+    "10": {
+      "spearman_rho_H_vs_25km": 0.43636363636363645,
+      "poverty_point_rank_by_H": 7,
+      "order_by_H": [
+        "Watson Brake",
+        "Cedarland",
+        "Claiborne",
+        "Frenchman's Bend",
+        "Insley",
+        "Lower Jackson",
+        "Poverty Point",
+        "Cowpen Slough",
+        "J.W. Copes",
+        "Caney",
+        "Jaketown"
+      ]
+    },
+    "15": {
+      "spearman_rho_H_vs_25km": 0.5818181818181819,
+      "poverty_point_rank_by_H": 9,
+      "order_by_H": [
+        "Watson Brake",
+        "Frenchman's Bend",
+        "Cedarland",
+        "Claiborne",
+        "Insley",
+        "J.W. Copes",
+        "Cowpen Slough",
+        "Lower Jackson",
+        "Poverty Point",
+        "Caney",
+        "Jaketown"
+      ]
+    },
+    "25": {
+      "spearman_rho_H_vs_25km": 1.0,
+      "poverty_point_rank_by_H": 9,
+      "order_by_H": [
+        "Watson Brake",
+        "Frenchman's Bend",
+        "Caney",
+        "Cowpen Slough",
+        "Cedarland",
+        "Claiborne",
+        "J.W. Copes",
+        "Lower Jackson",
+        "Poverty Point",
+        "Insley",
+        "Jaketown"
+      ]
+    }
+  },
+  "note": "Descriptive sensitivity check. Spearman rho is a rank summary across eleven sites, not an inferential test. Seven of the eleven site positions are unverified (Table 2).",
+  "radius_source": "Kelly 2013:97, 20-30 km maximum comfortable daily round trip"
+}

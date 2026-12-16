@@ -1,9 +1,58 @@
 {
-  "description": "Maintenance-to-new-construction ratio R(M_g) under signal depreciation. Derived from the geometric recurrence M_g(t+1) = (1-delta)*M_g(t) + I_g. R rises monotonically with M_g and diverges at the steady state M_g* = I_g/delta. PP operated at near-saturation for most of its 75-year active interval; WB operated far from saturation throughout its 700-year episodic interval. The framework therefore predicts PP should show maintenance/renewal-dominated labor and high event density per unit time, while WB should show initial-construction-dominated labor and low event density.",
+  "description": "Maintenance-to-new-construction ratio R(M_g) under signal depreciation. Derived from the geometric recurrence M_g(t+1) = (1-delta)*M_g(t) + I_g. R rises monotonically with M_g and diverges at the steady state M_g* = I_g/delta. PP operated at near-saturation for most of its construction window (75 to 265 years; see PP_construction_window); WB operated far from saturation throughout its 700-year episodic interval. The framework therefore predicts PP should show maintenance/renewal-dominated labor and high event density per unit time, while WB should show initial-construction-dominated labor and low event density.",
+  "PP_construction_window": {
+    "low": 75,
+    "mid": 108,
+    "high": 265,
+    "source": "Low: 3300-3225 cal BP, the published estimate (Spivey et al. 2015, cited in Kidder and Grooms 2024:113); not a lower limit set by the dates. Mid: midpoint of the Model 5 Start boundary (3400-3200 cal BP, 95.4% hpd; Kidder and Grooms 2024:109) to the midpoint of the site occupation End boundary (3250-3135 cal BP, 95.4% hpd; Kidder and Grooms 2024:106, Table 2). High: older limit of the first to younger limit of the second. Model 5 dates material beneath the earthworks; no construction surface is dated, so the window is not modeled."
+  },
+  "PP_window_sensitivity": {
+    "10": {
+      "maintenance_share": 0.2929855677795402,
+      "cumulative_R": 0.41439828443018556,
+      "fraction_of_steady_state_at_T": 0.565611545776368
+    },
+    "25": {
+      "maintenance_share": 0.5621821434011477,
+      "cumulative_R": 1.2840548527837756,
+      "fraction_of_steady_state_at_T": 0.8756357131977054
+    },
+    "50": {
+      "maintenance_share": 0.7538666189579613,
+      "cumulative_R": 3.0628377823697277,
+      "fraction_of_steady_state_at_T": 0.984533524168157
+    },
+    "75": {
+      "maintenance_share": 0.8336539128726957,
+      "cumulative_R": 5.011563104785884,
+      "fraction_of_steady_state_at_T": 0.9980765227638283
+    },
+    "108": {
+      "maintenance_share": 0.8842734685241616,
+      "cumulative_R": 7.641060846179272,
+      "fraction_of_steady_state_at_T": 0.999877231951248
+    },
+    "150": {
+      "maintenance_share": 0.9166669749803904,
+      "cumulative_R": 11.000044397340465,
+      "fraction_of_steady_state_at_T": 0.9999963002353224
+    },
+    "200": {
+      "maintenance_share": 0.9375000035763955,
+      "cumulative_R": 15.000000915557312,
+      "fraction_of_steady_state_at_T": 0.9999999427776795
+    },
+    "265": {
+      "maintenance_share": 0.9528301886911978,
+      "cumulative_R": 20.200000005371905,
+      "fraction_of_steady_state_at_T": 0.9999999997466192
+    }
+  },
   "PP_scenario": {
     "sigma": 0.64,
     "n_bands": 25,
     "active_interval_years": 75,
+    "active_interval_note": "Reference trajectory at the published 75-year estimate; see PP_window_sensitivity for 10 to 265 years.",
     "M_g_steady_state": 196.31707400109624,
     "I_g_per_year": 15.705365920087699,
     "delta": 0.08,
@@ -3261,6 +3310,10 @@
       "PP/75yr vs WB11/700yr": 84.84848484848484,
       "PP/75yr vs WB20/500yr": 33.33333333333333,
       "PP/75yr vs WB20/700yr": 46.666666666666664,
+      "PP/265yr vs WB11/500yr": 17.152658662092627,
+      "PP/265yr vs WB11/700yr": 24.013722126929675,
+      "PP/265yr vs WB20/500yr": 9.433962264150944,
+      "PP/265yr vs WB20/700yr": 13.207547169811322,
       "PP/164yr vs WB11/500yr": 27.71618625277162,
       "PP/164yr vs WB11/700yr": 38.80266075388026,
       "PP/164yr vs WB20/500yr": 15.24390243902439,
@@ -3274,7 +3327,7 @@
       6.297229219143577,
       84.84848484848484
     ],
-    "framework_prediction": "PP/WB event-density ratio should exceed 1: PP operated near saturation, where the recurrence assigns most labor to renewal, and WB far from it. The recurrence fixes an investment amount per year, not a count or size distribution of construction events, so the magnitude of the count contrast is not derived from it and the test is directional. Observed ratio: 33-85x on the like-for-like 75-year window, 6-85x across every pairing of denominators; the lower bound is below an order of magnitude before any recoding uncertainty."
+    "framework_prediction": "PP/WB event-density ratio should exceed 1: PP operated near saturation, where the recurrence assigns most labor to renewal, and WB far from it. The recurrence fixes an investment amount per year, not a count or size distribution of construction events, so the magnitude of the count contrast is not derived from it and the test is directional. Observed ratio: 9-85x comparing construction windows at both sites (Poverty Point 75 to 265 years, Watson Brake 500 to 700 years; computed in event_density.py), 6-85x across every pairing of denominators; the lower bound is below an order of magnitude before any recoding uncertainty."
   },
   "caveats": [
     "R is derived under constant-I_g assumption; PP's active interval may have been compressed with peak labor at the start and gradual tail (Kidder et al. 2021), which the constant-I_g approximation does not capture. The cumulative maintenance/new split is not invariant to the timing of investment: for a fixed labor total, front-loaded input raises the split and back-loaded input lowers it, because older inputs are depreciated for longer.",

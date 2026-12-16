@@ -5,23 +5,26 @@
     "sigma_mean": 0.56,
     "duration": 700
   },
-  "alpha_labor_scaling": 2.0,
+  "alpha_labor_scaling": 0.0,
+  "volume_accounting": "share of construction-regime years x stock-based continuous-equilibrium prediction (S10.1), additive labor",
   "sweep": {
     "sd_0.075_persist_1": {
-      "sigma_star_wb": 0.4734404178547917,
+      "sigma_star_wb": 0.4746321545337103,
       "Mg_wb_eq": 62.821463680350796,
+      "continuous_volume_m3": 240000.0,
+      "alpha_labor_scaling": 0.0,
       "mu_sigma": 0.56,
       "sigma_sd_input": 0.075,
-      "fraction_above_mean": 0.8757714285714284,
-      "fraction_above_sd": 0.011593186747974327,
-      "predicted_volume_m3_mean": 200880.94720000005,
-      "predicted_volume_m3_sd": 2659.1988035033582,
-      "predicted_volume_m3_median": 201195.52000000002,
+      "fraction_above_mean": 0.8725857142857142,
+      "fraction_above_sd": 0.011951760043202097,
+      "predicted_volume_m3_mean": 209420.57142857145,
+      "predicted_volume_m3_sd": 2868.422410368504,
+      "predicted_volume_m3_median": 209485.7142857143,
       "predicted_volume_m3_ci95": [
-        195764.22400000002,
-        205471.744
+        203982.85714285713,
+        214465.7142857143
       ],
-      "transitions_per_century_mean": 21.698571428571427,
+      "transitions_per_century_mean": 22.167142857142856,
       "observed_volume_m3": 37546.0,
       "observed_volume_source": {
         "volume_m3": 37546.0,
@@ -32,28 +35,30 @@
         ],
         "source_file": "data/sites/monument_volumes.json"
       },
-      "overpred_factor_mean": 5.350262270281789,
+      "overpred_factor_mean": 5.577706584684692,
       "overpred_factor_range": [
-        2.6342278475700915,
-        9.05072976796576
+        2.746211170350277,
+        9.435484182409166
       ],
       "observed_inter_stage_gap_year_min": 200
     },
     "sd_0.075_persist_2": {
-      "sigma_star_wb": 0.4734404178547917,
+      "sigma_star_wb": 0.4746321545337103,
       "Mg_wb_eq": 62.821463680350796,
+      "continuous_volume_m3": 240000.0,
+      "alpha_labor_scaling": 0.0,
       "mu_sigma": 0.56,
       "sigma_sd_input": 0.075,
-      "fraction_above_mean": 0.7661,
-      "fraction_above_sd": 0.020700826597262634,
-      "predicted_volume_m3_mean": 175724.95360000004,
-      "predicted_volume_m3_sd": 4748.272801573714,
-      "predicted_volume_m3_median": 176291.84,
+      "fraction_above_mean": 0.7605714285714287,
+      "fraction_above_sd": 0.0213055632489638,
+      "predicted_volume_m3_mean": 182537.14285714284,
+      "predicted_volume_m3_sd": 5113.335179751311,
+      "predicted_volume_m3_median": 182400.0,
       "predicted_volume_m3_ci95": [
-        166928.38400000002,
-        184172.544
+        173811.42857142858,
+        191151.42857142858
       ],
-      "transitions_per_century_mean": 19.15142857142857,
+      "transitions_per_century_mean": 19.492857142857144,
       "observed_volume_m3": 37546.0,
       "observed_volume_source": {
         "volume_m3": 37546.0,
@@ -64,28 +69,30 @@
         ],
         "source_file": "data/sites/monument_volumes.json"
       },
-      "overpred_factor_mean": 4.680257646620147,
+      "overpred_factor_mean": 4.861693465539414,
       "overpred_factor_range": [
-        2.3043477877730867,
-        7.917321630997974
+        2.393678602338677,
+        8.224246130080777
       ],
       "observed_inter_stage_gap_year_min": 200
     },
     "sd_0.075_persist_3": {
-      "sigma_star_wb": 0.4734404178547917,
+      "sigma_star_wb": 0.4746321545337103,
       "Mg_wb_eq": 62.821463680350796,
+      "continuous_volume_m3": 240000.0,
+      "alpha_labor_scaling": 0.0,
       "mu_sigma": 0.56,
       "sigma_sd_input": 0.075,
-      "fraction_above_mean": 0.6697857142857143,
-      "fraction_above_sd": 0.027922925253091854,
-      "predicted_volume_m3_mean": 153632.76800000004,
-      "predicted_volume_m3_sd": 6404.848902853196,
-      "predicted_volume_m3_median": 154009.6,
+      "fraction_above_mean": 0.6625571428571427,
+      "fraction_above_sd": 0.028843077308730328,
+      "predicted_volume_m3_mean": 159013.71428571426,
+      "predicted_volume_m3_sd": 6922.338554095277,
+      "predicted_volume_m3_median": 158914.2857142857,
       "predicted_volume_m3_ci95": [
-        142180.352,
-        165322.752
+        147557.14285714284,
+        171428.57142857142
       ],
-      "transitions_per_century_mean": 16.821428571428573,
+      "transitions_per_century_mean": 17.02,
       "observed_volume_m3": 37546.0,
       "observed_volume_source": {
         "volume_m3": 37546.0,
@@ -96,28 +103,30 @@
         ],
         "source_file": "data/sites/monument_volumes.json"
       },
-      "overpred_factor_mean": 4.091854471847868,
+      "overpred_factor_mean": 4.23517057171774,
       "overpred_factor_range": [
-        2.0146446012221673,
-        6.921953953593153
+        2.085206985309269,
+        7.164393524925175
       ],
       "observed_inter_stage_gap_year_min": 200
     },
     "sd_0.075_persist_5": {
-      "sigma_star_wb": 0.4734404178547917,
+      "sigma_star_wb": 0.4746321545337103,
       "Mg_wb_eq": 62.821463680350796,
+      "continuous_volume_m3": 240000.0,
+      "alpha_labor_scaling": 0.0,
       "mu_sigma": 0.56,
       "sigma_sd_input": 0.075,
-      "fraction_above_mean": 0.5113142857142858,
-      "fraction_above_sd": 0.03718206388942529,
-      "predicted_volume_m3_mean": 117283.2256,
-      "predicted_volume_m3_sd": 8528.673086700812,
-      "predicted_volume_m3_median": 116981.76000000001,
+      "fraction_above_mean": 0.5024714285714287,
+      "fraction_above_sd": 0.037881355757115064,
+      "predicted_volume_m3_mean": 120593.14285714286,
+      "predicted_volume_m3_sd": 9091.525381707615,
+      "predicted_volume_m3_median": 120000.0,
       "predicted_volume_m3_ci95": [
-        101605.376,
-        133570.55999999997
+        103877.14285714287,
+        137717.14285714284
       ],
-      "transitions_per_century_mean": 12.788571428571425,
+      "transitions_per_century_mean": 12.87,
       "observed_volume_m3": 37546.0,
       "observed_volume_source": {
         "volume_m3": 37546.0,
@@ -128,28 +137,30 @@
         ],
         "source_file": "data/sites/monument_volumes.json"
       },
-      "overpred_factor_mean": 3.1237209183401697,
+      "overpred_factor_mean": 3.2118772401092754,
       "overpred_factor_range": [
-        1.537979301843741,
-        5.284218319441316
+        1.5813834988741229,
+        5.433347278988189
       ],
       "observed_inter_stage_gap_year_min": 200
     },
     "sd_0.100_persist_1": {
-      "sigma_star_wb": 0.4734404178547917,
+      "sigma_star_wb": 0.4746321545337103,
       "Mg_wb_eq": 62.821463680350796,
+      "continuous_volume_m3": 240000.0,
+      "alpha_labor_scaling": 0.0,
       "mu_sigma": 0.56,
       "sigma_sd_input": 0.1,
-      "fraction_above_mean": 0.8074571428571429,
-      "fraction_above_sd": 0.013605115023895996,
-      "predicted_volume_m3_mean": 185211.28959999996,
-      "predicted_volume_m3_sd": 3120.686863721167,
-      "predicted_volume_m3_median": 185139.2,
+      "fraction_above_mean": 0.8044285714285715,
+      "fraction_above_sd": 0.013787114225099723,
+      "predicted_volume_m3_mean": 193062.85714285713,
+      "predicted_volume_m3_sd": 3308.907414023932,
+      "predicted_volume_m3_median": 193371.42857142858,
       "predicted_volume_m3_ci95": [
-        179724.288,
-        191209.472
+        187362.85714285716,
+        199542.85714285713
       ],
-      "transitions_per_century_mean": 31.124285714285712,
+      "transitions_per_century_mean": 31.507142857142853,
       "observed_volume_m3": 37546.0,
       "observed_volume_source": {
         "volume_m3": 37546.0,
@@ -160,28 +171,30 @@
         ],
         "source_file": "data/sites/monument_volumes.json"
       },
-      "overpred_factor_mean": 4.932916678208064,
+      "overpred_factor_mean": 5.1420352938490685,
       "overpred_factor_range": [
-        2.4287457001232653,
-        8.344730326650145
+        2.5317062753135033,
+        8.698484214591446
       ],
       "observed_inter_stage_gap_year_min": 200
     },
     "sd_0.100_persist_2": {
-      "sigma_star_wb": 0.4734404178547917,
+      "sigma_star_wb": 0.4746321545337103,
       "Mg_wb_eq": 62.821463680350796,
+      "continuous_volume_m3": 240000.0,
+      "alpha_labor_scaling": 0.0,
       "mu_sigma": 0.56,
       "sigma_sd_input": 0.1,
-      "fraction_above_mean": 0.6507285714285714,
-      "fraction_above_sd": 0.022428792013694545,
-      "predicted_volume_m3_mean": 149261.51679999998,
-      "predicted_volume_m3_sd": 5144.6265969332,
-      "predicted_volume_m3_median": 149422.08000000002,
+      "fraction_above_mean": 0.6457857142857142,
+      "fraction_above_sd": 0.02253413087331361,
+      "predicted_volume_m3_mean": 154988.57142857145,
+      "predicted_volume_m3_sd": 5408.191409595265,
+      "predicted_volume_m3_median": 155485.7142857143,
       "predicted_volume_m3_ci95": [
-        140386.304,
-        158769.152
+        145191.42857142858,
+        164785.71428571426
       ],
-      "transitions_per_century_mean": 25.102857142857136,
+      "transitions_per_century_mean": 25.29142857142857,
       "observed_volume_m3": 37546.0,
       "observed_volume_source": {
         "volume_m3": 37546.0,
@@ -192,28 +205,30 @@
         ],
         "source_file": "data/sites/monument_volumes.json"
       },
-      "overpred_factor_mean": 3.9754305864805835,
+      "overpred_factor_mean": 4.127964934442323,
       "overpred_factor_range": [
-        1.9573227307298904,
-        6.725006388826311
+        2.0324237644387666,
+        6.983039938210022
       ],
       "observed_inter_stage_gap_year_min": 200
     },
     "sd_0.100_persist_3": {
-      "sigma_star_wb": 0.4734404178547917,
+      "sigma_star_wb": 0.4746321545337103,
       "Mg_wb_eq": 62.821463680350796,
+      "continuous_volume_m3": 240000.0,
+      "alpha_labor_scaling": 0.0,
       "mu_sigma": 0.56,
       "sigma_sd_input": 0.1,
-      "fraction_above_mean": 0.5247571428571428,
-      "fraction_above_sd": 0.028361461537011058,
-      "predicted_volume_m3_mean": 120366.69440000001,
-      "predicted_volume_m3_sd": 6505.438601513449,
-      "predicted_volume_m3_median": 119930.88,
+      "fraction_above_mean": 0.5188714285714285,
+      "fraction_above_sd": 0.028081143283741793,
+      "predicted_volume_m3_mean": 124529.14285714286,
+      "predicted_volume_m3_sd": 6739.4743880980295,
+      "predicted_volume_m3_median": 124114.28571428571,
       "predicted_volume_m3_ci95": [
-        109256.70400000001,
-        132726.784
+        112277.14285714286,
+        137665.7142857143
       ],
-      "transitions_per_century_mean": 20.288571428571426,
+      "transitions_per_century_mean": 20.380000000000003,
       "observed_volume_m3": 37546.0,
       "observed_volume_source": {
         "volume_m3": 37546.0,
@@ -224,28 +239,30 @@
         ],
         "source_file": "data/sites/monument_volumes.json"
       },
-      "overpred_factor_mean": 3.205846012890854,
+      "overpred_factor_mean": 3.3167086469169247,
       "overpred_factor_range": [
-        1.5784139945972882,
-        5.423144600135166
+        1.6329977557389763,
+        5.610684517104882
       ],
       "observed_inter_stage_gap_year_min": 200
     },
     "sd_0.100_persist_5": {
-      "sigma_star_wb": 0.4734404178547917,
+      "sigma_star_wb": 0.4746321545337103,
       "Mg_wb_eq": 62.821463680350796,
+      "continuous_volume_m3": 240000.0,
+      "alpha_labor_scaling": 0.0,
       "mu_sigma": 0.56,
       "sigma_sd_input": 0.1,
-      "fraction_above_mean": 0.34008571428571427,
-      "fraction_above_sd": 0.03407996223611837,
-      "predicted_volume_m3_mean": 78007.50080000001,
-      "predicted_volume_m3_sd": 7817.125417871888,
-      "predicted_volume_m3_median": 77660.16,
+      "fraction_above_mean": 0.3337,
+      "fraction_above_sd": 0.03301586295648642,
+      "predicted_volume_m3_mean": 80088.0,
+      "predicted_volume_m3_sd": 7923.807109556743,
+      "predicted_volume_m3_median": 79714.28571428571,
       "predicted_volume_m3_ci95": [
-        65191.936,
-        93126.65599999997
+        67200.0,
+        95005.71428571428
       ],
-      "transitions_per_century_mean": 13.194285714285716,
+      "transitions_per_century_mean": 13.165714285714287,
       "observed_volume_m3": 37546.0,
       "observed_volume_source": {
         "volume_m3": 37546.0,
@@ -256,28 +273,30 @@
         ],
         "source_file": "data/sites/monument_volumes.json"
       },
-      "overpred_factor_mean": 2.0776514355723648,
+      "overpred_factor_mean": 2.1330634421775954,
       "overpred_factor_range": [
-        1.0229418657714602,
-        3.514642973642713
+        1.0502242387683915,
+        3.6083802658256365
       ],
       "observed_inter_stage_gap_year_min": 200
     },
     "sd_0.125_persist_1": {
-      "sigma_star_wb": 0.4734404178547917,
+      "sigma_star_wb": 0.4746321545337103,
       "Mg_wb_eq": 62.821463680350796,
+      "continuous_volume_m3": 240000.0,
+      "alpha_labor_scaling": 0.0,
       "mu_sigma": 0.56,
       "sigma_sd_input": 0.125,
-      "fraction_above_mean": 0.7557571428571428,
-      "fraction_above_sd": 0.015263040998826189,
-      "predicted_volume_m3_mean": 173352.55040000007,
-      "predicted_volume_m3_sd": 3500.975292146756,
-      "predicted_volume_m3_median": 173342.72,
+      "fraction_above_mean": 0.7530571428571428,
+      "fraction_above_sd": 0.015171689722549425,
+      "predicted_volume_m3_mean": 180733.7142857143,
+      "predicted_volume_m3_sd": 3641.205533411863,
+      "predicted_volume_m3_median": 180685.7142857143,
       "predicted_volume_m3_ci95": [
-        166944.768,
-        179601.408
+        174171.42857142858,
+        187559.99999999997
       ],
-      "transitions_per_century_mean": 36.82714285714286,
+      "transitions_per_century_mean": 37.12714285714285,
       "observed_volume_m3": 37546.0,
       "observed_volume_source": {
         "volume_m3": 37546.0,
@@ -288,28 +307,30 @@
         ],
         "source_file": "data/sites/monument_volumes.json"
       },
-      "overpred_factor_mean": 4.617071070153946,
+      "overpred_factor_mean": 4.813660956845317,
       "overpred_factor_range": [
-        2.2732375672060643,
-        7.810432547871145
+        2.3700295613012967,
+        8.142992308434977
       ],
       "observed_inter_stage_gap_year_min": 200
     },
     "sd_0.125_persist_2": {
-      "sigma_star_wb": 0.4734404178547917,
+      "sigma_star_wb": 0.4746321545337103,
       "Mg_wb_eq": 62.821463680350796,
+      "continuous_volume_m3": 240000.0,
+      "alpha_labor_scaling": 0.0,
       "mu_sigma": 0.56,
       "sigma_sd_input": 0.125,
-      "fraction_above_mean": 0.5705857142857144,
-      "fraction_above_sd": 0.02399503057876315,
-      "predicted_volume_m3_mean": 130878.66880000003,
-      "predicted_volume_m3_sd": 5503.884134034376,
-      "predicted_volume_m3_median": 131399.68,
+      "fraction_above_mean": 0.5663857142857143,
+      "fraction_above_sd": 0.023743158591064434,
+      "predicted_volume_m3_mean": 135932.5714285714,
+      "predicted_volume_m3_sd": 5698.358061855464,
+      "predicted_volume_m3_median": 136114.2857142857,
       "predicted_volume_m3_ci95": [
-        120897.53600000001,
-        141090.816
+        125991.42857142857,
+        147137.14285714284
       ],
-      "transitions_per_century_mean": 27.75428571428571,
+      "transitions_per_century_mean": 27.91142857142857,
       "observed_volume_m3": 37546.0,
       "observed_volume_source": {
         "volume_m3": 37546.0,
@@ -320,28 +341,30 @@
         ],
         "source_file": "data/sites/monument_volumes.json"
       },
-      "overpred_factor_mean": 3.4858218931444105,
+      "overpred_factor_mean": 3.6204275136784583,
       "overpred_factor_range": [
-        1.7162614912533771,
-        5.8967636314485254
+        1.782535228154048,
+        6.124468187815787
       ],
       "observed_inter_stage_gap_year_min": 200
     },
     "sd_0.125_persist_3": {
-      "sigma_star_wb": 0.4734404178547917,
+      "sigma_star_wb": 0.4746321545337103,
       "Mg_wb_eq": 62.821463680350796,
+      "continuous_volume_m3": 240000.0,
+      "alpha_labor_scaling": 0.0,
       "mu_sigma": 0.56,
       "sigma_sd_input": 0.125,
-      "fraction_above_mean": 0.4314142857142857,
-      "fraction_above_sd": 0.028935982340424517,
-      "predicted_volume_m3_mean": 98956.08320000002,
-      "predicted_volume_m3_sd": 6637.219885317216,
-      "predicted_volume_m3_median": 98959.36,
+      "fraction_above_mean": 0.42642857142857143,
+      "fraction_above_sd": 0.02832833089092542,
+      "predicted_volume_m3_mean": 102342.85714285714,
+      "predicted_volume_m3_sd": 6798.799413822101,
+      "predicted_volume_m3_median": 101828.57142857142,
       "predicted_volume_m3_ci95": [
-        86974.464,
-        111943.68
+        89991.42857142857,
+        116442.85714285713
       ],
-      "transitions_per_century_mean": 20.98142857142857,
+      "transitions_per_century_mean": 21.052857142857142,
       "observed_volume_m3": 37546.0,
       "observed_volume_source": {
         "volume_m3": 37546.0,
@@ -352,28 +375,30 @@
         ],
         "source_file": "data/sites/monument_volumes.json"
       },
-      "overpred_factor_mean": 2.6355958877110752,
+      "overpred_factor_mean": 2.725799210111787,
       "overpred_factor_range": [
-        1.2976485509717017,
-        4.458485388601037
+        1.3420605987943186,
+        4.611077140926206
       ],
       "observed_inter_stage_gap_year_min": 200
     },
     "sd_0.125_persist_5": {
-      "sigma_star_wb": 0.4734404178547917,
+      "sigma_star_wb": 0.4746321545337103,
       "Mg_wb_eq": 62.821463680350796,
+      "continuous_volume_m3": 240000.0,
+      "alpha_labor_scaling": 0.0,
       "mu_sigma": 0.56,
       "sigma_sd_input": 0.125,
-      "fraction_above_mean": 0.2462857142857143,
-      "fraction_above_sd": 0.032171463941604354,
-      "predicted_volume_m3_mean": 56492.032000000014,
-      "predicted_volume_m3_sd": 7379.361713069443,
-      "predicted_volume_m3_median": 55869.44,
+      "fraction_above_mean": 0.24107142857142858,
+      "fraction_above_sd": 0.030957625263349747,
+      "predicted_volume_m3_mean": 57857.14285714286,
+      "predicted_volume_m3_sd": 7429.830063203938,
+      "predicted_volume_m3_median": 57085.71428571429,
       "predicted_volume_m3_ci95": [
-        45359.10400000001,
-        71294.976
+        45925.71428571429,
+        74057.14285714286
       ],
-      "transitions_per_century_mean": 12.055714285714284,
+      "transitions_per_century_mean": 11.99,
       "observed_volume_m3": 37546.0,
       "observed_volume_source": {
         "volume_m3": 37546.0,
@@ -384,28 +409,30 @@
         ],
         "source_file": "data/sites/monument_volumes.json"
       },
-      "overpred_factor_mean": 1.5046085335322008,
+      "overpred_factor_mean": 1.540966890138573,
       "overpred_factor_range": [
-        0.7408013847727454,
-        2.5452593827438617
+        0.7587025998209088,
+        2.6067647153477296
       ],
       "observed_inter_stage_gap_year_min": 200
     },
     "sd_0.150_persist_1": {
-      "sigma_star_wb": 0.4734404178547917,
+      "sigma_star_wb": 0.4746321545337103,
       "Mg_wb_eq": 62.821463680350796,
+      "continuous_volume_m3": 240000.0,
+      "alpha_labor_scaling": 0.0,
       "mu_sigma": 0.56,
       "sigma_sd_input": 0.15,
-      "fraction_above_mean": 0.7186285714285714,
-      "fraction_above_sd": 0.017338850746435697,
-      "predicted_volume_m3_mean": 164836.14720000004,
-      "predicted_volume_m3_sd": 3977.116228814434,
-      "predicted_volume_m3_median": 164823.04,
+      "fraction_above_mean": 0.7158999999999999,
+      "fraction_above_sd": 0.01732188266464183,
+      "predicted_volume_m3_mean": 171816.00000000003,
+      "predicted_volume_m3_sd": 4157.251839514038,
+      "predicted_volume_m3_median": 171942.85714285716,
       "predicted_volume_m3_ci95": [
-        157769.728,
-        172687.36000000002
+        164897.14285714287,
+        180000.0
       ],
-      "transitions_per_century_mean": 40.37571428571428,
+      "transitions_per_century_mean": 40.635714285714286,
       "observed_volume_m3": 37546.0,
       "observed_volume_source": {
         "volume_m3": 37546.0,
@@ -416,28 +443,30 @@
         ],
         "source_file": "data/sites/monument_volumes.json"
       },
-      "overpred_factor_mean": 4.390245224524584,
+      "overpred_factor_mean": 4.576146593511959,
       "overpred_factor_range": [
-        2.161558750557319,
-        7.426724361342647
+        2.2530882005822344,
+        7.7412029736427135
       ],
       "observed_inter_stage_gap_year_min": 200
     },
     "sd_0.150_persist_2": {
-      "sigma_star_wb": 0.4734404178547917,
+      "sigma_star_wb": 0.4746321545337103,
       "Mg_wb_eq": 62.821463680350796,
+      "continuous_volume_m3": 240000.0,
+      "alpha_labor_scaling": 0.0,
       "mu_sigma": 0.56,
       "sigma_sd_input": 0.15,
-      "fraction_above_mean": 0.5158,
-      "fraction_above_sd": 0.02546360088654501,
-      "predicted_volume_m3_mean": 118312.14080000002,
-      "predicted_volume_m3_sd": 5840.738916952147,
-      "predicted_volume_m3_median": 118620.16,
+      "fraction_above_mean": 0.5117714285714287,
+      "fraction_above_sd": 0.025364886121346502,
+      "predicted_volume_m3_mean": 122825.14285714287,
+      "predicted_volume_m3_sd": 6087.572669123161,
+      "predicted_volume_m3_median": 123085.71428571429,
       "predicted_volume_m3_ci95": [
-        108134.40000000001,
-        130260.992
+        111574.28571428571,
+        135265.7142857143
       ],
-      "transitions_per_century_mean": 28.987142857142857,
+      "transitions_per_century_mean": 29.048571428571428,
       "observed_volume_m3": 37546.0,
       "observed_volume_source": {
         "volume_m3": 37546.0,
@@ -448,28 +477,30 @@
         ],
         "source_file": "data/sites/monument_volumes.json"
       },
-      "overpred_factor_mean": 3.1511250412826937,
+      "overpred_factor_mean": 3.271324318359955,
       "overpred_factor_range": [
-        1.5514718560675604,
-        5.330576291957649
+        1.6106525591694363,
+        5.533910468895827
       ],
       "observed_inter_stage_gap_year_min": 200
     },
     "sd_0.150_persist_3": {
-      "sigma_star_wb": 0.4734404178547917,
+      "sigma_star_wb": 0.4746321545337103,
       "Mg_wb_eq": 62.821463680350796,
+      "continuous_volume_m3": 240000.0,
+      "alpha_labor_scaling": 0.0,
       "mu_sigma": 0.56,
       "sigma_sd_input": 0.15,
-      "fraction_above_mean": 0.37052857142857143,
-      "fraction_above_sd": 0.029021459372372143,
-      "predicted_volume_m3_mean": 84990.3616,
-      "predicted_volume_m3_sd": 6656.826264997234,
-      "predicted_volume_m3_median": 84541.44,
+      "fraction_above_mean": 0.36619999999999997,
+      "fraction_above_sd": 0.02873920436713851,
+      "predicted_volume_m3_mean": 87888.00000000001,
+      "predicted_volume_m3_sd": 6897.409048113243,
+      "predicted_volume_m3_median": 87771.42857142857,
       "predicted_volume_m3_ci95": [
-        72417.28,
-        97837.056
+        75051.42857142858,
+        101322.85714285714
       ],
-      "transitions_per_century_mean": 20.855714285714285,
+      "transitions_per_century_mean": 20.79714285714286,
       "observed_volume_m3": 37546.0,
       "observed_volume_source": {
         "volume_m3": 37546.0,
@@ -480,28 +511,30 @@
         ],
         "source_file": "data/sites/monument_volumes.json"
       },
-      "overpred_factor_mean": 2.263632919618601,
+      "overpred_factor_mean": 2.3408086081073884,
       "overpred_factor_range": [
-        1.1145107608382072,
-        3.829257111962154
+        1.152508589262766,
+        3.959810768191035
       ],
       "observed_inter_stage_gap_year_min": 200
     },
     "sd_0.150_persist_5": {
-      "sigma_star_wb": 0.4734404178547917,
+      "sigma_star_wb": 0.4746321545337103,
       "Mg_wb_eq": 62.821463680350796,
+      "continuous_volume_m3": 240000.0,
+      "alpha_labor_scaling": 0.0,
       "mu_sigma": 0.56,
       "sigma_sd_input": 0.15,
-      "fraction_above_mean": 0.19052857142857146,
-      "fraction_above_sd": 0.029177309658137224,
-      "predicted_volume_m3_mean": 43702.6816,
-      "predicted_volume_m3_sd": 6692.574580144884,
-      "predicted_volume_m3_median": 43417.600000000006,
+      "fraction_above_mean": 0.1870571428571429,
+      "fraction_above_sd": 0.028894864833917407,
+      "predicted_volume_m3_mean": 44893.71428571429,
+      "predicted_volume_m3_sd": 6934.767560140177,
+      "predicted_volume_m3_median": 44742.857142857145,
       "predicted_volume_m3_ci95": [
-        31080.448,
-        58564.60799999998
+        32194.285714285714,
+        59237.142857142826
       ],
-      "transitions_per_century_mean": 10.804285714285715,
+      "transitions_per_century_mean": 10.704285714285714,
       "observed_volume_m3": 37546.0,
       "observed_volume_source": {
         "volume_m3": 37546.0,
@@ -512,28 +545,30 @@
         ],
         "source_file": "data/sites/monument_volumes.json"
       },
-      "overpred_factor_mean": 1.163977030842167,
+      "overpred_factor_mean": 1.19569899019108,
       "overpred_factor_range": [
-        0.5730897951690315,
-        1.9690327371029512
+        0.5887082573069617,
+        2.0226949441637436
       ],
       "observed_inter_stage_gap_year_min": 200
     },
     "sd_0.200_persist_1": {
-      "sigma_star_wb": 0.4734404178547917,
+      "sigma_star_wb": 0.4746321545337103,
       "Mg_wb_eq": 62.821463680350796,
+      "continuous_volume_m3": 240000.0,
+      "alpha_labor_scaling": 0.0,
       "mu_sigma": 0.56,
       "sigma_sd_input": 0.2,
-      "fraction_above_mean": 0.6676285714285715,
-      "fraction_above_sd": 0.018823596029202933,
-      "predicted_volume_m3_mean": 153137.9712,
-      "predicted_volume_m3_sd": 4317.6811627944535,
-      "predicted_volume_m3_median": 152862.72,
+      "fraction_above_mean": 0.6654857142857143,
+      "fraction_above_sd": 0.01918856940029056,
+      "predicted_volume_m3_mean": 159716.57142857142,
+      "predicted_volume_m3_sd": 4605.256656069735,
+      "predicted_volume_m3_median": 159257.14285714284,
       "predicted_volume_m3_ci95": [
-        145301.50400000002,
-        161234.944
+        151688.57142857142,
+        168702.85714285713
       ],
-      "transitions_per_century_mean": 44.11857142857143,
+      "transitions_per_century_mean": 44.26714285714285,
       "observed_volume_m3": 37546.0,
       "observed_volume_source": {
         "volume_m3": 37546.0,
@@ -544,28 +579,30 @@
         ],
         "source_file": "data/sites/monument_volumes.json"
       },
-      "overpred_factor_mean": 4.078676056037927,
+      "overpred_factor_mean": 4.253890465790535,
       "overpred_factor_range": [
-        2.0081561436177187,
-        6.89966078846587
+        2.094423816892279,
+        7.196060888874586
       ],
       "observed_inter_stage_gap_year_min": 200
     },
     "sd_0.200_persist_2": {
-      "sigma_star_wb": 0.4734404178547917,
+      "sigma_star_wb": 0.4746321545337103,
       "Mg_wb_eq": 62.821463680350796,
+      "continuous_volume_m3": 240000.0,
+      "alpha_labor_scaling": 0.0,
       "mu_sigma": 0.56,
       "sigma_sd_input": 0.2,
-      "fraction_above_mean": 0.4461857142857142,
-      "fraction_above_sd": 0.026064676229310333,
-      "predicted_volume_m3_mean": 102344.29440000003,
-      "predicted_volume_m3_sd": 5978.611174774287,
-      "predicted_volume_m3_median": 102236.16,
+      "fraction_above_mean": 0.4433,
+      "fraction_above_sd": 0.026662565392718024,
+      "predicted_volume_m3_mean": 106392.00000000001,
+      "predicted_volume_m3_sd": 6399.015694252324,
+      "predicted_volume_m3_median": 106114.28571428571,
       "predicted_volume_m3_ci95": [
-        91078.656,
-        113549.312
+        94285.71428571429,
+        118808.57142857142
       ],
-      "transitions_per_century_mean": 29.348571428571432,
+      "transitions_per_century_mean": 29.385714285714293,
       "observed_volume_m3": 37546.0,
       "observed_volume_source": {
         "volume_m3": 37546.0,
@@ -576,28 +613,30 @@
         ],
         "source_file": "data/sites/monument_volumes.json"
       },
-      "overpred_factor_mean": 2.7258374900122524,
+      "overpred_factor_mean": 2.833644063282374,
       "overpred_factor_range": [
-        1.3420794460909022,
-        4.61114189682361
+        1.3951585407432665,
+        4.793512052264024
       ],
       "observed_inter_stage_gap_year_min": 200
     },
     "sd_0.200_persist_3": {
-      "sigma_star_wb": 0.4734404178547917,
+      "sigma_star_wb": 0.4746321545337103,
       "Mg_wb_eq": 62.821463680350796,
+      "continuous_volume_m3": 240000.0,
+      "alpha_labor_scaling": 0.0,
       "mu_sigma": 0.56,
       "sigma_sd_input": 0.2,
-      "fraction_above_mean": 0.29919999999999997,
-      "fraction_above_sd": 0.027615554339465723,
-      "predicted_volume_m3_mean": 68629.2992,
-      "predicted_volume_m3_sd": 6334.345392169291,
-      "predicted_volume_m3_median": 67502.08,
+      "fraction_above_mean": 0.29612857142857135,
+      "fraction_above_sd": 0.028318720084700537,
+      "predicted_volume_m3_mean": 71070.85714285714,
+      "predicted_volume_m3_sd": 6796.492820328128,
+      "predicted_volume_m3_median": 70285.71428571429,
       "predicted_volume_m3_ci95": [
-        57999.36,
-        80453.632
+        59314.28571428571,
+        84180.0
       ],
-      "transitions_per_century_mean": 19.701428571428572,
+      "transitions_per_century_mean": 19.65714285714286,
       "observed_volume_m3": 37546.0,
       "observed_volume_source": {
         "volume_m3": 37546.0,
@@ -608,28 +647,30 @@
         ],
         "source_file": "data/sites/monument_volumes.json"
       },
-      "overpred_factor_mean": 1.8278724551217171,
+      "overpred_factor_mean": 1.8929008987071099,
       "overpred_factor_range": [
-        0.8999619607123186,
-        3.0921062942104074
+        0.9319790335814885,
+        3.2021111575966272
       ],
       "observed_inter_stage_gap_year_min": 200
     },
     "sd_0.200_persist_5": {
-      "sigma_star_wb": 0.4734404178547917,
+      "sigma_star_wb": 0.4746321545337103,
       "Mg_wb_eq": 62.821463680350796,
+      "continuous_volume_m3": 240000.0,
+      "alpha_labor_scaling": 0.0,
       "mu_sigma": 0.56,
       "sigma_sd_input": 0.2,
-      "fraction_above_mean": 0.1346285714285714,
-      "fraction_above_sd": 0.02392708638324309,
-      "predicted_volume_m3_mean": 30880.563200000004,
-      "predicted_volume_m3_sd": 5488.299366242768,
-      "predicted_volume_m3_median": 30638.08,
+      "fraction_above_mean": 0.1322,
+      "fraction_above_sd": 0.02433652269404496,
+      "predicted_volume_m3_mean": 31728.000000000004,
+      "predicted_volume_m3_sd": 5840.765446570791,
+      "predicted_volume_m3_median": 31200.0,
       "predicted_volume_m3_ci95": [
-        22282.24,
-        40976.38399999999
+        21222.85714285714,
+        42874.28571428571
       ],
-      "transitions_per_century_mean": 8.861428571428574,
+      "transitions_per_century_mean": 8.774285714285714,
       "observed_volume_m3": 37546.0,
       "observed_volume_source": {
         "volume_m3": 37546.0,
@@ -640,10 +681,10 @@
         ],
         "source_file": "data/sites/monument_volumes.json"
       },
-      "overpred_factor_mean": 0.8224727853832633,
+      "overpred_factor_mean": 0.8450434134128803,
       "overpred_factor_range": [
-        0.40494850638621527,
-        1.3913297229105657
+        0.4160612657032705,
+        1.4295111511601715
       ],
       "observed_inter_stage_gap_year_min": 200
     }

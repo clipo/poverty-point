@@ -3,8 +3,8 @@
     {
       "name": "Poverty Point",
       "smithsonian": "16WC5",
-      "H": 0.7119844769950708,
-      "epsilon_gis": 0.2211904142105959,
+      "H": 0.7119844769950534,
+      "epsilon_gis": 0.2211904142105905,
       "n_classes": 4,
       "areas_km2": {
         "Holocene (Alluvial Valley)": 1069.4,
@@ -16,8 +16,8 @@
     {
       "name": "Lower Jackson",
       "smithsonian": "16WC10",
-      "H": 0.7062949227734161,
-      "epsilon_gis": 0.2194228548106033,
+      "H": 0.7062949227734155,
+      "epsilon_gis": 0.2194228548106031,
       "n_classes": 4,
       "areas_km2": {
         "Holocene (Alluvial Valley)": 1092.4,
@@ -29,8 +29,8 @@
     {
       "name": "Watson Brake",
       "smithsonian": "16OU175",
-      "H": 1.0242524337924537,
-      "epsilon_gis": 0.3182019094614787,
+      "H": 1.0242524337924568,
+      "epsilon_gis": 0.31820190946147964,
       "n_classes": 3,
       "areas_km2": {
         "Holocene (Alluvial Valley)": 908.9,
@@ -41,8 +41,8 @@
     {
       "name": "Caney",
       "smithsonian": "16CT5",
-      "H": 1.0007845939195499,
-      "epsilon_gis": 0.31091121508563563,
+      "H": 1.0007845939195525,
+      "epsilon_gis": 0.31091121508563646,
       "n_classes": 3,
       "areas_km2": {
         "Holocene (Alluvial Valley)": 1059.9,
@@ -53,8 +53,8 @@
     {
       "name": "Frenchman's Bend",
       "smithsonian": "16OU259",
-      "H": 0.9734889253558179,
-      "epsilon_gis": 0.302431338865232,
+      "H": 0.9734889253558141,
+      "epsilon_gis": 0.3024313388652308,
       "n_classes": 3,
       "areas_km2": {
         "Holocene (Alluvial Valley)": 1036.6,
@@ -90,8 +90,8 @@
     {
       "name": "Cowpen Slough",
       "smithsonian": "16CT147",
-      "H": 0.6261293799421049,
-      "epsilon_gis": 0.19451802865608905,
+      "H": 0.6261293799421082,
+      "epsilon_gis": 0.19451802865609005,
       "n_classes": 4,
       "areas_km2": {
         "Holocene (Alluvial Valley)": 1407.9,
@@ -103,19 +103,20 @@
     {
       "name": "Jaketown",
       "smithsonian": "22HU505",
-      "H": 0.05710242265698558,
-      "epsilon_gis": 0.017739865022386715,
-      "n_classes": 2,
+      "H": 0.05710242265699478,
+      "epsilon_gis": 0.017739865022389573,
+      "n_classes": 3,
       "areas_km2": {
         "Holocene (Alluvial Valley)": 1940.3,
-        "Pleistocene": 20.1
+        "Pleistocene": 20.1,
+        "Outside (upland/non-LMV)": 0.0
       }
     },
     {
       "name": "Claiborne",
       "smithsonian": "22HA501",
-      "H": 0.7132556964530372,
-      "epsilon_gis": 0.2215853407399591,
+      "H": 0.7132556964530419,
+      "epsilon_gis": 0.22158534073996058,
       "n_classes": 4,
       "areas_km2": {
         "Holocene (Alluvial Valley)": 2.4,
@@ -127,8 +128,8 @@
     {
       "name": "Cedarland",
       "smithsonian": "22HA506",
-      "H": 0.7122174646778252,
-      "epsilon_gis": 0.2212627959039046,
+      "H": 0.7122174646777971,
+      "epsilon_gis": 0.22126279590389586,
       "n_classes": 4,
       "areas_km2": {
         "Holocene (Alluvial Valley)": 2.6,

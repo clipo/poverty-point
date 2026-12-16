@@ -18,10 +18,11 @@ visible.
 
 Sources for resource phenology:
 
-- Hardwood mast (hickory, pecan, acorn): peaks Sep-Nov; fall-winter
-  population peaks at PP attributed to nut harvest by Thomas and Campbell
-  (1978) per Jackson (1986). Webb (1982:18) reports "fall and winter
-  provide acorns and other nuts."
+- Hardwood mast (hickory, pecan, acorn): coded Sep-Nov. The window is the
+  authors' coding of the fall nut season. Jackson (1986) gives no such
+  window. Ramenofsky (1991:163, Table 3) enters nuts at Cowpen Slough for
+  September through December. Webb (1982:1, per the claims file; the PDF
+  is not held) reports "fall and winter provide acorns and other nuts."
 
 - Spring fish spawning runs (drum, gar, buffalo, catfish): peaks Feb-May.
   Webb (1982:18) reports "spring and summer offer ... most varieties of
@@ -60,6 +61,12 @@ import matplotlib.pyplot as plt
 from matplotlib.patches import Rectangle
 from matplotlib import gridspec
 
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from fig_style import apply_style, panel_label, OI  # noqa: E402
+
+apply_style(9)
+
 # Resolved from __file__, not relative to the working directory: every other
 # figure script does this, and a relative path silently wrote the figure to
 # whatever directory the script happened to be launched from.
@@ -68,12 +75,12 @@ OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
 # Resource peaks: name, short label, color, peak-month range (Jan=1)
 RESOURCE_PEAKS = [
-    ('Hardwood mast (hickory, acorn, pecan)',           'HM',  '#b15928', (9, 11)),
-    ('Spring fish spawn (drum, gar, buffalo, catfish)', 'SFS', '#1f78b4', (2, 5)),
-    ('Summer aquatic (mussels, lotus, cattail)',        'SA',  '#33a02c', (5, 8)),
-    ('Falling-water aquatic concentration',             'FWA', '#6a3d9a', (8, 10)),
-    ('Migratory waterfowl (fall + spring)',             'WF',  '#e31a1c', (9, 12)),
-    ('Migratory waterfowl (spring)',                    'WF',  '#e31a1c', (2, 4)),
+    ('Hardwood mast (hickory, acorn, pecan)',           'HM',  OI['orange'], (9, 11)),
+    ('Spring fish spawn (drum, gar, buffalo, catfish)', 'SFS', OI['blue'], (2, 5)),
+    ('Summer aquatic (mussels, lotus, cattail)',        'SA',  OI['green'], (5, 8)),
+    ('Falling-water aquatic concentration',             'FWA', '#5B3A9B', (8, 10)),
+    ('Migratory waterfowl (fall + spring)',             'WF',  OI['purple'], (9, 12)),
+    ('Migratory waterfowl (spring)',                    'WF',  OI['purple'], (2, 4)),
 ]
 
 # Site name, parish, # independent drainages, peak-access flags
@@ -86,7 +93,7 @@ SITES = [
     ('Frenchman\'s Bend', 'OU',     1, (1.0, 0.5, 0.5, 0.0, 0.5)),  # Ouachita tributary near Monroe
     ('Caney',             'CT',     1, (1.0, 0.0, 0.5, 0.0, 0.5)),  # Sicily Island Hills, small tributary
     ('Insley',            'FR',     1, (1.0, 0.5, 0.5, 0.0, 0.5)),  # Macon Ridge / Boeuf margin
-    ('Cowpen Slough',     'CT',     1, (0.0, 1.0, 1.0, 0.5, 0.5)),  # Red/Black confluence floodplain only; no upland (§6.5)
+    ('Cowpen Slough',     'CT',     1, (0.0, 1.0, 1.0, 0.5, 0.5)),  # Catahoula Basin floodplain only; no upland (§6.5)
     ('J.W. Copes',        'MA',     1, (1.0, 1.0, 1.0, 0.5, 0.5)),  # Tensas Basin + Macon Ridge upland (§6.5)
     ('Jaketown',          'HU',     1, (1.0, 1.0, 0.5, 0.5, 1.0)),  # Yazoo Basin meander belt + Loess Hills
     ('Claiborne',         'HA',     1, (0.0, 0.5, 0.5, 0.0, 1.0)),  # Pearl River mouth (marine-estuarine)
@@ -106,23 +113,26 @@ def _draw_phenology_strip(ax, peaks, ylabel_size=8):
     # the access categories used by panel B, so they cannot be renamed there.
     # Disambiguate them here by their migration season instead of printing
     # 'WF' twice with nothing to tell the rows apart.
-    seen = {}
+    # Spelled out on the axis, with the short code that the access coding
+    # (docstring, section S16) uses in parentheses.
+    full = {'HM': 'Hardwood mast', 'SFS': 'Spring fish spawn',
+            'SA': 'Summer aquatic', 'FWA': 'Falling-water aquatic',
+            'WF': 'Waterfowl'}
     tick_labels = []
     for p_name, p_code, _, _ in peaks:
-        seen[p_code] = seen.get(p_code, 0) + 1
         if sum(1 for q in peaks if q[1] == p_code) > 1:
             season = 'fall' if 'fall' in p_name.lower() else 'spring'
-            tick_labels.append(f"{p_code} ({season})")
+            tick_labels.append(f"{full[p_code]}, {season} ({p_code})")
         else:
-            tick_labels.append(p_code)
+            tick_labels.append(f"{full[p_code]} ({p_code})")
     ax.set_yticklabels(tick_labels, fontsize=ylabel_size)
     ax.invert_yaxis()
     for i, (name, label, color, (m_start, m_end)) in enumerate(peaks):
         ax.add_patch(Rectangle((m_start - 0.4, i - 0.35),
                                (m_end - m_start) + 0.8, 0.7,
                                facecolor=color, edgecolor='black',
-                               linewidth=0.6, alpha=0.85))
-    ax.grid(axis='x', linestyle=':', alpha=0.35)
+                               linewidth=0.6))
+    ax.grid(axis='x', color='#E3E3E3', linewidth=0.5)
     ax.set_axisbelow(True)
     ax.spines['top'].set_visible(False)
     ax.spines['right'].set_visible(False)
@@ -210,18 +220,18 @@ def _draw_independence_bars(ax, sites):
     """
     weighted = [sum(flags) for _, _, _, flags in sites]
     mc = _mc_perturb_weights(sites)
-    bars = ax.barh(range(len(sites)), weighted, color='#888888',
-                   edgecolor='black',
-                   xerr=mc['sd'], error_kw={'capsize': 3, 'elinewidth': 1.0,
-                                            'ecolor': '#444444'})
+    bars = ax.barh(range(len(sites)), weighted, color='#999999',
+                   edgecolor='black', linewidth=0.6,
+                   xerr=mc['sd'], error_kw={'capsize': 2.5, 'elinewidth': 0.9,
+                                            'ecolor': '#222222'})
     for i, w in enumerate(weighted):
-        ax.text(w + mc['sd'][i] + 0.10, i, f'{w:.1f}', va='center', fontsize=8)
+        ax.text(w + mc['sd'][i] + 0.30, i, f'{w:.1f}', va='center', fontsize=8)
     pp_idx = next(i for i, s in enumerate(sites) if s[0] == 'Poverty Point')
-    bars[pp_idx].set_color('#d62728')
+    bars[pp_idx].set_facecolor(OI['vermillion'])
     # Hide this panel's y labels only. set_yticks([]) clears the shared
     # Locator, which also strips the site names from panel B.
     ax.tick_params(axis='y', labelleft=False, left=False)
-    ax.set_xlim(0, 6.2)  # room for the value labels at the bar ends
+    ax.set_xlim(0, 6.6)  # room for the value labels at the bar ends
     ax.set_xticks([0, 1, 2, 3, 4, 5])
     # Shortened: the full phrasing is wider than this narrow panel at 7 in
     # and was clipped at the figure edge.
@@ -230,7 +240,7 @@ def _draw_independence_bars(ax, sites):
     ax.spines['top'].set_visible(False)
     ax.spines['right'].set_visible(False)
     ax.spines['left'].set_visible(False)
-    ax.grid(axis='x', linestyle=':', alpha=0.35)
+    ax.grid(axis='x', color='#E3E3E3', linewidth=0.5)
     ax.set_axisbelow(True)
     # Stash MC result on axes for downstream reporting
     ax._mc_result = mc
@@ -250,16 +260,18 @@ def main():
     ax_phen = fig.add_subplot(gs[0, 0])
     ax_mat = fig.add_subplot(gs[1, 0])
     ax_bar = fig.add_subplot(gs[1, 1], sharey=ax_mat)
-    ax_phen.set_title('(A)', fontsize=10, loc='left', pad=4)
+    panel_label(ax_phen, 'A', x=0.0)
     _draw_phenology_strip(ax_phen, RESOURCE_PEAKS)
 
-    ax_mat.set_title('(B)', fontsize=10, loc='left', pad=4)
+    panel_label(ax_mat, 'B', x=0.0)
+    for sp in ax_mat.spines.values():
+        sp.set_visible(True)
     im, _ = _draw_site_matrix(ax_mat, SITES, RESOURCE_PEAKS)
     cbar = plt.colorbar(im, ax=ax_mat, orientation='vertical',
                         fraction=0.025, pad=0.04, aspect=20)
-    cbar.set_label('# resource peaks active', fontsize=8)
+    cbar.set_label('Resource peaks accessible (weighted)', fontsize=8)
 
-    ax_bar.set_title('(C)', fontsize=10, loc='left', pad=4)
+    panel_label(ax_bar, 'C', x=0.0)
     _draw_independence_bars(ax_bar, SITES)
 
     # Written straight to the figure_15 stem the manuscript embeds. The

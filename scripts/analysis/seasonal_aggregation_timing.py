@@ -16,7 +16,11 @@ harvest).
 
 The §S7.6 phenology calendar gives five resource peaks across the
 LMV interior:
-  - Hardwood mast (HM): Sep-Nov
+  - Hardwood mast (HM): Sep-Nov. This window is the authors' coding of
+    the fall nut season. Jackson (1986) gives no such window. The nearest
+    held source is Ramenofsky (1991:163, Table 3), who enters nuts at
+    Cowpen Slough for September through December. main() reports the
+    result under that longer window as a sensitivity check.
   - Spring fish spawn (SFS): Feb-May
   - Summer aquatic (SA): May-Aug
   - Falling-water aquatic (FWA): Aug-Oct
@@ -103,6 +107,22 @@ def aggregation_share_per_month(site_flags: dict, sigma_site: float,
     return share
 
 
+def rank_groups(share: np.ndarray, months: list) -> list:
+    """Group months by predicted share, highest first.
+
+    Months whose shares are equal (to 9 decimal places) fall in one
+    group, so a tie is reported as a tie and not as an order.
+    """
+    rounded = np.round(share, 9)
+    groups = []
+    for value in sorted(set(rounded.tolist()), reverse=True):
+        groups.append({
+            'share': float(value),
+            'months': [months[i] for i in range(12) if rounded[i] == value],
+        })
+    return groups
+
+
 def main():
     params = SimulationParameters()
     eps_pp = 0.49
@@ -123,10 +143,32 @@ def main():
         print(f'{m:>5s} {pp_avail[i]:7.2f} {pp_share[i]:10.3f}')
 
     # Identify peak months (top 3 in agg_share)
-    top3_idx = np.argsort(pp_share)[-3:][::-1]
-    top3_months = [months[i] for i in top3_idx]
+    # Months with equal shares are tied, so they are reported in groups.
+    # (An earlier version listed a "top 3" by sort order, which named
+    # November third although it is tied with five other months.)
+    groups = rank_groups(pp_share, months)
     print()
-    print(f'Top 3 predicted aggregation months: {top3_months}')
+    for g in groups:
+        print(f"share {g['share']:.3f}: {', '.join(g['months'])}")
+
+    # Sensitivity to the mast window. The alternative is September through
+    # December (Ramenofsky 1991:163, Table 3).
+    mast_sensitivity = {}
+    base_window = PEAKS['HM']
+    for label, window in [('Sep-Nov', (9, 11)), ('Sep-Dec', (9, 12))]:
+        PEAKS['HM'] = window
+        s = aggregation_share_per_month(PP_FLAGS, sigma_site)
+        mast_sensitivity[label] = {
+            'rank_groups': rank_groups(s, months),
+            'fall_winter_share': float(np.mean(s[[8, 9, 10, 11, 0, 1]])),
+            'spring_summer_share': float(np.mean(s[[2, 3, 4, 5, 6, 7]])),
+        }
+    PEAKS['HM'] = base_window
+    print()
+    for label, r in mast_sensitivity.items():
+        print(f"mast {label}: top months {r['rank_groups'][0]['months']}, "
+              f"fall-winter {r['fall_winter_share']:.3f}, "
+              f"spring-summer {r['spring_summer_share']:.3f}")
 
     # Test against published evidence: Thomas and Campbell (1978)
     # report fall (Sep-Nov) + winter (Dec-Feb) population peak at PP.
@@ -159,7 +201,8 @@ def main():
             'monthly_resource_availability': pp_avail.tolist(),
             'monthly_aggregation_share': pp_share.tolist(),
             'months': months,
-            'top3_predicted_aggregation_months': top3_months,
+            'rank_groups': groups,
+            'mast_window_sensitivity': mast_sensitivity,
             'fall_winter_share': fall_winter_share,
             'spring_summer_share': spring_summer_share,
             'fw_vs_ss_ratio': float(fall_winter_share / spring_summer_share),

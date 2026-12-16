@@ -145,7 +145,7 @@ def main():
         for nt in nt_values:
             final_n = run(nb, nt, params)
             scale = [s[4] for s in SITES]
-            rho, p = spearmanr(final_n, scale)
+            rho, p = si.spearman_known(final_n, scale)
             n_others_zero = sum(1 for x in final_n[2:] if x == 0)
             print(f'{nb:6.3f} {nt:4d} {final_n[0]:4d} {final_n[8]:4d} '
                   f'{final_n[2]:4d} {final_n[3]:4d} {final_n[4]:4d} '

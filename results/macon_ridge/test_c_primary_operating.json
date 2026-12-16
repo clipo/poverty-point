@@ -1,0 +1,293 @@
+{
+  "generated_by": "scripts/analysis/macon_ridge_alignment.py",
+  "tag": "primary",
+  "design": "docs/superpowers/specs/2026-11-19-macon-ridge-locality-design.md section 6, amendments 9-15",
+  "inputs": {
+    "escarpment": "saucier",
+    "escarpment_parts": 1,
+    "escarpment_length_m": 15411.254489424136,
+    "crs": "EPSG:26915"
+  },
+  "smooth_m": 250.0,
+  "excluded": [
+    "D"
+  ],
+  "mounds": [
+    "Motley",
+    "B",
+    "C",
+    "A",
+    "E",
+    "Lower Jackson"
+  ],
+  "s_range_m": [
+    2982.7327745054904,
+    11802.874833662583
+  ],
+  "n_sim": 100000,
+  "n_heldout": 2000,
+  "seed": 20261120,
+  "model_D_angle_prior": {
+    "center_azimuth_deg": 9.156831365148548,
+    "half_width_deg": 30.0,
+    "bearing_window": [
+      647750.0,
+      3608220.0,
+      650750.0,
+      3616500.0
+    ]
+  },
+  "operating_characteristics": {
+    "validation": {
+      "10": {
+        "share_BF_gt_1_heldout_D": 1.0,
+        "share_BF_lt_1_heldout_E": 0.849
+      },
+      "25": {
+        "share_BF_gt_1_heldout_D": 0.9815,
+        "share_BF_lt_1_heldout_E": 0.849
+      },
+      "50": {
+        "share_BF_gt_1_heldout_D": 0.9055,
+        "share_BF_lt_1_heldout_E": 0.8345
+      }
+    },
+    "validation_passed": true,
+    "decision_rates_heldout_E": {
+      "supported": {
+        "rate": 0.0,
+        "count": 0,
+        "n": 2000,
+        "interval_95": [
+          0.0,
+          0.001996007984031936
+        ]
+      },
+      "not supported": {
+        "rate": 0.7455,
+        "count": 1491,
+        "n": 2000,
+        "interval_95": [
+          0.7255435418611044,
+          0.764476418218736
+        ]
+      },
+      "inconclusive": {
+        "rate": 0.233,
+        "count": 466,
+        "n": 2000,
+        "interval_95": [
+          0.21463868628687377,
+          0.2524271819765993
+        ]
+      },
+      "undetermined (Monte Carlo)": {
+        "rate": 0.0215,
+        "count": 43,
+        "n": 2000,
+        "interval_95": [
+          0.01590499718505848,
+          0.02900518245566008
+        ]
+      }
+    },
+    "decision_rates_heldout_D": {
+      "10": {
+        "supported": {
+          "rate": 0.0,
+          "count": 0,
+          "n": 2000,
+          "interval_95": [
+            0.0,
+            0.001996007984031936
+          ]
+        },
+        "not supported": {
+          "rate": 0.0,
+          "count": 0,
+          "n": 2000,
+          "interval_95": [
+            0.0,
+            0.001996007984031936
+          ]
+        },
+        "inconclusive": {
+          "rate": 1.0,
+          "count": 2000,
+          "n": 2000,
+          "interval_95": [
+            0.9980039920159679,
+            0.9999999999999998
+          ]
+        },
+        "undetermined (Monte Carlo)": {
+          "rate": 0.0,
+          "count": 0,
+          "n": 2000,
+          "interval_95": [
+            0.0,
+            0.001996007984031936
+          ]
+        }
+      },
+      "25": {
+        "supported": {
+          "rate": 0.0,
+          "count": 0,
+          "n": 2000,
+          "interval_95": [
+            0.0,
+            0.001996007984031936
+          ]
+        },
+        "not supported": {
+          "rate": 0.004,
+          "count": 8,
+          "n": 2000,
+          "interval_95": [
+            0.002001335411697438,
+            0.007978704508462242
+          ]
+        },
+        "inconclusive": {
+          "rate": 0.995,
+          "count": 1990,
+          "n": 2000,
+          "interval_95": [
+            0.9907095025732986,
+            0.9973144495225098
+          ]
+        },
+        "undetermined (Monte Carlo)": {
+          "rate": 0.001,
+          "count": 2,
+          "n": 2000,
+          "interval_95": [
+            0.0002679906576421613,
+            0.0037240253104217106
+          ]
+        }
+      },
+      "50": {
+        "supported": {
+          "rate": 0.0,
+          "count": 0,
+          "n": 2000,
+          "interval_95": [
+            0.0,
+            0.001996007984031936
+          ]
+        },
+        "not supported": {
+          "rate": 0.0305,
+          "count": 61,
+          "n": 2000,
+          "interval_95": [
+            0.023697638572059348,
+            0.03917661292494664
+          ]
+        },
+        "inconclusive": {
+          "rate": 0.9585,
+          "count": 1917,
+          "n": 2000,
+          "interval_95": [
+            0.9486274734694266,
+            0.9665421872092163
+          ]
+        },
+        "undetermined (Monte Carlo)": {
+          "rate": 0.011,
+          "count": 22,
+          "n": 2000,
+          "interval_95": [
+            0.007215035368022416,
+            0.01673706044036082
+          ]
+        }
+      }
+    },
+    "attainable_over_all_windows": {
+      "scan_step_m": 0.1,
+      "scan_max_dstar_m": 472.20000000000005,
+      "by_sigma_tau": {
+        "10": {
+          "max_BF_point_estimate": 5.64414338131527,
+          "at_dstar_m": 0.0,
+          "max_interval_lower_bound": 5.5677302889607185,
+          "max_lower_bound_at_dstar_m": 0.0,
+          "share_of_scanned_dstar_supported": 0.0,
+          "BF_at_dstar_0": 5.64414338131527,
+          "interval_at_dstar_0": [
+            5.5677302889607185,
+            5.721605188384821
+          ]
+        },
+        "25": {
+          "max_BF_point_estimate": 5.571493084956252,
+          "at_dstar_m": 0.0,
+          "max_interval_lower_bound": 5.495958473899663,
+          "max_lower_bound_at_dstar_m": 0.0,
+          "share_of_scanned_dstar_supported": 0.0,
+          "BF_at_dstar_0": 5.571493084956252,
+          "interval_at_dstar_0": [
+            5.495958473899663,
+            5.6480658183885035
+          ]
+        },
+        "50": {
+          "max_BF_point_estimate": 5.164832063223257,
+          "at_dstar_m": 0.0,
+          "max_interval_lower_bound": 5.09421774882507,
+          "max_lower_bound_at_dstar_m": 0.0,
+          "share_of_scanned_dstar_supported": 0.0,
+          "BF_at_dstar_0": 5.164832063223257,
+          "interval_at_dstar_0": [
+            5.09421774882507,
+            5.236425209238738
+          ]
+        }
+      },
+      "supported_attainable_all_scales": false,
+      "dstar_supported_all_scales_m": null
+    },
+    "supported_attainable": false,
+    "rejection_rate_E": 0.20434999999999998,
+    "rejection_rate_D": {
+      "10": 0.728615,
+      "25": 0.7280049999999999,
+      "50": 0.7245524999999999
+    },
+    "P_E_dstar_eq_0": 0.138,
+    "dstar_quantiles_E": [
+      0.0,
+      25.58484692370257,
+      65.1616823699951,
+      114.52495651828212,
+      193.94784197320612
+    ],
+    "dstar_quantiles_D": {
+      "10": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "25": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "50": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        21.83208235992641
+      ]
+    }
+  }
+}

@@ -42,24 +42,29 @@ from poverty_point.signaling_core import (  # noqa: E402
     critical_adoption_fraction, critical_threshold, fitness_advantage,
 )
 
+import sys as _sys
+_sys.path.insert(0, str(__import__('pathlib').Path(__file__).resolve().parent))
+from fig_style import apply_style, panel_label, OI, C_AGG, C_IND, light_grid  # noqa: E402
+
 DATA_FILE = PROJECT_ROOT / 'results' / 'ablation' / 'initial_adoption_experiment.json'
 OUTPUT_DIR = PROJECT_ROOT / 'figures' / 'supplemental'
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
 # Publication formatting
-plt.rcParams['font.family'] = 'sans-serif'
-plt.rcParams['font.size'] = 10
+apply_style(10)
 
 # Colorblind-safe (Okabe-Ito) colors, one per sigma series. 0.47 and 0.49
 # were added with those sweep targets (Ruling P2-12); without entries here
 # both would fall back to the same gray and be indistinguishable. The three
 # original series keep their colors.
 SIGMA_COLORS = {
-    '0.45': '#0072B2',  # blue
-    '0.47': '#56B4E9',  # sky blue
-    '0.49': '#CC79A7',  # reddish purple
-    '0.5': '#D55E00',   # vermillion
-    '0.55': '#009E73',  # bluish green
+    '0.45': OI['blue'],  # blue
+    '0.47': OI['sky'],  # sky blue
+    '0.49': OI['purple'],  # reddish purple
+    '0.5': OI['vermillion'],   # vermillion
+    '0.55': OI['green'],  # bluish green
+    '0.6': OI['orange'],
+    '0.64': OI['black'],
 }
 
 
@@ -95,7 +100,7 @@ def create_figure(data):
 
     # constrained_layout, not bbox_inches='tight', so the saved canvas is
     # exactly the declared 7 in (2100 px at 300 dpi).
-    fig, ax = plt.subplots(1, 1, figsize=(7.0, 5.2), constrained_layout=True)
+    fig, ax = plt.subplots(1, 1, figsize=(7.0, 4.9), constrained_layout=True)
 
     printed = []
     for sigma in sigma_targets:
@@ -117,28 +122,31 @@ def create_figure(data):
         else:
             label = (f'realized $\\sigma$ = {realized:.3f}'
                      f' ($\\phi^*$ = {phi_star:.2f})')
-        ax.errorbar(phi0_grid, means, yerr=stds, marker='o', markersize=6,
-                    color=color, linewidth=1.6, capsize=3, label=label)
+        ax.errorbar(phi0_grid, means, yerr=stds, marker='o', markersize=5,
+                    color=color, linewidth=1.6, capsize=3, label=label,
+                    zorder=3)
 
         if phi_star is not None:
             ax.axvline(phi_star, color=color, linestyle='--', linewidth=1.2,
-                       alpha=0.7)
-            ax.annotate(f'$\\phi^*$ = {phi_star:.2f}', xy=(phi_star, 0.02),
-                        fontsize=8, color=color, ha='right', va='bottom',
+                       alpha=0.8, zorder=1)
+            ax.annotate(f'$\\phi^*$ = {phi_star:.2f}', xy=(phi_star, 0.06),
+                        xytext=(-3, 0), textcoords='offset points',
+                        fontsize=9, color=color, ha='right', va='bottom',
                         rotation=90)
         printed.append((sigma, realized, phi_star, adv_full, means, stds))
 
     # Parity reference. Labelled so it is not an unexplained line on the panel.
-    ax.axhline(0.5, color='gray', linestyle=':', linewidth=0.8, zorder=0,
+    ax.axhline(0.5, color=OI['gray'], linestyle=':', linewidth=0.9, zorder=0,
                label='parity (half the bands aggregating)')
     ax.set_xlabel('Initial adoption fraction $\\phi_0$')
     ax.set_ylabel('Final adoption fraction after 200 years')
     ax.set_xlim(0.0, 1.0)
     ax.set_ylim(0.0, 1.0)
-    ax.legend(loc='upper left', fontsize=8, frameon=True, framealpha=0.9)
-    ax.spines['top'].set_visible(False)
-    ax.spines['right'].set_visible(False)
-    ax.grid(axis='y', linestyle=':', linewidth=0.5, alpha=0.4)
+    ax.set_xlim(0.0, 1.02)
+    # Below the axes: inside the panel the six-entry key covered part of
+    # one series wherever it was placed.
+    ax.legend(loc='upper center', bbox_to_anchor=(0.5, -0.14), ncol=2,
+              fontsize=8, frameon=False)
 
     print(f"sigma* = {sigma_star:.4f} (epsilon {epsilon}, n_agg {n_agg}); "
           f"epsilon_applied = {data.get('epsilon_applied')}")

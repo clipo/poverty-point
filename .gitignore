@@ -75,3 +75,9 @@ data/lidar/**/*.laz
 data/lidar/**/*.aux.xml
 figures/lidar/*_hillshade.png
 figures/lidar/*_lrm.png
+
+# HydroRIVERS raw download (see data/hydrography/README.md)
+data/hydrography/hydrorivers/
+
+# Macon Ridge test caches (regenerable)
+results/macon_ridge/cache/

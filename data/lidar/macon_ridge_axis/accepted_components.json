@@ -1,0 +1,96 @@
+{
+  "_note": "Macon Ridge Test C footprints (design section 6, amendment 12). Accepted by the author on 2026-11-19 after inspecting figures/lidar/macon_ridge_axis_footprints.png. Delineation: scripts/lidar/macon_ridge_footprints.py. Each accepted entry carries geometry_sha256 and crs (added 2026-11-19, repair check F3), computed from the accepted footprints.geojson; export requires the regenerated polygon to match them.",
+  "_figure": "figures/lidar/macon_ridge_axis_footprints.png",
+  "Motley": {
+    "accepted": true,
+    "identification": "DEM peak, 2.25 km N of the site coordinate; Ortmann 2010:659 gives ~2.3 km",
+    "summit_utm15n": [
+      649632,
+      3614376
+    ],
+    "height_above_base_m": 16.77,
+    "threshold_m": 1.0,
+    "area_m2": 31740,
+    "geometry_sha256": "6eacd28cf6c481d2cf47e3e85e0962c49e83d6a031b5a54188bc43d808ce8e43",
+    "crs": "EPSG:26915"
+  },
+  "B": {
+    "accepted": true,
+    "identification": "DEM peak, conical mound north of the ridges",
+    "summit_utm15n": [
+      649082,
+      3612616
+    ],
+    "height_above_base_m": 4.97,
+    "threshold_m": 0.5,
+    "area_m2": 4054,
+    "geometry_sha256": "559a16c8bdacb899877faaccf24a64a52e371b623b8f6fe7a874c41e07972af2",
+    "crs": "EPSG:26915"
+  },
+  "C": {
+    "accepted": true,
+    "identification": "author-supplied 32.637633 N, 91.404333 W and 32 38 17.82 N, 91 24 13.71 W (649723, 3612313), 55 m SW and 61 m N of the only raised feature; Ortmann 2010:668 (bluff edge, ~60 m N-S, a couple of meters high)",
+    "summit_utm15n": [
+      649724,
+      3612252
+    ],
+    "height_above_base_m": 2.02,
+    "threshold_m": 0.5,
+    "area_m2": 1469,
+    "geometry_sha256": "7c5c09983781ef64c6ffd4a9a4f1a3c3f220bc0d27535d990cc54554e8750867",
+    "crs": "EPSG:26915"
+  },
+  "A": {
+    "accepted": true,
+    "identification": "DEM peak, 22 m residual relief",
+    "summit_utm15n": [
+      649034,
+      3611968
+    ],
+    "height_above_base_m": 20.66,
+    "threshold_m": 2.0,
+    "area_m2": 28206,
+    "geometry_sha256": "847ecbc6ec7325489165ca675f04983aa6a83528e7632b7f366ac295cb823178",
+    "crs": "EPSG:26915"
+  },
+  "D": {
+    "accepted": true,
+    "identification": "author-supplied 32 38 01.98 N, 91 24 03.92 W (an earlier author coordinate, 32 38.049 N, 91 24.118 W, lay 91 m WNW on flat ground); Ortmann 2010:666-667 (~40 x 35 m, flat-topped, at the end of Ridge 1 south)",
+    "summit_utm15n": [
+      649972,
+      3611816
+    ],
+    "height_above_base_m": 1.35,
+    "threshold_m": 0.5,
+    "area_m2": 1178,
+    "inventory_note": "Excluded from the primary Test C inventory (amendment 13): Ortmann 2010:667, 674 identifies the lower stage as a ridge segment and the mound as Late Woodland or later. Used in the sensitivity run.",
+    "geometry_sha256": "133d4de6ab43434433117e3a5321e4cd2a544d824f14e37cc0fb67239ee57a6d",
+    "crs": "EPSG:26915"
+  },
+  "E": {
+    "accepted": true,
+    "identification": "DEM peak, low platform south of Mound A",
+    "summit_utm15n": [
+      649112,
+      3611564
+    ],
+    "height_above_base_m": 3.76,
+    "threshold_m": 1.5,
+    "area_m2": 12422,
+    "geometry_sha256": "02de5d6cd18c16f498eb2143e0800887073b4cbcb3af1ddc920a6b607fb4e86c",
+    "crs": "EPSG:26915"
+  },
+  "Lower Jackson": {
+    "accepted": true,
+    "identification": "data/site_coordinates.csv (16WC10)",
+    "summit_utm15n": [
+      649104,
+      3609224
+    ],
+    "height_above_base_m": 3.11,
+    "threshold_m": 0.5,
+    "area_m2": 1325,
+    "geometry_sha256": "10745a65dbbcbf18fb58ba0bdc0d9b2c0af202dc621c4225f2c96f7176dbf5ef",
+    "crs": "EPSG:26915"
+  }
+}

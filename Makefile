@@ -16,7 +16,7 @@ PYTHON ?= .venv/bin/python
 SCRIPTS_FIG := scripts/figure_generation
 SCRIPTS_ANA := scripts/analysis
 
-.PHONY: all figures sweeps calibration analyses manifest manuscript clean help
+.PHONY: all figures sweeps calibration analyses manifest manuscript clean help connectivity-inputs macon-ridge-a macon-ridge-c
 
 help:
 	@echo "Poverty Point Costly Signaling reproducibility targets:"
@@ -62,6 +62,7 @@ figures:
 	$(PYTHON) $(SCRIPTS_FIG)/create_figure_12_gis_ecoregions.py       # output: figure_13_gis_ecoregions
 	$(PYTHON) $(SCRIPTS_FIG)/create_figure_13_multi_drainage.py       # output: figure_14_multi_drainage
 	$(PYTHON) $(SCRIPTS_FIG)/create_figure_14_seasonal_phenology.py   # writes figure_15_seasonal_phenology.* directly
+	$(PYTHON) $(SCRIPTS_FIG)/create_figure_16_connectivity.py         # needs results/connectivity/ (make analyses)
 	# Supplemental figures (output: figures/supplemental/figure_SNN_*.{png,pdf})
 	# NOTE: output stems match the supplemental figure numbers as of 2026-09-03.
 	# The script names do not: create_figure_S03_price_decomposition.py writes
@@ -76,12 +77,14 @@ figures:
 	$(PYTHON) $(SCRIPTS_FIG)/create_figure_S01_sensitivity_tornado.py
 	$(PYTHON) $(SCRIPTS_FIG)/create_figure_S02_joint_mc_diagnostic.py
 	$(PYTHON) $(SCRIPTS_FIG)/create_figure_S03_price_decomposition.py
+	$(PYTHON) $(SCRIPTS_FIG)/create_figure_S03_conceptual_signaling_system.py
 	$(PYTHON) $(SCRIPTS_FIG)/create_figure_S04_factorial_ablation.py
 	$(PYTHON) $(SCRIPTS_FIG)/create_figure_S05_ablation_n20.py
 	$(PYTHON) $(SCRIPTS_FIG)/create_figures_S06_S07_sigma_sweeps.py
 	$(PYTHON) $(SCRIPTS_FIG)/create_figure_S08_obligation_network.py  # runs its own 500-yr simulation
 	$(PYTHON) $(SCRIPTS_FIG)/create_figure_S09_exotic_distance_decay.py
 	$(PYTHON) $(SCRIPTS_FIG)/create_figure_S10_initial_adoption.py
+	$(PYTHON) $(SCRIPTS_FIG)/create_figure_S12_tree_ring_drought.py  # needs the Stahle et al. 2013 workbook in pdfs/
 
 # --- Calibration (Figure 12; ~15-30 min without --from-cache) --------------
 # `make figures` above calls create_figure_12_calibration.py --from-cache,
@@ -90,7 +93,7 @@ figures:
 # target to actually regenerate that JSON (32 simulations).
 
 calibration:
-	$(PYTHON) $(SCRIPTS_FIG)/create_figure_12_calibration.py
+	$(PYTHON) $(SCRIPTS_FIG)/create_figure_12_calibration.py --rerun
 
 # --- Analyses (closed-form; fast) -------------------------------------------
 
@@ -98,8 +101,9 @@ analyses:
 	$(PYTHON) $(SCRIPTS_ANA)/gis_epsilon.py
 	$(PYTHON) $(SCRIPTS_ANA)/gis_epsilon_eparegions.py
 	$(PYTHON) $(SCRIPTS_ANA)/gis_epsilon_categorical.py
+	$(PYTHON) $(SCRIPTS_ANA)/gis_buffer_sensitivity.py
 	$(PYTHON) $(SCRIPTS_ANA)/calculate_sigma_comparison.py
-	$(PYTHON) $(SCRIPTS_ANA)/distance_decay_test.py
+	$(PYTHON) $(SCRIPTS_ANA)/gibson_griffing_table2_shares.py
 	$(PYTHON) $(SCRIPTS_ANA)/tier3_extensions.py
 	$(PYTHON) $(SCRIPTS_ANA)/axis_audit.py
 	$(PYTHON) $(SCRIPTS_ANA)/coupling_sensitivity.py
@@ -112,6 +116,38 @@ analyses:
 	$(PYTHON) $(SCRIPTS_ANA)/bayesian_threshold_posterior.py
 	$(PYTHON) $(SCRIPTS_ANA)/regime_switching_simulation.py
 	$(PYTHON) $(SCRIPTS_ANA)/seasonal_aggregation_timing.py
+	$(PYTHON) $(SCRIPTS_ANA)/canonical_threshold_table.py
+	$(PYTHON) $(SCRIPTS_ANA)/mound_a_labor.py
+	$(PYTHON) $(SCRIPTS_ANA)/decision_map_fixed_points.py
+	$(PYTHON) $(SCRIPTS_ANA)/threshold_probability_simulated.py
+	$(PYTHON) $(SCRIPTS_ANA)/partial_correlation_eps_nagg.py
+	$(PYTHON) $(SCRIPTS_ANA)/predicted_scale_ratios.py
+	$(PYTHON) $(SCRIPTS_ANA)/phenology_epsilon_test.py
+	$(PYTHON) $(SCRIPTS_ANA)/per_event_labor_scaling.py
+	$(PYTHON) $(SCRIPTS_ANA)/regional_band_allocation.py
+	$(PYTHON) $(SCRIPTS_ANA)/regional_band_allocation_sensitivity.py
+	$(PYTHON) $(SCRIPTS_ANA)/connectivity_analysis.py
+
+# Rebuilds the connectivity inputs from the HydroRIVERS download
+# (see data/hydrography/README.md). Not part of `all`.
+connectivity-inputs:
+	$(PYTHON) $(SCRIPTS_ANA)/connectivity_prepare.py
+
+# Macon Ridge locality tests (design 2026-11-19). Not part of `all`; run only
+# after the Codex build audit. The axis DEM is fetched with
+#   scripts/lidar/fetch_dem_windows.py --bbox 647750 3608220 650750 3616500 --zone 15 --slug macon_ridge_axis
+macon-ridge-a:
+	$(PYTHON) $(SCRIPTS_ANA)/macon_ridge_prepare.py
+	$(PYTHON) $(SCRIPTS_ANA)/macon_ridge_location.py
+	$(PYTHON) $(SCRIPTS_ANA)/macon_ridge_connectivity.py
+
+macon-ridge-c:
+	$(PYTHON) scripts/lidar/macon_ridge_footprints.py
+	$(PYTHON) $(SCRIPTS_ANA)/macon_ridge_alignment.py
+	$(PYTHON) $(SCRIPTS_ANA)/macon_ridge_alignment.py --include-all
+	$(PYTHON) $(SCRIPTS_ANA)/macon_ridge_alignment.py --escarpment dem
+	$(PYTHON) $(SCRIPTS_ANA)/macon_ridge_alignment.py --smooth 100
+	$(PYTHON) $(SCRIPTS_ANA)/macon_ridge_alignment.py --smooth 500
 
 manifest:
 	$(PYTHON) scripts/analysis/build_results_manifest.py

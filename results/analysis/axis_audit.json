@@ -4,17 +4,17 @@
     "sigma": 0.64,
     "epsilon": 0.35,
     "sigma_site": 0.41600000000000004,
-    "sigma_star": 0.48681440118976277,
-    "sigma_site_star": 0.3164293607733458,
-    "ratio_regional": 1.3146694067304814
+    "sigma_star": 0.4880254976990399,
+    "sigma_site_star": 0.31721657350437593,
+    "ratio_regional": 1.311406889634855
   },
   "wb": {
     "sigma": 0.56,
     "epsilon": 0.43,
     "sigma_site": 0.3192,
-    "sigma_star": 0.4734404178547917,
-    "sigma_site_star": 0.2698610381772313,
-    "ratio_regional": 1.1828309938923656
+    "sigma_star": 0.4746321545337103,
+    "sigma_site_star": 0.2705403280842149,
+    "ratio_regional": 1.179861066408695
   },
   "old_sweep_targets": {
     "0.2": {

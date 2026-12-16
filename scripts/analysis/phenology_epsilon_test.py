@@ -84,7 +84,7 @@ def main():
     print('-' * 90)
     for r in rows:
         print(f'{r["name"]:22s} {r["eps_static"]:7.3f} {r["eps_phen"]:7.3f} '
-              f'{r["peak_count"]:5d} {r["monument_scale"]:5d} '
+              f'{r["peak_count"]:5d} {str(r["monument_scale"]):>5s} '
               f'{r["sigma_star_static"]:7.3f} {r["sigma_star_phen"]:7.3f} '
               f'{r["margin_static"]:7.3f} {r["margin_phen"]:7.3f}')
 
@@ -94,11 +94,11 @@ def main():
     margin_static = [r['margin_static'] for r in rows]
     margin_phen = [r['margin_phen'] for r in rows]
 
-    rho_eps_static, p_eps_static = spearmanr(eps_static, scale)
-    rho_eps_phen, p_eps_phen = spearmanr(eps_phen, scale)
-    rho_margin_static, p_margin_static = spearmanr(margin_static, scale)
-    rho_margin_phen, p_margin_phen = spearmanr(margin_phen, scale)
-    rho_peaks, p_peaks = spearmanr([r['peak_count'] for r in rows], scale)
+    rho_eps_static, p_eps_static = si.spearman_known(eps_static, scale)
+    rho_eps_phen, p_eps_phen = si.spearman_known(eps_phen, scale)
+    rho_margin_static, p_margin_static = si.spearman_known(margin_static, scale)
+    rho_margin_phen, p_margin_phen = si.spearman_known(margin_phen, scale)
+    rho_peaks, p_peaks = si.spearman_known([r['peak_count'] for r in rows], scale)
 
     print()
     print('Spearman rank correlations against observed ordinal monument scale:')
@@ -123,15 +123,15 @@ def main():
             },
             'spearman': {
                 'eps_static_vs_scale': {'rho': float(rho_eps_static),
-                                        'p': float(p_eps_static), 'n': len(rows)},
+                                        'p': float(p_eps_static), 'n': si.n_known(scale)},
                 'eps_phen_vs_scale': {'rho': float(rho_eps_phen),
-                                      'p': float(p_eps_phen), 'n': len(rows)},
+                                      'p': float(p_eps_phen), 'n': si.n_known(scale)},
                 'margin_static_vs_scale': {'rho': float(rho_margin_static),
-                                           'p': float(p_margin_static), 'n': len(rows)},
+                                           'p': float(p_margin_static), 'n': si.n_known(scale)},
                 'margin_phen_vs_scale': {'rho': float(rho_margin_phen),
-                                         'p': float(p_margin_phen), 'n': len(rows)},
+                                         'p': float(p_margin_phen), 'n': si.n_known(scale)},
                 'peaks_vs_scale': {'rho': float(rho_peaks),
-                                   'p': float(p_peaks), 'n': len(rows)},
+                                   'p': float(p_peaks), 'n': si.n_known(scale)},
             },
         }, f, indent=2)
     print(f'\nWrote {out_file}')

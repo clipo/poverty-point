@@ -47,11 +47,118 @@
     "Nov",
     "Dec"
   ],
-  "top3_predicted_aggregation_months": [
-    "Oct",
-    "Sep",
-    "Nov"
+  "rank_groups": [
+    {
+      "share": 0.999382738,
+      "months": [
+        "Sep",
+        "Oct"
+      ]
+    },
+    {
+      "share": 0.987746325,
+      "months": [
+        "Feb",
+        "Mar",
+        "Apr",
+        "May",
+        "Aug",
+        "Nov"
+      ]
+    },
+    {
+      "share": 0.800528378,
+      "months": [
+        "Jun",
+        "Jul",
+        "Dec"
+      ]
+    },
+    {
+      "share": 0.166533086,
+      "months": [
+        "Jan"
+      ]
+    }
   ],
+  "mast_window_sensitivity": {
+    "Sep-Nov": {
+      "rank_groups": [
+        {
+          "share": 0.999382738,
+          "months": [
+            "Sep",
+            "Oct"
+          ]
+        },
+        {
+          "share": 0.987746325,
+          "months": [
+            "Feb",
+            "Mar",
+            "Apr",
+            "May",
+            "Aug",
+            "Nov"
+          ]
+        },
+        {
+          "share": 0.800528378,
+          "months": [
+            "Jun",
+            "Jul",
+            "Dec"
+          ]
+        },
+        {
+          "share": 0.166533086,
+          "months": [
+            "Jan"
+          ]
+        }
+      ],
+      "fall_winter_share": 0.8235532650270269,
+      "spring_summer_share": 0.925340342449139
+    },
+    "Sep-Dec": {
+      "rank_groups": [
+        {
+          "share": 0.999382738,
+          "months": [
+            "Sep",
+            "Oct"
+          ]
+        },
+        {
+          "share": 0.987746325,
+          "months": [
+            "Feb",
+            "Mar",
+            "Apr",
+            "May",
+            "Aug",
+            "Nov",
+            "Dec"
+          ]
+        },
+        {
+          "share": 0.800528378,
+          "months": [
+            "Jun",
+            "Jul"
+          ]
+        },
+        {
+          "share": 0.166533086,
+          "months": [
+            "Jan"
+          ]
+        }
+      ],
+      "fall_winter_share": 0.8547562562013461,
+      "spring_summer_share": 0.925340342449139
+    }
+  },
   "fall_winter_share": 0.8235532650270269,
   "spring_summer_share": 0.925340342449139,
   "fw_vs_ss_ratio": 0.8900003893132901,

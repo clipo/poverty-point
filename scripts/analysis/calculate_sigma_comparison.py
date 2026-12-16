@@ -57,7 +57,8 @@ def calculate_sigma(frequency: float, magnitude: float) -> float:
 
 def calculate_sigma_with_uncertainty(frequency: float, magnitude: float,
                                       freq_std: float = None, mag_std: float = None,
-                                      n_samples: int = 10000) -> dict:
+                                      n_samples: int = 10000,
+                                      seed: int = 20261117) -> dict:
     """
     Calculate σ with uncertainty propagation via Monte Carlo simulation.
 
@@ -85,10 +86,15 @@ def calculate_sigma_with_uncertainty(frequency: float, magnitude: float,
         mag_std = magnitude * 0.15  # 15% uncertainty
 
     # Monte Carlo sampling
-    freq_samples = np.random.normal(frequency, freq_std, n_samples)
+    # Seeded so the printed interval is reproducible (Codex audit
+    # 2026-11-16, finding F3). The interval reflects independent normal
+    # uncertainty on the recurrence interval and the magnitude, and nothing
+    # else: no dating error and no proxy-to-parameter model is propagated.
+    rng = np.random.default_rng(seed)
+    freq_samples = rng.normal(frequency, freq_std, n_samples)
     freq_samples = np.clip(freq_samples, 1, 50)  # Physical bounds
 
-    mag_samples = np.random.normal(magnitude, mag_std, n_samples)
+    mag_samples = rng.normal(magnitude, mag_std, n_samples)
     mag_samples = np.clip(mag_samples, 0.1, 0.9)  # Physical bounds
 
     sigma_samples = np.array([calculate_sigma(f, m) for f, m in zip(freq_samples, mag_samples)])

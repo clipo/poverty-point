@@ -11,10 +11,10 @@
   },
   "marginal_contribution_note": "Under the canonical core the joint M_g(eps, n_agg, alpha) prediction ranks the eleven sites in exactly n_agg order for all three epsilon operationalizations, so every marginal contribution is exactly zero. \u00a7S17.5 still reports -0.019 (static), +0.015 (phenology) and +0.029 (water-route) from the pre-canonical parameterization.",
   "resolution_limit": {
-    "n_ordinal_scale": 11,
+    "n_ordinal_scale": 10,
     "n_volume": 6,
     "n_controls": 1,
-    "fisher_z_se_ordinal_scale": 0.3779644730092272,
+    "fisher_z_se_ordinal_scale": 0.4082482904638631,
     "fisher_z_se_volume": 0.7071067811865475,
     "note": "every partial 95% interval in this file contains zero except the static-versus-ordinal-scale cell under Table 2's coding. The volume rows run on six sites, not eleven: under ruling R5 five sites have no verified volume and are dropped rather than zero-filled, which raises the standard error further."
   },
@@ -82,12 +82,12 @@
   ],
   "published_coding": {
     "coding": "Table 2 published coding (coastal eps = 0.40, Table 2 monument classes)",
-    "n_sites": 11,
+    "n_sites": 10,
     "n_sites_with_volume": 6,
     "n_agg_alone": {
-      "rho_vs_ordinal_scale": 0.8515015117786953,
+      "rho_vs_ordinal_scale": 0.8694583873410731,
       "rho_vs_volume": 0.8060599359358184,
-      "n_ordinal_scale": 11,
+      "n_ordinal_scale": 10,
       "n_volume": 6
     },
     "rows": [
@@ -108,29 +108,29 @@
         ],
         "ordinal_scale": {
           "zero_order_spearman_eps_vs_outcome": {
-            "rho": 0.6181674021645308,
-            "p": 0.04265179256452414,
+            "rho": 0.5866072106954828,
+            "p": 0.07465988325442836,
             "fisher_z_ci95": [
-              0.029073525844993967,
-              0.8885481618747504
+              -0.0682131682620242,
+              0.8881874153447317
             ],
-            "fisher_z_se": 0.35355339059327373
+            "fisher_z_se": 0.3779644730092272
           },
           "partial_spearman_eps_vs_outcome_given_n_agg": {
-            "rho": 0.8408546408534322,
+            "rho": 0.880250255343942,
             "fisher_z_ci95": [
-              0.4488720817709893,
-              0.9614604924056357
+              0.5202818080898414,
+              0.9746172474441316
             ],
-            "fisher_z_se": 0.3779644730092272,
-            "n": 11,
+            "fisher_z_se": 0.4082482904638631,
+            "n": 10,
             "n_controls": 1,
             "definition": "first-order rank-partial correlation; the quantity Table 3 column heading and \u00a76.6 describe"
           },
           "marginal_contribution_joint_minus_n_agg_alone": {
             "value": 0.0,
-            "joint_rho": 0.8515015117786953,
-            "n_agg_alone_rho": 0.8515015117786953,
+            "joint_rho": 0.8694583873410731,
+            "n_agg_alone_rho": 0.8694583873410731,
             "definition": "Spearman rho of the joint M_g(eps, n_agg, alpha) prediction minus Spearman rho of n_agg alone; the statistic \u00a7S17.5 reports"
           }
         },
@@ -180,29 +180,29 @@
         ],
         "ordinal_scale": {
           "zero_order_spearman_eps_vs_outcome": {
-            "rho": -0.04826587280883124,
-            "p": 0.8879318197571042,
+            "rho": 0.04225456891223992,
+            "p": 0.9077329861369914,
             "fisher_z_ci95": [
-              -0.6299029956183754,
-              0.5680563554177326
+              -0.6034256214626301,
+              0.6544689914895019
             ],
-            "fisher_z_se": 0.35355339059327373
+            "fisher_z_se": 0.3779644730092272
           },
           "partial_spearman_eps_vs_outcome_given_n_agg": {
-            "rho": -0.14931640047719347,
+            "rho": -0.03634631745330888,
             "fisher_z_ci95": [
-              -0.7120046301967056,
-              0.5301512961954432
+              -0.6839583791968279,
+              0.643303698591614
             ],
-            "fisher_z_se": 0.3779644730092272,
-            "n": 11,
+            "fisher_z_se": 0.4082482904638631,
+            "n": 10,
             "n_controls": 1,
             "definition": "first-order rank-partial correlation; the quantity Table 3 column heading and \u00a76.6 describe"
           },
           "marginal_contribution_joint_minus_n_agg_alone": {
             "value": 0.0,
-            "joint_rho": 0.8515015117786953,
-            "n_agg_alone_rho": 0.8515015117786953,
+            "joint_rho": 0.8694583873410731,
+            "n_agg_alone_rho": 0.8694583873410731,
             "definition": "Spearman rho of the joint M_g(eps, n_agg, alpha) prediction minus Spearman rho of n_agg alone; the statistic \u00a7S17.5 reports"
           }
         },
@@ -252,29 +252,29 @@
         ],
         "ordinal_scale": {
           "zero_order_spearman_eps_vs_outcome": {
-            "rho": 0.5110086975214218,
-            "p": 0.10818189544763882,
+            "rho": 0.5870656204609781,
+            "p": 0.07437728820766906,
             "fisher_z_ci95": [
-              -0.1281494087492694,
-              0.8502476493742376
+              -0.06751719133673363,
+              0.8883349404032701
             ],
-            "fisher_z_se": 0.35355339059327373
+            "fisher_z_se": 0.3779644730092272
           },
           "partial_spearman_eps_vs_outcome_given_n_agg": {
-            "rho": 0.2393176361277542,
+            "rho": 0.38900761416628704,
             "fisher_z_ci95": [
-              -0.4595546740580664,
-              0.7551564506475913
+              -0.3709478873567143,
+              0.8369139430371988
             ],
-            "fisher_z_se": 0.3779644730092272,
-            "n": 11,
+            "fisher_z_se": 0.4082482904638631,
+            "n": 10,
             "n_controls": 1,
             "definition": "first-order rank-partial correlation; the quantity Table 3 column heading and \u00a76.6 describe"
           },
           "marginal_contribution_joint_minus_n_agg_alone": {
             "value": 0.0,
-            "joint_rho": 0.8515015117786953,
-            "n_agg_alone_rho": 0.8515015117786953,
+            "joint_rho": 0.8694583873410731,
+            "n_agg_alone_rho": 0.8694583873410731,
             "definition": "Spearman rho of the joint M_g(eps, n_agg, alpha) prediction minus Spearman rho of n_agg alone; the statistic \u00a7S17.5 reports"
           }
         },
@@ -311,12 +311,12 @@
   },
   "superseded_coding": {
     "coding": "Superseded coding (coastal eps = 0.30, pre-A8 ordinal codes)",
-    "n_sites": 11,
+    "n_sites": 10,
     "n_sites_with_volume": 6,
     "n_agg_alone": {
-      "rho_vs_ordinal_scale": 0.8665148593456509,
+      "rho_vs_ordinal_scale": 0.8880154438811458,
       "rho_vs_volume": 0.8060599359358184,
-      "n_ordinal_scale": 11,
+      "n_ordinal_scale": 10,
       "n_volume": 6
     },
     "rows": [
@@ -337,29 +337,29 @@
         ],
         "ordinal_scale": {
           "zero_order_spearman_eps_vs_outcome": {
-            "rho": 0.387846410524698,
-            "p": 0.23855057107893163,
+            "rho": 0.31081147595432457,
+            "p": 0.382061362195275,
             "fisher_z_ci95": [
-              -0.2763161430455995,
-              0.8012930802507969
+              -0.3963855204620006,
+              0.7865197342454889
             ],
-            "fisher_z_se": 0.35355339059327373
+            "fisher_z_se": 0.3779644730092272
           },
           "partial_spearman_eps_vs_outcome_given_n_agg": {
-            "rho": 0.3260728629555976,
+            "rho": 0.23573039018437308,
             "fisher_z_ci95": [
-              -0.3819743105147978,
-              0.7929112683713843
+              -0.5079058407983714,
+              0.7780461226888614
             ],
-            "fisher_z_se": 0.3779644730092272,
-            "n": 11,
+            "fisher_z_se": 0.4082482904638631,
+            "n": 10,
             "n_controls": 1,
             "definition": "first-order rank-partial correlation; the quantity Table 3 column heading and \u00a76.6 describe"
           },
           "marginal_contribution_joint_minus_n_agg_alone": {
             "value": 0.0,
-            "joint_rho": 0.8665148593456509,
-            "n_agg_alone_rho": 0.8665148593456509,
+            "joint_rho": 0.8880154438811458,
+            "n_agg_alone_rho": 0.8880154438811458,
             "definition": "Spearman rho of the joint M_g(eps, n_agg, alpha) prediction minus Spearman rho of n_agg alone; the statistic \u00a7S17.5 reports"
           }
         },
@@ -409,29 +409,29 @@
         ],
         "ordinal_scale": {
           "zero_order_spearman_eps_vs_outcome": {
-            "rho": -0.22364913664009856,
-            "p": 0.5085641197146584,
+            "rho": -0.16728324178973514,
+            "p": 0.6441372478912982,
             "fisher_z_ci95": [
-              -0.7261083445879805,
-              0.4345220147882438
+              -0.7209724494158526,
+              0.5167726140742925
             ],
-            "fisher_z_se": 0.35355339059327373
+            "fisher_z_se": 0.3779644730092272
           },
           "partial_spearman_eps_vs_outcome_given_n_agg": {
-            "rho": -0.5094955768085988,
+            "rho": -0.49864523066864774,
             "fisher_z_ci95": [
-              -0.8624537676432535,
-              0.17686878080788584
+              -0.8734982709213657,
+              0.24740858039330096
             ],
-            "fisher_z_se": 0.3779644730092272,
-            "n": 11,
+            "fisher_z_se": 0.4082482904638631,
+            "n": 10,
             "n_controls": 1,
             "definition": "first-order rank-partial correlation; the quantity Table 3 column heading and \u00a76.6 describe"
           },
           "marginal_contribution_joint_minus_n_agg_alone": {
             "value": 0.0,
-            "joint_rho": 0.8665148593456509,
-            "n_agg_alone_rho": 0.8665148593456509,
+            "joint_rho": 0.8880154438811458,
+            "n_agg_alone_rho": 0.8880154438811458,
             "definition": "Spearman rho of the joint M_g(eps, n_agg, alpha) prediction minus Spearman rho of n_agg alone; the statistic \u00a7S17.5 reports"
           }
         },
@@ -481,29 +481,29 @@
         ],
         "ordinal_scale": {
           "zero_order_spearman_eps_vs_outcome": {
-            "rho": 0.21205869256114904,
-            "p": 0.5313255455551966,
+            "rho": 0.2622070865503425,
+            "p": 0.46425682904628357,
             "fisher_z_ci95": [
-              -0.4443402746507231,
-              0.7203046766495653
+              -0.4400717493687942,
+              0.7654614581254898
             ],
-            "fisher_z_se": 0.35355339059327373
+            "fisher_z_se": 0.3779644730092272
           },
           "partial_spearman_eps_vs_outcome_given_n_agg": {
-            "rho": -0.4431698233663646,
+            "rho": -0.4103283399639744,
             "fisher_z_ci95": [
-              -0.83875669010795,
-              0.25861940575556425
+              -0.8443562503323696,
+              0.3488606792822589
             ],
-            "fisher_z_se": 0.3779644730092272,
-            "n": 11,
+            "fisher_z_se": 0.4082482904638631,
+            "n": 10,
             "n_controls": 1,
             "definition": "first-order rank-partial correlation; the quantity Table 3 column heading and \u00a76.6 describe"
           },
           "marginal_contribution_joint_minus_n_agg_alone": {
             "value": 0.0,
-            "joint_rho": 0.8665148593456509,
-            "n_agg_alone_rho": 0.8665148593456509,
+            "joint_rho": 0.8880154438811458,
+            "n_agg_alone_rho": 0.8880154438811458,
             "definition": "Spearman rho of the joint M_g(eps, n_agg, alpha) prediction minus Spearman rho of n_agg alone; the statistic \u00a7S17.5 reports"
           }
         },

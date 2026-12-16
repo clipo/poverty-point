@@ -1,0 +1,209 @@
+{
+  "Motley": {
+    "status": "resolved",
+    "base_m": 29.47998046875,
+    "t_m": 1.0,
+    "summit": [
+      649632.5,
+      3614376.5
+    ],
+    "summit_elev_m": 46.24750900268555,
+    "height_above_base_m": 16.767528533935547,
+    "area_m2": 31740.0,
+    "leaked": false,
+    "threshold_history": [
+      [
+        0.5,
+        45626.0,
+        true
+      ],
+      [
+        0.75,
+        34162.0,
+        true
+      ],
+      [
+        1.0,
+        26448.0,
+        false
+      ]
+    ],
+    "source": "DEM peak, 2.25 km N of the site coordinate; Ortmann 2010:659 gives ~2.3 km"
+  },
+  "B": {
+    "status": "resolved",
+    "base_m": 29.72648811340332,
+    "t_m": 0.5,
+    "summit": [
+      649082.5,
+      3612615.5
+    ],
+    "summit_elev_m": 34.70105743408203,
+    "height_above_base_m": 4.974569320678711,
+    "area_m2": 4054.0,
+    "leaked": false,
+    "threshold_history": [
+      [
+        0.5,
+        2419.0,
+        false
+      ]
+    ],
+    "source": "DEM peak, conical mound north of the ridges"
+  },
+  "C": {
+    "status": "resolved",
+    "base_m": 30.01563835144043,
+    "t_m": 0.5,
+    "summit": [
+      649723.5,
+      3612252.5
+    ],
+    "summit_elev_m": 32.04042053222656,
+    "height_above_base_m": 2.024782180786133,
+    "area_m2": 1469.0,
+    "leaked": false,
+    "threshold_history": [
+      [
+        0.5,
+        467.0,
+        false
+      ]
+    ],
+    "source": "author-supplied 32.637633 N, 91.404333 W and 32 38 17.82 N, 91 24 13.71 W (649723, 3612313), 55 m SW and 61 m N of the only raised feature; Ortmann 2010:668 (bluff edge, ~60 m N-S, a couple of meters high)"
+  },
+  "A": {
+    "status": "resolved",
+    "base_m": 30.34602451324463,
+    "t_m": 2.0,
+    "summit": [
+      649033.5,
+      3611968.5
+    ],
+    "summit_elev_m": 51.00991439819336,
+    "height_above_base_m": 20.66388988494873,
+    "area_m2": 28206.0,
+    "leaked": false,
+    "threshold_history": [
+      [
+        0.5,
+        31478.0,
+        true
+      ],
+      [
+        0.75,
+        29008.0,
+        true
+      ],
+      [
+        1.0,
+        27407.0,
+        true
+      ],
+      [
+        1.25,
+        26202.0,
+        true
+      ],
+      [
+        1.5,
+        25172.0,
+        true
+      ],
+      [
+        1.75,
+        24190.0,
+        true
+      ],
+      [
+        2.0,
+        23258.0,
+        false
+      ]
+    ],
+    "source": "DEM peak, 22 m residual relief"
+  },
+  "D": {
+    "status": "resolved",
+    "base_m": 30.11619758605957,
+    "t_m": 0.5,
+    "summit": [
+      649972.5,
+      3611816.5
+    ],
+    "summit_elev_m": 31.470643997192383,
+    "height_above_base_m": 1.3544464111328125,
+    "area_m2": 1178.0,
+    "leaked": false,
+    "threshold_history": [
+      [
+        0.5,
+        402.0,
+        false
+      ]
+    ],
+    "source": "author-supplied 32 38 01.98 N, 91 24 03.92 W (an earlier author coordinate, 32 38.049 N, 91 24.118 W, lay 91 m WNW on flat ground); Ortmann 2010:666-667 (~40 x 35 m, flat-topped, at the end of Ridge 1 south)"
+  },
+  "E": {
+    "status": "resolved",
+    "base_m": 29.8058443069458,
+    "t_m": 1.5,
+    "summit": [
+      649111.5,
+      3611564.5
+    ],
+    "summit_elev_m": 33.56510925292969,
+    "height_above_base_m": 3.7592649459838867,
+    "area_m2": 12422.0,
+    "leaked": false,
+    "threshold_history": [
+      [
+        0.5,
+        28197.0,
+        true
+      ],
+      [
+        0.75,
+        21195.0,
+        true
+      ],
+      [
+        1.0,
+        15708.0,
+        true
+      ],
+      [
+        1.25,
+        11128.0,
+        true
+      ],
+      [
+        1.5,
+        9136.0,
+        false
+      ]
+    ],
+    "source": "DEM peak, low platform south of Mound A"
+  },
+  "Lower Jackson": {
+    "status": "resolved",
+    "base_m": 28.54349422454834,
+    "t_m": 0.5,
+    "summit": [
+      649103.5,
+      3609224.5
+    ],
+    "summit_elev_m": 31.65150260925293,
+    "height_above_base_m": 3.10800838470459,
+    "area_m2": 1325.0,
+    "leaked": false,
+    "threshold_history": [
+      [
+        0.5,
+        499.0,
+        false
+      ]
+    ],
+    "source": "data/site_coordinates.csv (16WC10)"
+  }
+}

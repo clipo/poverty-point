@@ -44,6 +44,10 @@ from poverty_point.signaling_core import (  # noqa: E402
     AggregationParams, critical_threshold,
 )
 
+import sys as _sys
+_sys.path.insert(0, str(__import__('pathlib').Path(__file__).resolve().parent))
+from fig_style import apply_style, panel_label, OI, C_AGG, C_IND, light_grid  # noqa: E402
+
 OUTPUT_DIR = ROOT / 'figures' / 'supplemental'
 SUMMARY_PATH = ROOT / 'results' / 'analysis' / 'canonical_threshold_summary.json'
 
@@ -51,13 +55,10 @@ EPS_PP = 0.35
 N_AGG_DEFAULT = 25
 C_SIGNAL_DEFAULT = AggregationParams().C_signal
 
-C_CURVE = '#0072B2'   # Okabe-Ito blue
-C_MARK = '#D55E00'    # Okabe-Ito vermillion
+C_CURVE = OI['blue']   # Okabe-Ito blue
+C_MARK = OI['vermillion']    # Okabe-Ito vermillion
 
-plt.rcParams['font.family'] = 'sans-serif'
-plt.rcParams['font.sans-serif'] = ['Arial', 'Helvetica', 'DejaVu Sans']
-plt.rcParams['font.size'] = 10
-plt.rcParams['svg.fonttype'] = 'none'
+apply_style(10)
 
 
 def sigma_star(epsilon=EPS_PP, n_agg=N_AGG_DEFAULT, agg_params=None):
@@ -80,7 +81,11 @@ def check(name, computed, expected, tol=5e-4):
 
 
 def figure_sigma_vs_n(summary):
-    n_vals = np.arange(3, 51)
+    # The axis runs past the 50-band regional population of the simulation to
+    # the gathering sizes implied by the Mound A labor requirement with carried
+    # fill (70 to 1,450 bands of 25 people, dependents included, for builds of
+    # one year to 90 days; results/analysis/mound_a_labor.json, §S23).
+    n_vals = np.unique(np.round(np.geomspace(3, 1500, 100)).astype(int))
     stars = np.array([sigma_star(n_agg=int(n)) for n in n_vals])
 
     print('Figure S08 (sigma* vs n_agg) anchor checks:')
@@ -92,23 +97,30 @@ def figure_sigma_vs_n(summary):
         anchors[n] = val
         all_ok &= check(f'n_agg={n}', val, float(expected))
 
-    fig, ax = plt.subplots(figsize=(7.0, 4.2), constrained_layout=True)
+    fig, ax = plt.subplots(figsize=(7.0, 3.8), constrained_layout=True)
     ax.plot(n_vals, stars, '-', color=C_CURVE, linewidth=2.0)
     ax.plot(list(anchors), list(anchors.values()), 'o', color=C_MARK,
             markersize=5, zorder=4)
     for n, v in anchors.items():
-        ax.annotate(f'{v:.3f}', xy=(n, v), xytext=(0, 8),
+        ax.annotate(f'{v:.3f}', xy=(n, v), xytext=(0, 7),
                     textcoords='offset points', ha='center', fontsize=8,
                     color=C_MARK)
+    ax.axvspan(70, 1450, color='0.85', alpha=0.6, linewidth=0, zorder=0)
+    ax.annotate('gathering sizes implied by\nthe Mound A labor requirement',
+                xy=(np.sqrt(70 * 1450), 0.80), xycoords=('data', 'axes fraction'),
+                ha='center', fontsize=8, color='0.25')
     ax.axvline(N_AGG_DEFAULT, color='0.45', linestyle=':', linewidth=1.1)
-    ax.annotate(f'default $n_{{agg}} = {N_AGG_DEFAULT}$',
-                xy=(N_AGG_DEFAULT + 0.8, 0.06), xycoords=('data', 'axes fraction'),
+    ax.annotate(f'reference $n_{{agg}} = {N_AGG_DEFAULT}$',
+                xy=(N_AGG_DEFAULT * 1.06, 0.06), xycoords=('data', 'axes fraction'),
                 fontsize=8, color='0.35')
     ax.set_xlabel('Attending aggregation size $n_{agg}$ (bands)')
     ax.set_ylabel('Regional maintenance threshold $\\sigma^*$')
-    ax.set_xlim(3, 52)
-    ax.grid(True, color='0.9', linewidth=0.5)
-    ax.set_axisbelow(True)
+    ax.set_xscale('log')
+    ax.set_xlim(3, 1900)
+    ax.set_xticks([5, 10, 25, 50, 70, 220, 720, 1450])
+    ax.set_xticklabels(['5', '10', '25', '50', '70', '220', '720', '1,450'])
+    ax.minorticks_off()
+    light_grid(ax, 'y')
     for side in ('top', 'right'):
         ax.spines[side].set_visible(False)
     return fig, all_ok, stars
@@ -128,7 +140,7 @@ def figure_sigma_vs_cost(summary):
         anchors[c] = val
         all_ok &= check(f'C_signal={c:.2f}', val, float(expected))
 
-    fig, ax = plt.subplots(figsize=(7.0, 4.2), constrained_layout=True)
+    fig, ax = plt.subplots(figsize=(7.0, 3.8), constrained_layout=True)
     lo, hi = 0.5 * C_SIGNAL_DEFAULT, 1.5 * C_SIGNAL_DEFAULT
     swing = (sigma_star(agg_params=AggregationParams(C_signal=hi))
              - sigma_star(agg_params=AggregationParams(C_signal=lo)))
@@ -151,8 +163,7 @@ def figure_sigma_vs_cost(summary):
     ax.set_xlabel('Labor anchor $C_{signal}$ (fraction of annual production)')
     ax.set_ylabel('Regional maintenance threshold $\\sigma^*$')
     ax.set_xlim(0.04, 0.30)
-    ax.grid(True, color='0.9', linewidth=0.5)
-    ax.set_axisbelow(True)
+    light_grid(ax, 'y')
     for side in ('top', 'right'):
         ax.spines[side].set_visible(False)
     print(f'  swing across +/-50% of the default: {abs(swing):.4f}')

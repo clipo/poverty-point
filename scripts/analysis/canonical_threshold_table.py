@@ -107,7 +107,7 @@ for phi in (0.05, 0.1, 0.25, 0.5, 0.75, 1.0):
 for cs in (0.05, 0.10, 0.18, 0.25):
     out['sigma_star_by_C_signal'][str(cs)] = critical_threshold(
         epsilon=PP_EPS, n_agg=N_AGG, agg_params=AggregationParams(C_signal=cs))['sigma_star']
-for n in (5, 10, 25, 50):
+for n in (5, 10, 25, 50, 70, 220, 720, 1450):
     out['sigma_star_by_n_agg'][str(n)] = critical_threshold(epsilon=PP_EPS, n_agg=n)['sigma_star']
 for s in (0.45, 0.50, 0.55, 0.60, 0.64):
     out['critical_adoption_fraction_by_sigma'][str(s)] = critical_adoption_fraction(s, epsilon=PP_EPS, n_agg=N_AGG)

@@ -460,19 +460,12 @@ class IntegratedSimulation:
         magnitude = self.shortfall_params.magnitude_mean
         frequency = self.shortfall_params.mean_interval
 
-        base_sigma = calculate_sigma_from_shortfall(frequency, magnitude)
-
-        # Small adjustment from realized environmental variance
-        if len(self.annual_productivities) >= 5:
-            recent_prods = self.annual_productivities[-10:]
-            mean_prod = np.mean(recent_prods)
-            if mean_prod > 0:
-                cv = np.std(recent_prods) / mean_prod
-                sigma = base_sigma + 0.2 * (cv - 0.15)
-            else:
-                sigma = base_sigma
-        else:
-            sigma = base_sigma
+        # sigma depends on shortfall recurrence and magnitude alone, as the
+        # supplement defines it. Until 2026-11-17 a term 0.2 * (CV - 0.15),
+        # computed from the last ten annual productivities, was added here
+        # (Codex audit 2026-11-16, finding F2). The bounds keep sigma inside
+        # the domain on which the survival factor is a probability.
+        sigma = calculate_sigma_from_shortfall(frequency, magnitude)
 
         return float(np.clip(sigma, 0.05, 0.95))
 
@@ -581,6 +574,39 @@ class IntegratedSimulation:
             band.resources += harvest - consumption
             band.apply_storage_decay()
 
+    def prime_initial_attendance(self) -> int:
+        """Start the run as if the initial aggregators attended last year.
+
+        The strategy decision reads two things from the previous year: how
+        many bands attended (``expected_n``) and, through it, the monument
+        stock that attendance sustains. An unprimed run has no previous
+        year, so the first decision uses the floor of five attendees
+        whatever ``initial_aggregator_fraction`` is, and the starting
+        fraction has no effect on the trajectory (Codex audit 2026-11-16,
+        finding F10). This method registers the initial aggregators as last
+        year's attendees and sets the site's stock to the steady-state stock
+        for that attendance, so runs that start at different fractions make
+        different first decisions. Obligation ties are not primed: they
+        start empty and form from the first gathering.
+
+        Call once, before the first step. Returns the primed attendance.
+        """
+        if self.year != 0 or self.aggregation_site.attending_bands:
+            raise RuntimeError("prime_initial_attendance must be called once, before the run starts")
+        ids = [b.band_id for b in self.bands if b.strategy == Strategy.AGGREGATOR]
+        self.aggregation_site.attending_bands = list(ids)
+        n0 = max(5, len(ids))
+        eq = equilibrium_state(
+            self._calculate_effective_sigma(),
+            self.params.signaling,
+            self.params.network,
+            self.params.conflict,
+            self.params.aggregation,
+            n0,
+        )
+        self.aggregation_site.effective_M_g = float(eq['M_g'])
+        return len(ids)
+
     def _run_summer_aggregation(self) -> None:
         """
         Summer aggregation season: Bands gather at Poverty Point.
@@ -591,7 +617,8 @@ class IntegratedSimulation:
         # 5 every year, since n_attending is a property over attending_bands
         # (see agents.py AggregationSite.n_attending), making the analytical
         # stock M_g(expected_n) insensitive to realized attendance.
-        expected_n = max(5, self.aggregation_site.n_attending)
+        last_attendance = self.aggregation_site.n_attending
+        expected_n = max(5, last_attendance)
         self.last_expected_n = expected_n
 
         # Reset aggregation site
@@ -616,6 +643,10 @@ class IntegratedSimulation:
             expected_n,
         )
         decision_M_g = eq_decision['M_g']
+        decision_phi = (
+            min(1.0, last_attendance / max(1, len(self.bands)))
+            if self.params.partner_scarcity_in_decision else 1.0
+        )
 
         # Pass 1: every band decides, travels, harvests, invests and
         # acquires. Partner formation waits for pass 2 so that it reads the
@@ -634,6 +665,7 @@ class IntegratedSimulation:
                 rng=self.rng,
                 M_g=decision_M_g,
                 destination=self.aggregation_site.location,
+                phi=decision_phi,
             )
             band.strategy_history.append(band.strategy)
 
@@ -836,11 +868,19 @@ class IntegratedSimulation:
                     beta_net = 0.5
                     eps = eps + (1.0 - eps) * beta_net * rho
                     eps = min(0.95, eps)
+                scarcity_in_fitness = self.params.partner_scarcity_in_fitness
+                if scarcity_in_fitness is None:
+                    scarcity_in_fitness = self.params.partner_scarcity_in_decision
+                phi_now = (
+                    min(1.0, self.aggregation_site.n_attending / max(1, len(self.bands)))
+                    if scarcity_in_fitness else 1.0
+                )
                 fitness = W_aggregator(
                     self.effective_sigma,
                     eps,
                     self.aggregation_site.n_attending,
-                    self.params
+                    self.params,
+                    phi=phi_now,
                 )
             else:
                 fitness = W_independent(self.effective_sigma, self.params)

@@ -41,13 +41,16 @@ from src.poverty_point.environmental_scenarios import get_scenario
 from src.poverty_point.agents import Strategy
 from src.poverty_point.signaling_core import AggregationParams
 
+import sys as _sys
+_sys.path.insert(0, str(__import__('pathlib').Path(__file__).resolve().parent))
+from fig_style import apply_style, panel_label, OI, C_AGG, C_IND, light_grid  # noqa: E402
+
 PROJECT_ROOT = _REPO_ROOT
 OUTPUT_DIR = PROJECT_ROOT / 'figures' / 'supplemental'
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
 # Publication formatting
-plt.rcParams['font.family'] = 'sans-serif'
-plt.rcParams['font.size'] = 9
+apply_style(9)
 
 # Ecotone advantage. Passed through params.epsilon, which is authoritative
 # for the aggregation site (Ruling P2-10); before that fix this script ran
@@ -178,20 +181,20 @@ def create_obligation_network_figure():
     # independent purple, as in Figures 3, 5, 6, 7 and 9. Independent was
     # '#2166ac' here, the only place in the article where the non-aggregating
     # side is blue.
-    color_agg = '#D55E00'
-    color_ind = '#5E3C99'
+    color_agg = C_AGG
+    color_ind = C_IND
     color_edge = '#999999'
     # Panel C separates shortfall from normal years, which has nothing to do
     # with strategy. It previously reused color_agg and color_ind, so the same
     # two swatches carried two different meanings inside one figure.
-    color_shortfall = '#B2182B'
-    color_normal = '#2166AC'
+    color_shortfall = '#222222'
+    color_normal = OI['blue']
 
     # constrained_layout, not bbox_inches='tight' plus manual gridspec
     # margins, so the saved canvas is exactly the declared 7 in (2100 px at
     # 300 dpi) and the panels fill it rather than leaving a band of white
     # between the rows.
-    fig = plt.figure(figsize=(7.0, 7.2), layout='constrained')
+    fig = plt.figure(figsize=(7.0, 6.9), layout='constrained')
     gs = fig.add_gridspec(2, 2)
     ax_a = fig.add_subplot(gs[0, 0])
     ax_b = fig.add_subplot(gs[0, 1])
@@ -263,20 +266,20 @@ def create_obligation_network_figure():
         # Legend
         agg_patch = mpatches.Patch(color=color_agg, label='Aggregator')
         ind_patch = mpatches.Patch(color=color_ind, label='Independent')
-        ax.legend(handles=[agg_patch, ind_patch], loc='upper left', fontsize=8,
-                  framealpha=0.9)
+        ax.legend(handles=[agg_patch, ind_patch], loc='upper center',
+                  bbox_to_anchor=(0.5, 1.0), ncol=2, fontsize=8,
+                  frameon=False)
 
         # Asymmetric margins open the upper-left corner for the legend, which
         # at (-1.4, 1.4) sat on the top-left arc of the node ring.
-        ax.set_xlim(-1.78, 1.42)
-        ax.set_ylim(-1.42, 1.78)
+        ax.set_xlim(-1.3, 1.3)
+        ax.set_ylim(-1.55, 1.45)
         ax.set_aspect('equal')
 
-    ax.text(0.98, 0.97, '(A)', transform=ax.transAxes, fontsize=9,
-            fontweight='bold', va='top', ha='right')
-    ax.text(0, -1.3, 'Node size = prestige; edge width = tie strength\n'
-            'strongest quartile of ties only',
-            ha='center', fontsize=7, style='italic', color='gray')
+    panel_label(ax, 'A', x=0.0, y=1.01)
+    ax.text(0, -1.22, 'Node size: prestige. Line width: tie strength.\n'
+            'Strongest quartile of ties only.',
+            ha='center', va='top', fontsize=7.5, color='0.25')
     ax.set_xticks([])
     ax.set_yticks([])
     for spine in ax.spines.values():
@@ -339,10 +342,9 @@ def create_obligation_network_figure():
 
     ax.set_ylabel('Strength-weighted degree\n(sum of tie weights per band)',
                   fontsize=8)
-    ax.set_xlabel('Calendar Year (BCE)', fontsize=8)
-    ax.text(0.02, 0.97, '(B)', transform=ax.transAxes, fontsize=9,
-            fontweight='bold', va='top')
-    ax.legend(loc='upper right', fontsize=7)
+    ax.set_xlabel('Calendar year (BCE)', fontsize=8)
+    panel_label(ax, 'B', x=0.0, y=1.01)
+    ax.legend(loc='upper left', fontsize=7)
     ax.set_ylim(bottom=0)
     ax.invert_xaxis()
     ax.tick_params(labelsize=7)
@@ -395,22 +397,25 @@ def create_obligation_network_figure():
             float(z_s[0] - z_n[0]), 5)
 
     ax.scatter(x_n, y_n, c=color_normal, alpha=0.35, s=14, label='Normal years',
-               zorder=1)
-    ax.scatter(x_s, y_s, c=color_shortfall, alpha=0.55, s=22,
-               label='Shortfall years', zorder=2)
-    for z, x, col, lab in ((z_n, x_n, color_normal, 'normal'),
-                           (z_s, x_s, color_shortfall, 'shortfall')):
+               zorder=1, linewidths=0)
+    ax.scatter(x_s, y_s, c=color_shortfall, alpha=0.75, s=22,
+               label='Shortfall years', zorder=2, linewidths=0)
+    # The two fitted lines nearly coincide. The normal-year line is drawn
+    # solid and wide and the shortfall-year line dashed and narrow on top of
+    # it, so both remain visible where they overlap.
+    for z, x, col, lab, ls, lw, zo in (
+            (z_n, x_n, color_normal, 'Normal', '-', 2.6, 3),
+            (z_s, x_s, color_shortfall, 'Shortfall', (0, (4, 3)), 1.3, 4)):
         if z is None or len(x) == 0:
             continue
         xt = np.linspace(x.min(), x.max(), 50)
-        ax.plot(xt, np.poly1d(z)(xt), '--', color=col, linewidth=1.5,
-                alpha=0.9, label=f'{lab} trend (slope={z[0]:+.4f})')
+        ax.plot(xt, np.poly1d(z)(xt), linestyle=ls, color=col, linewidth=lw,
+                zorder=zo, label=f'{lab} trend (slope {z[0]:+.4f})')
 
     ax.set_xlabel('Strength-weighted degree (sum of tie weights per band)',
                   fontsize=8)
     ax.set_ylabel('Mean fitness (aggregators)', fontsize=8)
-    ax.text(0.02, 0.97, '(C)', transform=ax.transAxes, fontsize=9,
-            fontweight='bold', va='top')
+    panel_label(ax, 'C', x=0.0, y=1.01)
     ax.legend(loc='lower right', fontsize=7)
     ax.tick_params(labelsize=7)
 

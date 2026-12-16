@@ -20,8 +20,13 @@ _REPO_ROOT = _Path(__file__).resolve().parents[2]  # repository root, machine-in
 import json
 from pathlib import Path
 
+import sys
 import numpy as np
 import matplotlib.pyplot as plt
+from matplotlib.patches import Patch
+
+sys.path.insert(0, str(_Path(__file__).resolve().parent))
+from fig_style import apply_style, light_grid, OI  # noqa: E402
 
 PROJECT_ROOT = _REPO_ROOT
 OUTPUT_DIR = PROJECT_ROOT / 'figures' / 'manuscript'
@@ -43,8 +48,7 @@ def main():
     ensemble, fname, meta = load_ensemble()
     print(f'Loaded {fname}: {len(ensemble)} replicates')
 
-    plt.rcParams['font.family'] = 'sans-serif'
-    plt.rcParams['font.size'] = 10
+    apply_style(9)
 
     # Stack trajectories: assume all reps have same year length
     years = np.array(ensemble[0]['years'])
@@ -77,48 +81,49 @@ def main():
 
     # Strategy dominance
     for r in dom:
-        ax_dom.plot(years, r, color='#888888', alpha=0.25, linewidth=0.6)
-    ax_dom.fill_between(years, dom_lo, dom_hi, alpha=0.30, color='#0072B2',
+        ax_dom.plot(years, r, color='#888888', alpha=0.35, linewidth=0.4)
+    ax_dom.fill_between(years, dom_lo, dom_hi, alpha=0.35, linewidth=0, color='#0072B2',
                         label='10-90 percentile')
-    ax_dom.plot(years, dom_med, color='#0072B2', linewidth=2.0, label='median')
+    ax_dom.plot(years, dom_med, color='#0072B2', linewidth=0.9, label='median')
     ax_dom.axhline(0, color='black', linewidth=0.6, linestyle='--', alpha=0.5)
     # Mark shortfall-heavy years
     for y, f in zip(years, short_frac):
         if f > 0.5:
-            ax_dom.axvspan(y - 0.5, y + 0.5, color='#D55E00', alpha=0.08)
-    ax_dom.set_ylabel('Strategy dominance\n(aggregator - independent)',
-                      fontsize=10)
-    ax_dom.text(0.01, 0.97, '(A)', transform=ax_dom.transAxes, fontsize=10,
+            ax_dom.axvspan(y - 0.5, y + 0.5, color=OI['vermillion'], alpha=0.30, linewidth=0, zorder=0)
+    ax_dom.set_ylabel('Strategy dominance\n(aggregator - independent)')
+    ax_dom.text(0.01, 0.97, '(A)', transform=ax_dom.transAxes, fontsize=11,
                 fontweight='bold', va='top')
-    ax_dom.legend(fontsize=9, loc='lower right')
-    ax_dom.grid(True, alpha=0.3)
+    h, l = ax_dom.get_legend_handles_labels()
+    h.append(Patch(facecolor=OI['vermillion'], alpha=0.30, linewidth=0))
+    l.append('shortfall year in more than half of replicates')
+    ax_dom.set_ylim(bottom=-0.2)  # room for the legend below the zero line
+    ax_dom.legend(h, l, loc='lower right', ncol=3)
+    light_grid(ax_dom, 'y')
 
     # Monument level
     for r in mon:
-        ax_mon.plot(years, r, color='#888888', alpha=0.25, linewidth=0.6)
-    ax_mon.fill_between(years, mon_lo, mon_hi, alpha=0.30, color='#009E73',
+        ax_mon.plot(years, r, color='#888888', alpha=0.35, linewidth=0.4)
+    ax_mon.fill_between(years, mon_lo, mon_hi, alpha=0.35, linewidth=0, color='#009E73',
                         label='10-90 percentile')
-    ax_mon.plot(years, mon_med, color='#009E73', linewidth=2.0, label='median')
-    ax_mon.set_ylabel('Cumulative monument\ninvestment (units)',
-                      fontsize=10)
-    ax_mon.text(0.01, 0.97, '(B)', transform=ax_mon.transAxes, fontsize=10,
+    ax_mon.plot(years, mon_med, color='#009E73', linewidth=0.9, label='median')
+    ax_mon.set_ylabel('Cumulative monument\ninvestment (units)')
+    ax_mon.text(0.01, 0.97, '(B)', transform=ax_mon.transAxes, fontsize=11,
                 fontweight='bold', va='top')
-    ax_mon.legend(fontsize=9, loc='lower right')
-    ax_mon.grid(True, alpha=0.3)
+    ax_mon.legend(loc='lower right')
+    light_grid(ax_mon, 'y')
 
     # Aggregation size
     for r in agg:
-        ax_agg.plot(years, r, color='#888888', alpha=0.25, linewidth=0.6)
-    ax_agg.fill_between(years, agg_lo, agg_hi, alpha=0.30, color='#E69F00',
+        ax_agg.plot(years, r, color='#888888', alpha=0.35, linewidth=0.4)
+    ax_agg.fill_between(years, agg_lo, agg_hi, alpha=0.35, linewidth=0, color='#E69F00',
                         label='10-90 percentile')
-    ax_agg.plot(years, agg_med, color='#E69F00', linewidth=2.0, label='median')
-    ax_agg.set_ylabel('Aggregation size\n(bands per gathering)',
-                      fontsize=10)
-    ax_agg.set_xlabel('Simulated year', fontsize=10)
-    ax_agg.text(0.01, 0.97, '(C)', transform=ax_agg.transAxes, fontsize=10,
+    ax_agg.plot(years, agg_med, color='#E69F00', linewidth=0.9, label='median')
+    ax_agg.set_ylabel('Aggregation size\n(bands per gathering)')
+    ax_agg.set_xlabel('Simulated year')
+    ax_agg.text(0.01, 0.97, '(C)', transform=ax_agg.transAxes, fontsize=11,
                 fontweight='bold', va='top')
-    ax_agg.legend(fontsize=9, loc='lower right')
-    ax_agg.grid(True, alpha=0.3)
+    ax_agg.legend(loc='lower right')
+    light_grid(ax_agg, 'y')
 
     out_png = OUTPUT_DIR / 'figure_08_temporal_dynamics.png'
     out_pdf = OUTPUT_DIR / 'figure_08_temporal_dynamics.pdf'

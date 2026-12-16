@@ -41,11 +41,11 @@ OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
 
 # Project-wide plotting conventions (CLAUDE.md figure style)
-plt.rcParams["font.family"] = "sans-serif"
-plt.rcParams["font.sans-serif"] = ["Arial", "Helvetica", "DejaVu Sans"]
-plt.rcParams["font.size"] = 10
-plt.rcParams["axes.spines.top"] = False
-plt.rcParams["axes.spines.right"] = False
+import sys as _sys
+_sys.path.insert(0, str(_Path(__file__).resolve().parent))
+from fig_style import apply_style, panel_label  # noqa: E402
+
+apply_style(9)
 
 
 # Okabe-Ito colorblind-friendly palette
@@ -116,11 +116,10 @@ def panel_A(ax):
     ax.set_xlabel("Month")
     ax.set_ylabel("Relative productivity (1 = average)")
     ax.set_xlim(0.5, 12.5)
-    ax.set_ylim(0, 2.3)
+    ax.set_ylim(-0.05, 2.6)
     ax.axhline(1.0, color="#888888", linestyle=":", linewidth=0.8, zorder=1)
-    ax.legend(loc="upper left", fontsize=8.5, framealpha=0.92, ncol=1)
-    ax.text(0.995, 0.985, "(A)", transform=ax.transAxes, fontsize=10,
-            fontweight="bold", va="top", ha="right")
+    ax.legend(loc="upper left", fontsize=8, framealpha=0.92, ncol=2)
+    panel_label(ax, "A")
 
 
 def simulate_50yr(rng, n_years=50):
@@ -199,8 +198,7 @@ def panel_B(ax, seed=4):
     ax.set_ylim(0.15, 2.02)
     ax.legend(loc="upper left", fontsize=8, framealpha=0.92, ncol=2,
               columnspacing=1.1, handlelength=1.6)
-    ax.text(0.995, 0.985, "(B)", transform=ax.transAxes, fontsize=10,
-            fontweight="bold", va="top", ha="right")
+    panel_label(ax, "B")
     return n_cross_single, n_cross_ecotone
 
 

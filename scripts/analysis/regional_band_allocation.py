@@ -190,7 +190,7 @@ def main():
 
     # Compare endogenized n_agg with observed monument scale ordinal
     observed_scale = [s[4] for s in SITES]
-    rho_endog, p_endog = spearmanr(final_n_agg, observed_scale)
+    rho_endog, p_endog = si.spearman_known(final_n_agg, observed_scale)
 
     # Compare endogenized n_agg with the literature-based n_agg used in §S7.7
     LITERATURE_N_AGG = {
@@ -207,7 +207,7 @@ def main():
     print('-' * 60)
     for i, (name, _, _, eps, scale) in enumerate(SITES):
         print(f'{name:22s} {final_n_agg[i]:8d} {LITERATURE_N_AGG[name]:6d} '
-              f'{scale:10d} {eps:7.3f}')
+              f'{str(scale):>10s} {eps:7.3f}')
 
     print()
     print(f'Spearman rank correlations:')

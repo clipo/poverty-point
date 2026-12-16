@@ -41,26 +41,20 @@ REGIME_COUNTS_JSON = PROJECT_ROOT / "results" / "sensitivity" / "regime_counts.j
 sys.path.insert(0, str(PROJECT_ROOT / "scripts" / "analysis"))
 import site_inputs as si
 
-mpl.rcParams["font.family"] = "sans-serif"
-mpl.rcParams["font.size"] = 10
-mpl.rcParams["axes.labelsize"] = 10
-mpl.rcParams["xtick.labelsize"] = 9
-mpl.rcParams["ytick.labelsize"] = 9
-mpl.rcParams["legend.fontsize"] = 9
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from fig_style import apply_style, panel_label, OI  # noqa: E402
+
+apply_style(9)
 
 CB = {
-    "blue": "#0173B2",
-    "orange": "#DE8F05",
-    "green": "#029E73",
-    "red": "#D55E00",
-    # #CC78BC (Okabe-Ito reddish-purple) reads as pink at print size, the
-    # same mismatch commit c76e1e3 removed from Figure 4. This is the
+    "blue": OI["blue"],
+    "orange": OI["orange"],
+    "green": OI["green"],
+    # Okabe-Ito reddish purple reads as pink at print size. This is the
     # manuscript purple the Figure 14 caption names.
-    "purple": "#5E3C99",
-    "brown": "#CA9161",
+    "purple": "#5B3A9B",
     "gray": "#888888",
-    "yellow": "#ECE133",
-    "darkblue": "#093A6B",
+    "dark": "#222222",
 }
 
 # Shannon H and the ordinal monument scale both come from
@@ -123,25 +117,31 @@ def main():
 
     # ---- Panel A: Shannon H bars + ordinal-scale diamonds on right axis
     ax = axes[0]
-    bar_colors = [CB["orange"] if s == "Poverty Point" else CB["blue"]
+    bar_colors = [OI["vermillion"] if s == "Poverty Point" else CB["blue"]
                   for s in sites]
-    bars = ax.bar(x, h_values, color=bar_colors, alpha=0.75,
+    bars = ax.bar(x, h_values, color=bar_colors, alpha=0.85,
                   edgecolor="black", linewidth=0.6,
                   label="Shannon diversity $H$")
-    ax.axhline(H_MAX, color=CB["green"], linestyle=":", linewidth=1.5, alpha=0.7,
+    ax.axhline(H_MAX, color=CB["green"], linestyle=":", linewidth=1.5,
                label=f"$H_{{\\max}} = \\ln 5 \\approx {H_MAX:.2f}$")
     ax.set_ylim(0, H_MAX + 0.45)  # headroom for the legend above the bars
-    ax.set_ylabel("Shannon diversity index $H$ (zone access)")
+    ax.set_ylabel("Shannon diversity $H$ (zone access)")
 
     # Right axis: ordinal monument scale
     ax2 = ax.twinx()
-    ax2.scatter(x, scale_values, color=CB["darkblue"], marker="D",
-                s=70, zorder=5, edgecolor="white", linewidth=0.8,
+    ax2.spines["right"].set_visible(True)
+    known = [(i, v) for i, v in zip(x, scale_values) if v is not None]
+    for i, v in zip(x, scale_values):
+        if v is None:  # no evidence for the site's monument class
+            ax2.text(i, 1.5, "?", ha="center", va="center", fontsize=13,
+                     fontweight="bold", color="white", zorder=6)
+    ax2.scatter([i for i, _ in known], [v for _, v in known], color=CB["dark"], marker="D",
+                s=45, zorder=5, edgecolor="white", linewidth=0.8,
                 label="Observed monument scale")
     ax2.set_ylim(-0.4, 3.4)
     ax2.set_yticks([0, 1, 2, 3])
     ax2.set_yticklabels([SCALE_LABELS[i] for i in [0, 1, 2, 3]])
-    ax2.set_ylabel("Observed monument scale (ordinal)")
+    ax2.set_ylabel("Monument scale (ordinal)")
 
     ax.set_xticks(x)
     ax.set_xticklabels(sites, rotation=40, ha="right")
@@ -154,50 +154,46 @@ def main():
     ax.legend(handles_a + handles_b, labels_a + labels_b,
               loc="upper center", framealpha=0.9, fontsize=8, ncol=3,
               columnspacing=1.2, handlelength=1.6)
-    ax.text(-0.155, 1.04, "(A)", transform=ax.transAxes,
-            fontsize=13, fontweight="bold")
+    panel_label(ax, "A")
 
     # ---- Panel B: Number of independent shortfall regimes per site
     ax = axes[1]
-    regime_colors = [CB["orange"] if s == "Poverty Point" else
+    regime_colors = [OI["vermillion"] if s == "Poverty Point" else
                      (CB["purple"] if s == "Lower Jackson" else CB["blue"])
                      for s in sites]
-    ax.bar(x, regime_counts, color=regime_colors, alpha=0.75,
+    ax.bar(x, regime_counts, color=regime_colors, alpha=0.85,
            edgecolor="black", linewidth=0.6)
     for i, count in enumerate(regime_counts):
         ax.text(i, count + 0.08, str(count),
-                ha="center", va="bottom", fontsize=9, fontweight="bold")
+                ha="center", va="bottom", fontsize=8)
     ax.set_ylabel("Independent shortfall regimes (count)")
     ax.set_xticks(x)
     ax.set_xticklabels(sites, rotation=40, ha="right")
-    ax.set_ylim(0, max(regime_counts) + 1.6)
+    ax.set_ylim(0, max(regime_counts) + 1.4)
     ax.set_yticks(range(0, max(regime_counts) + 1))
 
     # The two highlighted sites were drawn in orange and purple with nothing
     # on the figure to say what the highlighting meant.
     from matplotlib.patches import Patch
     ax.legend(handles=[
-        Patch(facecolor=CB["orange"], alpha=0.75, edgecolor="black",
+        Patch(facecolor=OI["vermillion"], alpha=0.85, edgecolor="black",
               linewidth=0.6, label="Poverty Point"),
-        Patch(facecolor=CB["purple"], alpha=0.75, edgecolor="black",
+        Patch(facecolor=CB["purple"], alpha=0.85, edgecolor="black",
               linewidth=0.6, label="Lower Jackson"),
-        Patch(facecolor=CB["blue"], alpha=0.75, edgecolor="black",
+        Patch(facecolor=CB["blue"], alpha=0.85, edgecolor="black",
               linewidth=0.6, label="Other LMV sites"),
-    ], loc="upper left", framealpha=0.9, fontsize=8)
+    ], loc="upper left", framealpha=0.9, fontsize=8, ncol=3,
+       columnspacing=1.2, handlelength=1.4)
 
     # Annotation explaining the convention
     convention_text = (
         "Strict $\\rho \\geq 0.6$ clustering at access $\\geq 0.5$;\n"
-        "Macon Ridge upland counted separately.\n"
-        "See Supplemental §S17.4 for per-site outputs."
+        "Macon Ridge upland counted separately."
     )
     ax.text(0.98, 0.97, convention_text, transform=ax.transAxes,
-            ha="right", va="top", fontsize=8,
-            bbox=dict(boxstyle="round,pad=0.3", facecolor="white",
-                      edgecolor=CB["gray"], alpha=0.85))
+            ha="right", va="top", fontsize=7.5, color="#333333")
 
-    ax.text(-0.155, 1.04, "(B)", transform=ax.transAxes,
-            fontsize=13, fontweight="bold")
+    panel_label(ax, "B")
 
     # Save
     # Output filename matches current Figure 14 numbering (script filename

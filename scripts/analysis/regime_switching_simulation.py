@@ -22,21 +22,35 @@ This simple regime-switching simulation:
      sigma_star_wb = critical_threshold(epsilon=0.43, n_agg=8, ...)['sigma_star'],
      which already has the ecotone factor built in (regional axis; see
      axis_convention.py).
-  3. Tracks fraction of time above threshold and (optionally)
-     accumulates monument investment only during above-threshold years.
+  3. Tracks the fraction of years in the construction regime and
+     predicts volume as that fraction times the continuous-equilibrium
+     prediction (see VOLUME ACCOUNTING below).
 
 The output answers: under stochastic environmental variability around
 the WB-mean sigma, what fraction of the 700-year span is spent in
 the aggregator regime, and what cumulative monument volume does the
 framework predict?
 
-The intent is to bracket the WB volume prediction: the equilibrium
-calculation overshoots the LiDAR-derived volume of 37,546 m^3 (§5.1,
-ruling R5), and the regime-switching version, with realistic stochastic
-excursions, should produce a much smaller prediction. The combination of
-regime switching plus per-event labor scaling (alpha=2.0 from extension
-2) should bring the prediction into the same order of magnitude. The
-observed volume and its two-sided range are read from
+VOLUME ACCOUNTING (changed 2026-11-17). The continuous-equilibrium
+prediction is stock-based: WB equilibrium stock times the Poverty Point
+conversion (750,000 m^3 / PP equilibrium stock), about 240,000 m^3 at
+n_agg = 8 (Supplemental S10.1). The main text defines that case as building
+at a steady rate for as long as conditions stay above threshold, so a site
+in the construction regime for a fraction f of the span builds f times the
+continuous prediction. Regime switching is therefore evaluated at additive
+labor (alpha = 0), separately from the per-event labor-scaling extension
+(S17.2), as the main text presents the two extensions.
+
+The previous version computed a flow: the Poverty Point annual rate per
+unit of stock (750,000 m^3 / 75 yr / PP stock), scaled by (8/25)^alpha with
+alpha = 2 always applied, summed over engaged years of a 700-year run. At
+f = 1 that gave about 229,400 m^3, which differs from the 240,000 m^3
+baseline only because (8/25)^2 x 700/75 = 0.956 happens to be close to 1.
+It combined two extensions and used a different accounting basis from the
+headline, so the reported volumes could not be reproduced from the share
+of years and the 240,000 m^3 baseline. Grid volumes moved up by 4.6%.
+
+The observed volume and its two-sided range are read from
 data/sites/monument_volumes.json rather than pinned in this file.
 
 Output: results/sensitivity/regime_switching_wb.json
@@ -61,12 +75,13 @@ from poverty_point.signaling_core import critical_threshold as full_ct
 WB_EPS = 0.43
 WB_N = 8
 WB_SIGMA_MEAN = 0.56
-WB_DURATION = 700  # years (5400-4700 cal BP)
+WB_DURATION = 700  # years; assumed, inside the 500 to 825 years that Saunders et al. 2005b allow (pp. 663-664)
 N_REPLICATES = 100
 RNG_SEED = 42
 
-# Per-event labor scaling exponent (extension 2)
-ALPHA_LABOR_SCALING = 2.0
+# Per-event labor scaling exponent. Regime switching is evaluated at
+# additive labor (alpha = 0); the labor-scaling extension is S17.2.
+ALPHA_LABOR_SCALING = 0.0
 N_AGG_REF = 25
 PP_VOLUME_M3 = 750000.0
 
@@ -117,8 +132,10 @@ def simulate_wb_regime_switching(sigma_sd: float, n_replicates: int = N_REPLICAT
                      conf_params=params.conflict, agg_params=params.aggregation)
     Mg_pp_eq = pp_res['M_g']
     base_m3_per_Mg = PP_VOLUME_M3 / Mg_pp_eq
-    # Per-event labor scaling for WB
+    # Stock-based continuous-equilibrium prediction for WB (S10.1); the
+    # factor (8/25)^alpha is 1 at the default alpha = 0.
     m3_per_Mg_wb = base_m3_per_Mg * (WB_N / N_AGG_REF) ** alpha
+    continuous_volume_m3 = Mg_wb_eq * m3_per_Mg_wb
 
     # WB mean sigma (regional axis)
     mu_sigma = WB_SIGMA_MEAN
@@ -146,16 +163,9 @@ def simulate_wb_regime_switching(sigma_sd: float, n_replicates: int = N_REPLICAT
         f_above = float(np.mean(above))
         fraction_above.append(f_above)
 
-        # Cumulative monument investment: only during above-threshold years
-        # The §S7.1 PP calibration is STOCK-based: M_g_PP = 129.78 ↔ 750k m^3
-        # represents the steady-state buildup over PP's 75-year active window.
-        # Annual buildup rate at PP scale = 750k m^3 / 75 yr = 10,000 m^3/yr.
-        # Per M_g unit: 10,000 / 129.78 = 77 m^3/M_g/yr at PP scale.
-        # Apply per-event labor scaling: m3/M_g/yr at WB = 77 * (8/25)^alpha
-        annual_pp_flow_per_Mg = 750000 / 75 / Mg_pp_eq  # ~77 m^3 per M_g per yr
-        annual_wb_flow_per_Mg = annual_pp_flow_per_Mg * (WB_N / N_AGG_REF) ** alpha
-        annual_flow_above_m3 = Mg_wb_eq * annual_wb_flow_per_Mg
-        cum_vol = float(np.sum(above) * annual_flow_above_m3)
+        # Volume: share of construction-regime years times the stock-based
+        # continuous-equilibrium prediction (see VOLUME ACCOUNTING above).
+        cum_vol = f_above * continuous_volume_m3
         predicted_volumes_m3.append(cum_vol)
 
         # Transitions: count regime flips
@@ -166,6 +176,8 @@ def simulate_wb_regime_switching(sigma_sd: float, n_replicates: int = N_REPLICAT
     return {
         'sigma_star_wb': float(sigma_star_wb),
         'Mg_wb_eq': float(Mg_wb_eq),
+        'continuous_volume_m3': float(continuous_volume_m3),
+        'alpha_labor_scaling': float(alpha),
         'mu_sigma': float(mu_sigma),
         'sigma_sd_input': float(sigma_sd),
         'fraction_above_mean': float(np.mean(fraction_above)),
@@ -232,10 +244,8 @@ def main():
           f'sweep: {min(overpreds):.2f}x - {max(overpreds):.2f}x observed. '
           f'On the regional-axis comparison (sigma vs sigma_star_wb, both '
           f'already carrying the ecotone factor), WB spends most simulated '
-          f'years above threshold, so regime switching narrows but does not '
-          f'close the overprediction gap; see docs/superpowers/plans/'
-          f'2026-09-02-canonical-mls-regeneration.md Task 1 for the axis fix '
-          f'that produced this shift from the pre-migration site-axis result.')
+          f'years above threshold. Volume = share of construction years x '
+          f'the stock-based continuous prediction at alpha = 0.')
 
     out_dir = Path('results/sensitivity')
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -245,6 +255,8 @@ def main():
             'WB_parameters': {'eps': WB_EPS, 'n_agg': WB_N,
                               'sigma_mean': WB_SIGMA_MEAN, 'duration': WB_DURATION},
             'alpha_labor_scaling': ALPHA_LABOR_SCALING,
+            'volume_accounting': ('share of construction-regime years x stock-based '
+                                  'continuous-equilibrium prediction (S10.1), additive labor'),
             'sweep': results,
         }, f, indent=2)
     print(f'\nWrote {out_file}')

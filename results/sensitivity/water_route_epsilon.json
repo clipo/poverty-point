@@ -111,7 +111,7 @@
         0.0,
         0.0
       ],
-      "monument_scale": 2,
+      "monument_scale": null,
       "site_mean_productivity": 1.00922163768024,
       "site_sd_productivity": 0.47032264470108465,
       "cv": 0.46602512980414396,
@@ -297,12 +297,12 @@
   ],
   "spearman": {
     "eps_vs_ordinal_scale": {
-      "rho": 0.5110086975214218,
-      "p": 0.10818189544763882
+      "rho": 0.5870656204609781,
+      "p": 0.07437728820766906
     },
     "indep_regimes_vs_ordinal_scale": {
-      "rho": 0.3646754834445027,
-      "p": 0.27016712951305905
+      "rho": 0.3943759765142392,
+      "p": 0.2594222885323709
     }
   },
   "site_inputs_file": "data/sites/table2_site_inputs.json",
@@ -318,7 +318,7 @@
   },
   "site_inputs_known_issues": [
     "n_agg values are unsourced and are withdrawn as inputs under remediation ruling R5.",
-    "observed_volume_m3 for nine of eleven sites is an unsourced rough estimate; remediation Task 4 rebuilds these from LiDAR and published figures.",
+    "observed_volume_m3 in this file is SUPERSEDED. The authority is now data/sites/monument_volumes.json, built under remediation task 4 from 1 m USGS 3DEP LiDAR and published sources with a method and a two-sided uncertainty range per site. Six of the eleven values here are wrong against it: Watson Brake 27,065 becomes 37,546; Jaketown 5,000 becomes 17,355 for two mounds only; Lower Jackson 1,000 becomes 1,182; Copes and Cowpen Slough 500 each become 0, matching Table 2's own 'none'; and Insley, Caney, Frenchman's Bend, Claiborne and Cedarland are UNVERIFIED with no number. Do not reuse the values in this file. Rewiring the consumers is task 5 and task 6 scope.",
     "Poverty Point epsilon = 0.35 used elsewhere in the manuscript is a conservative calibration value, not this rubric value (0.49); see audit finding A5."
   ]
 }

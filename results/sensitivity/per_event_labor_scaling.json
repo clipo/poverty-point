@@ -66,7 +66,7 @@
           "m3_per_Mg": 3820.3503379222734,
           "predicted_volume_m3": 179999.99999999997,
           "observed_volume_m3": null,
-          "observed_scale": 2,
+          "observed_scale": null,
           "log_overpred": NaN
         },
         {
@@ -129,8 +129,8 @@
       "std_log_overpred": 0.6098897900971928,
       "spearman_rho_volume": 0.8060599359358184,
       "spearman_p_volume": 0.0527718132518926,
-      "spearman_rho_scale": 0.8515015117786953,
-      "spearman_p_scale": 0.0008813986223721592
+      "spearman_rho_scale": 0.8694583873410731,
+      "spearman_p_scale": 0.0010820979549018728
     },
     {
       "alpha": 0.5,
@@ -198,7 +198,7 @@
           "m3_per_Mg": 1871.5817933157714,
           "predicted_volume_m3": 88181.6307401944,
           "observed_volume_m3": null,
-          "observed_scale": 2,
+          "observed_scale": null,
           "log_overpred": NaN
         },
         {
@@ -261,8 +261,8 @@
       "std_log_overpred": 0.3847925175446181,
       "spearman_rho_volume": 0.8060599359358184,
       "spearman_p_volume": 0.0527718132518926,
-      "spearman_rho_scale": 0.8515015117786953,
-      "spearman_p_scale": 0.0008813986223721592
+      "spearman_rho_scale": 0.8694583873410731,
+      "spearman_p_scale": 0.0010820979549018728
     },
     {
       "alpha": 1.0,
@@ -330,7 +330,7 @@
           "m3_per_Mg": 916.8840811013456,
           "predicted_volume_m3": 43199.99999999999,
           "observed_volume_m3": null,
-          "observed_scale": 2,
+          "observed_scale": null,
           "log_overpred": NaN
         },
         {
@@ -393,8 +393,8 @@
       "std_log_overpred": 0.30653252778825907,
       "spearman_rho_volume": 0.8060599359358184,
       "spearman_p_volume": 0.0527718132518926,
-      "spearman_rho_scale": 0.8515015117786953,
-      "spearman_p_scale": 0.0008813986223721592
+      "spearman_rho_scale": 0.8694583873410731,
+      "spearman_p_scale": 0.0010820979549018728
     },
     {
       "alpha": 1.25,
@@ -462,7 +462,7 @@
           "m3_per_Mg": 641.7520180450401,
           "predicted_volume_m3": 30236.850820056236,
           "observed_volume_m3": null,
-          "observed_scale": 2,
+          "observed_scale": null,
           "log_overpred": NaN
         },
         {
@@ -525,8 +525,8 @@
       "std_log_overpred": 0.36136489721177933,
       "spearman_rho_volume": 0.8060599359358184,
       "spearman_p_volume": 0.0527718132518926,
-      "spearman_rho_scale": 0.8515015117786953,
-      "spearman_p_scale": 0.0008813986223721592
+      "spearman_rho_scale": 0.8694583873410731,
+      "spearman_p_scale": 0.0010820979549018728
     },
     {
       "alpha": 1.5,
@@ -594,7 +594,7 @@
           "m3_per_Mg": 449.17963039578507,
           "predicted_volume_m3": 21163.591377646655,
           "observed_volume_m3": null,
-          "observed_scale": 2,
+          "observed_scale": null,
           "log_overpred": NaN
         },
         {
@@ -657,8 +657,8 @@
       "std_log_overpred": 0.45788239010318094,
       "spearman_rho_volume": 0.8060599359358184,
       "spearman_p_volume": 0.0527718132518926,
-      "spearman_rho_scale": 0.8515015117786953,
-      "spearman_p_scale": 0.0008813986223721592
+      "spearman_rho_scale": 0.8694583873410731,
+      "spearman_p_scale": 0.0010820979549018728
     },
     {
       "alpha": 1.75,
@@ -726,7 +726,7 @@
           "m3_per_Mg": 314.3929971223461,
           "predicted_volume_m3": 14812.971187558574,
           "observed_volume_m3": null,
-          "observed_scale": 2,
+          "observed_scale": null,
           "log_overpred": NaN
         },
         {
@@ -789,8 +789,8 @@
       "std_log_overpred": 0.5754800372570931,
       "spearman_rho_volume": 0.8060599359358184,
       "spearman_p_volume": 0.0527718132518926,
-      "spearman_rho_scale": 0.8515015117786953,
-      "spearman_p_scale": 0.0008813986223721592
+      "spearman_rho_scale": 0.8694583873410731,
+      "spearman_p_scale": 0.0010820979549018728
     },
     {
       "alpha": 2.0,
@@ -858,7 +858,7 @@
           "m3_per_Mg": 220.05217946432293,
           "predicted_volume_m3": 10367.999999999998,
           "observed_volume_m3": null,
-          "observed_scale": 2,
+          "observed_scale": null,
           "log_overpred": NaN
         },
         {
@@ -921,8 +921,8 @@
       "std_log_overpred": 0.7036672219745287,
       "spearman_rho_volume": 0.8060599359358184,
       "spearman_p_volume": 0.0527718132518926,
-      "spearman_rho_scale": 0.8515015117786953,
-      "spearman_p_scale": 0.0008813986223721592
+      "spearman_rho_scale": 0.8694583873410731,
+      "spearman_p_scale": 0.0010820979549018728
     },
     {
       "alpha": 2.5,
@@ -990,7 +990,7 @@
           "m3_per_Mg": 107.80311129498843,
           "predicted_volume_m3": 5079.261930635197,
           "observed_volume_m3": null,
-          "observed_scale": 2,
+          "observed_scale": null,
           "log_overpred": NaN
         },
         {
@@ -1053,8 +1053,8 @@
       "std_log_overpred": 0.9749030818171143,
       "spearman_rho_volume": 0.8060599359358184,
       "spearman_p_volume": 0.0527718132518926,
-      "spearman_rho_scale": 0.8515015117786953,
-      "spearman_p_scale": 0.0008813986223721592
+      "spearman_rho_scale": 0.8694583873410731,
+      "spearman_p_scale": 0.0010820979549018728
     }
   ],
   "best_alpha": 1.5,

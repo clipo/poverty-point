@@ -67,7 +67,7 @@ python scripts/figure_generation/create_figure_12_calibration.py
 python scripts/analysis/gis_epsilon.py
 ```
 
-- Outputs: `results/gis/gis_epsilon.json`.
+- Outputs: `results/gis/gis_epsilon_results.json`.
 - Verifies: Spearman ρ = 0.70 between qualitative ε and Saucier-geomorphic ε across the 11 LMV sites.
 
 ### 4.3 GIS-ε (EPA Level IV ecoregions)
@@ -88,14 +88,14 @@ python scripts/analysis/tier3_extensions.py
 - Outputs: per-extension JSON in `results/`.
 - Verifies: λ_W sweep traces (0.05–0.30); M_half sweep showing λ_C, λ_X stay near zero across {10, 25, 50, 100, 200}; n_agg sweep at WB parameters; stochastic-environment WB pilot at 22.5% aggregator-share.
 
-### 4.5 σ comparison and distance-decay test
+### 4.5 σ comparison and chipped-stone shares
 
 ```bash
 python scripts/analysis/calculate_sigma_comparison.py
-python scripts/analysis/distance_decay_test.py
+python scripts/analysis/gibson_griffing_table2_shares.py
 ```
 
-- Outputs: paleoclimate σ table; Spearman ρ = 0.95 across four distance-decay materials.
+- Outputs: paleoclimate σ table; non-local share of chipped stone by sample from Gibson and Griffing 1994 Table 2 (descriptive, Supplemental Table S14). The distance-decay test of exotic counts was retired on 2026-12-01 (see `CHANGELOG.md`).
 
 ### 4.6 Long ABM sweeps (~13 hours total; feeds Figures 3, 7, 8, 9, S04, S05)
 
@@ -119,6 +119,16 @@ Runs, in order (each step resumable if interrupted; the underlying scripts check
 | `scripts/run_fine_phase_space.py` | `results/analysis/phase_space_fine.json` | ~1.3-2 h |
 
 All seven outputs are dicts of the form `{core, git_head, ..., results: [...]}` (except `price_decomposition.json`, which is dict-shaped per scenario without a `results` wrapper; since 2026-09-10 each replicate also carries the exact person-weighted Price terms `selection_person` and `transmission_person` alongside the expected-fitness index `selection`) — a consumer must read the `results` key, not treat the file as a bare list. Once these exist, run `make figures` to render every figure that depends on them (Figures 3, 7, 8, 9, S04, S05, S06/S07's fine-phase-space panel).
+
+Five further simulation scripts are run individually and are not part of `make sweeps`:
+
+| Script | Output | Approx. time |
+|---|---|---|
+| `scripts/analysis/partner_scarcity_sweep.py` | `results/ablation/partner_scarcity_sweep.json` (§S5.6, §S7.1) | not timed |
+| `scripts/analysis/scarcity_pathway_factorial.py` | `results/ablation/scarcity_pathway_factorial.json` (§S7.1) | not timed |
+| `scripts/analysis/collapse_ordering.py` | `results/analysis/collapse_ordering.json` (§S24) | not timed |
+| `scripts/analysis/exotic_cost_map.py` | `results/analysis/exotic_cost_map.json` (§S1.6; run before `exotic_cost_anchor.py`) | not timed |
+| `scripts/analysis/band_size_demography.py` | `results/analysis/band_size_demography.json` (§S1.6) | a few minutes |
 
 ## 5. Regenerate the figures
 
@@ -170,17 +180,13 @@ pandoc docs/jamt/Supplemental.md \
     --reference-doc docs/jamt/reference_template.docx \
     --resource-path docs/jamt \
     --from markdown --to docx
-
-# Earlier-draft archives (preserved for history; not required for current submission):
-python scripts/build_manuscript_v2.py    # split v2.0 main + supplemental
-pandoc docs/manuscript_AA/Poverty_Point_AA.md \
-    -o docs/manuscript_AA/Poverty_Point_AA.docx \
-    --reference-doc docs/jamt/reference_template.docx \
-    --resource-path docs/manuscript_AA \
-    --from markdown --to docx
 ```
 
-The reference template `docs/jamt/reference_template.docx` controls Times New Roman 11pt, italic figure captions, and other manuscript conventions per the project CLAUDE.md. All four targets above are also wrapped in `make manuscript`.
+The reference template `docs/jamt/reference_template.docx` controls Times New Roman 11pt, italic figure captions, and other manuscript conventions. Both commands above are also wrapped in `make manuscript`.
+
+### Inputs that are not distributed
+
+The tree-ring analyses (`scripts/analysis/tree_ring_variability.py`, `scripts/analysis/tree_ring_climate.py`) and Figure S12 read an unpublished data workbook (Stahle, Edmondson, and Stahle 2013) that is not included here. Their saved results are in `results/analysis/`. Published sources held as PDFs are also not included.
 
 ## 7. Verifying reproduction
 

@@ -32,14 +32,14 @@ ROOT = Path(__file__).resolve().parents[2]
 IN_PATH = ROOT / 'results/sensitivity/oat_sigma_star.json'
 OUT_DIR = ROOT / 'figures/supplemental'
 
-plt.rcParams['font.family'] = 'sans-serif'
-plt.rcParams['font.sans-serif'] = ['Arial', 'Helvetica', 'DejaVu Sans']
-plt.rcParams['font.size'] = 10
-plt.rcParams['svg.fonttype'] = 'none'
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from fig_style import apply_style, OI  # noqa: E402
+
+apply_style(10)
 
 # Okabe-Ito
-C_LOW = '#0072B2'   # blue: the low-side perturbation
-C_HIGH = '#D55E00'  # vermillion: the high-side perturbation
+C_LOW = OI['blue']   # blue: the low-side perturbation
+C_HIGH = OI['vermillion']  # vermillion: the high-side perturbation
 
 # Display labels keyed by the leading token of the OAT "param" string.
 LABELS = {
@@ -75,7 +75,7 @@ def make_figure(data, rows):
     base = float(data['baseline_sigma_star'])
     # constrained_layout, not bbox_inches='tight', so the saved canvas is
     # exactly the declared 7 in (2100 px at 300 dpi).
-    fig, ax = plt.subplots(figsize=(7.0, 5.6), constrained_layout=True)
+    fig, ax = plt.subplots(figsize=(7.0, 5.2), constrained_layout=True)
 
     for i, r in enumerate(rows):
         key = r['param'].split(' ')[0]
@@ -102,7 +102,7 @@ def make_figure(data, rows):
                         for r in rows], fontsize=9)
     ax.set_xlabel('Regional maintenance threshold $\\sigma^*$', fontsize=10)
     # Extra room below the shortest bar so the legend sits clear of the data.
-    ax.set_ylim(-2.6, len(rows) - 0.1)
+    ax.set_ylim(-0.7, len(rows) - 0.1)
     # Limits from the data, not pinned: the exotic cost of ruling R4 moved
     # the baseline and the epsilon bar past the old hard-coded 0.57, which
     # clipped the longest bar and pushed its swing label off the canvas. The
@@ -113,14 +113,15 @@ def make_figure(data, rows):
     ax.tick_params(labelsize=9)
     for side in ('top', 'right'):
         ax.spines[side].set_visible(False)
-    ax.grid(axis='x', color='0.85', linewidth=0.5)
+    ax.grid(axis='x', color='#E3E3E3', linewidth=0.5)
     ax.set_axisbelow(True)
 
     ax.legend(handles=[Patch(facecolor=C_LOW, label='low perturbation ($-50\\%$; '
                                                     '$\\varepsilon=0.10$, $n_{agg}=5$)'),
                        Patch(facecolor=C_HIGH, label='high perturbation ($+50\\%$; '
                                                      '$\\varepsilon=0.50$, $n_{agg}=50$)')],
-              loc='lower right', fontsize=8, framealpha=0.9)
+              loc='upper center', bbox_to_anchor=(0.5, -0.11), ncol=1,
+              fontsize=8, frameon=False)
 
     return fig
 

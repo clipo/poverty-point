@@ -30,6 +30,10 @@ from collections import defaultdict
 import numpy as np
 import matplotlib.pyplot as plt
 
+import sys as _sys
+_sys.path.insert(0, str(__import__('pathlib').Path(__file__).resolve().parent))
+from fig_style import apply_style, panel_label, OI, C_AGG, C_IND, light_grid  # noqa: E402
+
 PROJECT_ROOT = _REPO_ROOT
 OUTPUT_DIR = PROJECT_ROOT / 'figures' / 'supplemental'
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
@@ -69,8 +73,7 @@ def main():
         })
     rows.sort(key=lambda r: r['mean'])
 
-    plt.rcParams['font.family'] = 'sans-serif'
-    plt.rcParams['font.size'] = 9
+    apply_style(9)
     # Stacked rather than abreast: panel A carries sixteen cell labels, which
     # do not fit in half of the 7 in page width. constrained layout with no
     # tight savefig bbox keeps the canvas at exactly 7 in.
@@ -83,23 +86,25 @@ def main():
     means = [r['mean'] for r in rows]
     sds = [r['sd'] for r in rows]
     # Color by ε state: ON in orange, OFF in blue
-    colors = ['#E69F00' if r['key'][3] else '#56B4E9' for r in rows]
+    colors = [OI['orange'] if r['key'][3] else OI['sky'] for r in rows]
     y_pos = np.arange(len(rows))
     ax_cells.barh(y_pos, means, xerr=sds, color=colors,
-                  edgecolor='black', linewidth=0.7, capsize=3)
+                  edgecolor='black', linewidth=0.5, capsize=2,
+                  error_kw={'elinewidth': 0.8}, zorder=2)
     ax_cells.set_yticks(y_pos)
-    ax_cells.set_yticklabels(labels, fontsize=9, family='monospace')
+    ax_cells.set_yticklabels(labels, fontsize=8.5)
     ax_cells.axvline(0, color='black', linewidth=0.8)
     ax_cells.set_xlabel('Strategy dominance (mean ± 1 SD, n=8 replicates)',
                         fontsize=10)
-    ax_cells.text(0.01, 0.985, '(A)', transform=ax_cells.transAxes,
-                  fontsize=10, fontweight='bold', va='top', ha='left')
+    panel_label(ax_cells, 'A', x=0.0, y=1.01)
     ax_cells.set_xlim(-1.0, 1.0)
-    ax_cells.grid(True, axis='x', alpha=0.3)
+    light_grid(ax_cells, 'x')
     # Legend for color
     from matplotlib.patches import Patch
-    leg = [Patch(color='#E69F00', label=r'$\varepsilon$ ON'),
-           Patch(color='#56B4E9', label=r'$\varepsilon$ OFF')]
+    leg = [Patch(facecolor=OI['orange'], edgecolor='black', linewidth=0.5,
+                 label=r'$\varepsilon$ ON'),
+           Patch(facecolor=OI['sky'], edgecolor='black', linewidth=0.5,
+                 label=r'$\varepsilon$ OFF')]
     ax_cells.legend(handles=leg, loc='lower right', fontsize=9)
     # Annotate channel-on count
     for i, r in enumerate(rows):
@@ -123,21 +128,20 @@ def main():
     }
     x = np.arange(len(channels))
     vals = [main_effects[ch] for ch in channels]
-    colors_main = ['#0072B2' if v >= 0 else '#D55E00' for v in vals]
-    ax_main.bar(x, vals, color=colors_main, edgecolor='black', linewidth=0.8)
+    colors_main = [OI['blue'] if v >= 0 else OI['vermillion'] for v in vals]
+    ax_main.bar(x, vals, color=colors_main, edgecolor='black', linewidth=0.5,
+                zorder=2)
     ax_main.axhline(0, color='black', linewidth=0.7)
     ax_main.set_xticks(x)
-    ax_main.set_xticklabels([ch_labels[c] for c in channels], fontsize=7.5)
+    ax_main.set_xticklabels([ch_labels[c] for c in channels], fontsize=8.5)
     ax_main.set_ylabel('Main effect on strategy dominance\n(channel ON minus OFF)',
                        fontsize=10)
-    ax_main.text(0.01, 0.985, '(B)', transform=ax_main.transAxes,
-                 fontsize=10, fontweight='bold', va='top', ha='left')
-    ax_main.grid(True, axis='y', alpha=0.3)
+    panel_label(ax_main, 'B', x=0.0, y=1.01)
+    light_grid(ax_main, 'y')
     for xi, v in zip(x, vals):
         ax_main.text(xi, v + (0.04 if v >= 0 else -0.04),
                      f'{v:+.3f}', ha='center',
-                     va='bottom' if v >= 0 else 'top', fontsize=9,
-                     fontweight='bold')
+                     va='bottom' if v >= 0 else 'top', fontsize=9)
     # The monument-stock bar reaches -0.136 and its label is drawn a further
     # 0.04 below it, which sat on the axis floor at -0.28. Dropped to -0.34
     # so the label clears the spine.

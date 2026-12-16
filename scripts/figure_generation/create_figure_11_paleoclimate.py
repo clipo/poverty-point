@@ -24,7 +24,6 @@ import matplotlib.pyplot as plt
 import matplotlib as mpl
 from matplotlib.gridspec import GridSpec
 from matplotlib.patches import Patch, Rectangle
-from scipy.ndimage import gaussian_filter1d
 import pickle
 import os
 import sys
@@ -44,27 +43,22 @@ OUTPUT_DIR = os.path.join(PROJECT_ROOT, 'figures', 'manuscript')
 # Ensure output directory exists
 os.makedirs(OUTPUT_DIR, exist_ok=True)
 
-# Publication formatting
-plt.rcParams['font.family'] = 'sans-serif'
-plt.rcParams['font.size'] = 8
-plt.rcParams['axes.labelsize'] = 8
-plt.rcParams['axes.titlesize'] = 9
-plt.rcParams['legend.fontsize'] = 7
-plt.rcParams['xtick.labelsize'] = 7
-plt.rcParams['ytick.labelsize'] = 7
+# Shared project figure style (Arial, Okabe-Ito, panel letters)
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from fig_style import apply_style, panel_label, light_grid, OI  # noqa: E402
 
-# Colorblind-safe palette
+apply_style(8)
+
+# Okabe-Ito palette under the names this script uses
 CB_COLORS = {
-    'blue': '#0173B2',
-    'orange': '#DE8F05',
-    'green': '#029E73',
-    'red': '#D55E00',
-    'purple': '#CC78BC',
-    'brown': '#CA9161',
-    'pink': '#FBAFE4',
-    'gray': '#949494',
-    'yellow': '#ECE133',
-    'cyan': '#56B4E9'
+    'blue': OI['blue'],
+    'orange': OI['orange'],
+    'green': OI['green'],
+    'red': OI['vermillion'],
+    'purple': OI['purple'],
+    'gray': '#8C8C8C',
+    'yellow': OI['yellow'],
+    'cyan': OI['sky'],
 }
 
 # Poverty Point period
@@ -215,29 +209,59 @@ def load_hydroclimate_data():
     return mw_wab
 
 
+INTCAL20_PATH = os.path.join(PROJECT_ROOT, 'data', 'raw', 'intcal20.14c')
+
+
+def calibrate_14c(age_14c, error_14c, mass=0.954):
+    """Calibrate a radiocarbon age on IntCal20 (Reimer et al. 2020).
+
+    Returns (lower, upper, mode) in cal yr BP, where lower and upper bound
+    the highest-density region of the stated probability mass (merged into
+    one span) and mode is the calendar age of highest probability.
+    """
+    d = np.loadtxt(INTCAL20_PATH, delimiter=',', comments='#')
+    cal, mu, sg = d[::-1, 0], d[::-1, 1], d[::-1, 2]
+    grid = np.arange(0.0, 8000.0, 1.0)
+    m = np.interp(grid, cal, mu)
+    s = np.interp(grid, cal, sg)
+    tot = np.sqrt(error_14c ** 2 + s ** 2)
+    p = np.exp(-0.5 * ((age_14c - m) / tot) ** 2) / tot
+    p /= p.sum()
+    order = np.argsort(p)[::-1]
+    keep = grid[order[:np.searchsorted(np.cumsum(p[order]), mass) + 1]]
+    return float(keep.min()), float(keep.max()), float(grid[np.argmax(p)])
+
+
 def get_hurricane_data():
     """
-    Return hurricane landfall data from Liu & Fearn paleotempestology.
+    Return the hurricane-landfall record of Liu and Fearn (2000).
 
-    Data compiled from:
-    - Liu & Fearn 1993 (Lake Shelby, Alabama)
-    - Liu & Fearn 2000 (Western Lake, Florida)
+    Liu and Fearn (2000) report, for Western Lake, Florida, a hyperactive
+    interval of category 4-5 landfalls from 3400 to 1000 uncalibrated
+    radiocarbon years BP, with an annual landfall probability of about
+    0.5% (pp. 238, 244), against about 0.1% in the most recent millennium
+    (p. 244). For 3400-5000 14C yr BP they describe activity as less intense
+    and probably less frequent but give no rate (p. 242). Before about
+    5000 14C yr BP the sand layers cannot be ascribed to hurricanes
+    (p. 241). They report Lake Shelby, Alabama (Liu and Fearn 1993) as
+    showing no sand layers from 3200 to 4800 14C yr BP, with a minimum
+    annual probability of 0.16% since 3200 14C yr BP (pp. 243-244).
+    The paper gives no individual event ages, so none are plotted.
+
+    The interval limits are interpolated between bulk-sediment dates, so
+    each limit is calibrated with an assumed error of 80 14C years, the
+    error of the nearest dated sample (3310 +/- 80, Table 1).
     """
-    # Individual hurricane events (in cal yr BP)
-    lake_shelby_events = [800, 1400, 2200, 2600, 3000, 3200]
-    western_lake_events = [1150, 2780, 3470, 4500]
-
-    # Activity periods (based on Liu synthesis)
-    activity_periods = {
-        'hyperactive': (3800, 1000),  # BP, 5x baseline
-        'quiet_recent': (1000, 0),
-        'quiet_ancient': (6000, 3800)
-    }
-
+    LIMIT_ERROR = 80
+    limits_14c = {'hyperactive_start': 3400, 'hyperactive_end': 1000,
+                  'quiescent_start': 5000, 'shelby_start': 3200}
+    cal = {k: calibrate_14c(v, LIMIT_ERROR) for k, v in limits_14c.items()}
     return {
-        'lake_shelby': np.array(lake_shelby_events) / 1000,  # ka
-        'western_lake': np.array(western_lake_events) / 1000,  # ka
-        'activity_periods': activity_periods
+        'limits_14c': limits_14c,
+        'cal': cal,  # (lower, upper, mode) in cal yr BP
+        'rate_hyperactive': 0.5,  # % per yr, Western Lake, p. 244
+        'rate_recent': 0.1,       # % per yr, last millennium, p. 244
+        'rate_shelby_min': 0.16,  # % per yr, Lake Shelby minimum, p. 244
     }
 
 
@@ -252,8 +276,7 @@ def create_panel_a_temperature(ax, temp_data):
     """Panel A: Temperature reconstruction from Temp12k."""
     if temp_data is None:
         ax.text(0.5, 0.5, 'Temperature data not available', ha='center', va='center', transform=ax.transAxes)
-        ax.text(0.02, 0.97, '(A)', transform=ax.transAxes, fontsize=9,
-                fontweight='bold', va='top')
+        panel_label(ax, 'A')
         return
 
     colors = [CB_COLORS['blue'], CB_COLORS['green'], CB_COLORS['red'], CB_COLORS['purple']]
@@ -284,22 +307,20 @@ def create_panel_a_temperature(ax, temp_data):
     # converges to ~16-19 degC there, well clear of the axis floor) so it
     # does not sit under the "Poverty Point" label near the top center,
     # the way an upper-left legend and a top-center label collide.
-    ax.text(0.02, 0.03, '(A)', transform=ax.transAxes, fontsize=9,
-            fontweight='bold', va='bottom')
+    panel_label(ax, 'A')
     # Pinned to the empty horizontal band that separates the Gulf marine core
     # (25-33 degC) from the three lake-sediment records (12-20 degC).
     # loc='best' put the box on top of both groups.
-    ax.legend(loc='center', bbox_to_anchor=(0.5, 0.505), fontsize=6.5,
-              ncol=2, columnspacing=1.0, handlelength=1.4, framealpha=0.9)
-    ax.grid(True, alpha=0.3)
+    ax.legend(loc='lower center', bbox_to_anchor=(0.5, 1.0), fontsize=6.5,
+              ncol=2, columnspacing=1.0, handlelength=1.4, frameon=False)
+    light_grid(ax, 'y')
 
 
 def create_panel_b_hydroclimate(ax, wab_data):
     """Panel B: Hydroclimate from Salonen et al. 2025."""
     if wab_data is None:
         ax.text(0.5, 0.5, 'Hydroclimate data not available', ha='center', va='center', transform=ax.transAxes)
-        ax.text(0.02, 0.97, '(B)', transform=ax.transAxes, fontsize=9,
-                fontweight='bold', va='top')
+        panel_label(ax, 'B')
         return
 
     ages = wab_data['Age_ka']
@@ -326,88 +347,70 @@ def create_panel_b_hydroclimate(ax, wab_data):
     # further right -- the water-balance curve stays well under the
     # y=300 ceiling across the whole panel, so there is no data at the
     # very top for either to obscure.
-    ax.text(0.02, 0.03, '(B)', transform=ax.transAxes, fontsize=9,
-            fontweight='bold', va='bottom')
-    ax.legend(loc='upper left', fontsize=8)
-    ax.grid(True, alpha=0.3)
+    panel_label(ax, 'B')
+    ax.legend(loc='upper left', fontsize=7)
+    light_grid(ax, 'y')
 
     # Annotate PP period stats
     pp_mask = (ages >= PP_END_KA) & (ages <= PP_START_KA)
     pp_mean = mean[pp_mask].mean()
     ax.annotate(f'PP mean: {pp_mean:.0f} mm', xy=(3.35, pp_mean),
-               xytext=(5, pp_mean + 50), fontsize=9,
-               arrowprops=dict(arrowstyle='->', color=CB_COLORS['orange'], lw=1.5),
-               color=CB_COLORS['orange'])
+               xytext=(2.7, 175), fontsize=7.5, ha='left', va='center',
+               arrowprops=dict(arrowstyle='->', color='#8A5F00', lw=1.0),
+               color='#8A5F00')
 
 
 def create_panel_c_hurricanes(ax, hurricane_data):
-    """Panel C: Hurricane activity from paleotempestology."""
-    # Create activity timeline
-    time = np.linspace(0, 6, 600)  # ka
-    activity = np.ones_like(time)
+    """Panel C: annual landfall probability reported by Liu and Fearn (2000).
 
-    # Hyperactive period: 3.8-1.0 ka (BP)
-    hyperactive = (time >= 1.0) & (time <= 3.8)
-    activity[hyperactive] = 5.0
+    The x axis is calendar years. Each interval limit is placed at the mode
+    of its IntCal20 calibration, and the 95.4% calibrated range of each
+    limit is drawn as a light shaded range.
+    """
+    cal = hurricane_data['cal']
+    hs = cal['hyperactive_start'][2] / 1000
+    he = cal['hyperactive_end'][2] / 1000
+    qs = cal['quiescent_start'][2] / 1000
+    ss = cal['shelby_start'][2] / 1000
+    purple = CB_COLORS['purple']
 
-    # Smooth transition
-    activity_smooth = gaussian_filter1d(activity, sigma=10)
+    # Calibration uncertainty of the two limits of the hyperactive interval
+    for key in ('hyperactive_start', 'hyperactive_end'):
+        lo, hi, _ = cal[key]
+        ax.axvspan(lo / 1000, hi / 1000, color=purple, alpha=0.12, lw=0, zorder=0)
 
-    # Plot activity
-    ax.fill_between(time, 0, activity_smooth, alpha=0.4, color=CB_COLORS['purple'])
-    ax.plot(time, activity_smooth, color=CB_COLORS['purple'], linewidth=1.5)
+    # Western Lake rates (Liu and Fearn 2000:244)
+    ax.fill_between([he, hs], 0, hurricane_data['rate_hyperactive'],
+                    color=purple, alpha=0.40, lw=0)
+    ax.plot([hs, hs, he, he, 0], [0, hurricane_data['rate_hyperactive'],
+            hurricane_data['rate_hyperactive'], hurricane_data['rate_recent'],
+            hurricane_data['rate_recent']], color=purple, lw=1.5,
+            label='Western Lake')
+    ax.fill_between([0, he], 0, hurricane_data['rate_recent'],
+                    color=purple, alpha=0.40, lw=0)
 
-    # Mark individual events
-    for event in hurricane_data['lake_shelby']:
-        if 0 <= event <= 6:
-            ax.axvline(x=event, color=CB_COLORS['red'], alpha=0.6, linewidth=1.5, linestyle='-')
+    # Lake Shelby minimum since 3200 14C yr BP (Liu and Fearn 2000:244)
+    ax.plot([ss, 0], [hurricane_data['rate_shelby_min']] * 2,
+            color=CB_COLORS['blue'], lw=1.2, ls='--',
+            label='Lake Shelby (minimum)')
 
-    for event in hurricane_data['western_lake']:
-        if 0 <= event <= 6:
-            ax.axvline(x=event, color=CB_COLORS['blue'], alpha=0.6, linewidth=1.5, linestyle='--')
+    # Quiescent interval with no reported rate, and the earlier interval
+    # in which sand layers cannot be attributed to hurricanes.
+    ax.add_patch(Rectangle((hs, 0), qs - hs, 0.12, facecolor='none',
+                           edgecolor='0.45', hatch='////', lw=0.6))
+    ax.text((hs + qs) / 2, 0.15, 'Quiescent,\nrate not reported',
+            ha='center', va='bottom', fontsize=6.5, color='0.3')
 
     # Poverty Point shading
     ax.axvspan(PP_END_KA, PP_START_KA, alpha=0.25, color=CB_COLORS['orange'], zorder=0)
 
     ax.set_xlim(6, 0)
-    ax.set_ylim(0, 6)
-    ax.set_xlabel('Age (ka BP)')
-    ax.set_ylabel('Relative activity (× baseline)')
-    ax.text(0.02, 0.97, '(C)', transform=ax.transAxes, fontsize=9,
-            fontweight='bold', va='top')
-    ax.grid(True, alpha=0.3)
-
-    # Headroom above the activity curve so legends and annotations
-    # do not crowd the corner label or the activity peak.
-    ax.set_ylim(0, 8.0)
-
-    # Legend (moved to the lower right of the panel, below the activity
-    # peak, where the curve is flat and there is no other content).
-    ax.plot([], [], color=CB_COLORS['red'], linewidth=1.5, label='Lake Shelby events')
-    ax.plot([], [], color=CB_COLORS['blue'], linewidth=1.5, linestyle='--', label='Western Lake events')
-    ax.legend(loc='lower left', fontsize=7, framealpha=0.92)
-
-    # HYPERACTIVE annotation placed clearly above the activity curve
-    # (which peaks at ~5.0) with a thin connector to the curve. va='top'
-    # anchors the text box below its xytext point so the two-line label
-    # grows downward and stays inside the ylim=8.0 ceiling instead of
-    # extending above the axes frame. Anchored at x=1.6 (right side of
-    # the reversed 6->0 axis) rather than x=4.6: centered near the left
-    # edge, the two-line text overran the left spine into the tick-label
-    # column, and its leader line crossed the "Poverty Point" label at
-    # (3.35, 5.5) added later in main(). At x=1.6 the text and its
-    # x in [1.6, 2.4] connector both stay right of x=3.35, clearing that
-    # label entirely, and the text's x in [~0.3, ~2.9] span stays inside
-    # the axes on both sides.
-    # White background box so the dense Lake Shelby/Western Lake event
-    # lines running through this part of the timeline don't cross the
-    # glyphs.
-    ax.annotate('Hyperactive interval\n(~5× baseline activity)',
-               xy=(2.4, 5.0), xytext=(1.6, 7.2), fontsize=7,
-               ha='center', va='top', color=CB_COLORS['purple'], fontweight='bold',
-               arrowprops=dict(arrowstyle='->', color=CB_COLORS['purple'],
-                               lw=1.0),
-               bbox=dict(facecolor='white', alpha=0.85, edgecolor='none', pad=1))
+    ax.set_ylim(0, 0.8)
+    ax.set_xlabel('Age (ka cal BP)')
+    ax.set_ylabel('Annual landfall\nprobability (%)')
+    panel_label(ax, 'C')
+    light_grid(ax, 'y')
+    ax.legend(loc='upper right', bbox_to_anchor=(1.0, 0.86), fontsize=6.5, framealpha=0.92)
 
 
 def create_panel_d_sigma(ax):
@@ -445,28 +448,27 @@ def create_panel_d_sigma(ax):
     # Add sigma values as text
     for i, (s, site) in enumerate(zip(sigmas, sites)):
         ax.annotate(f'σ = {s:.2f}', xy=(i, max(freq_contrib[i], mag_contrib[i]) + 0.15),
-                   ha='center', fontsize=9, fontweight='bold')
+                   ha='center', fontsize=8, fontweight='bold')
 
     # Site-specific threshold: a short tick over each site's bar pair at
     # sigma*(epsilon_i), rather than one shared axhline.
     for i, thr in enumerate(thresholds):
         ax.plot([i - width, i + width], [thr, thr], color=CB_COLORS['red'],
                  linestyle='--', linewidth=2,
-                 label=(f'$\\sigma^*(\\varepsilon_i)$ (site-specific)' if i == 0 else None))
-        ax.annotate(f'$\\sigma^*$={thr:.2f}', xy=(i, thr), xytext=(i, thr - 0.20),
-                    ha='center', fontsize=7.5, color=CB_COLORS['red'])
+                 label=('$\\sigma$*($\\varepsilon_i$) (site-specific)' if i == 0 else None))
+        ax.text(i + 0.04, thr + 0.05, f'$\\sigma$* = {thr:.2f}',
+                ha='left', va='bottom', fontsize=7, color=CB_COLORS['red'])
 
     ax.set_ylabel('Component value')
-    ax.text(0.02, 0.97, '(D)', transform=ax.transAxes, fontsize=9,
-            fontweight='bold', va='top')
+    panel_label(ax, 'D')
     ax.set_xticks(x)
-    ax.set_xticklabels(sites, fontsize=7)
+    ax.set_xticklabels(sites, fontsize=7.5)
     # Extra headroom above the sigma-value annotations (bar top + 0.15,
     # up to ~1.55) so the legend can sit well clear of them at this
     # panel's narrower width.
     ax.set_ylim(0, 2.8)
     ax.legend(loc='upper right', fontsize=6.5)
-    ax.grid(True, alpha=0.3, axis='y')
+    light_grid(ax, 'y')
 
 
 def create_panel_e_comparison(ax):
@@ -474,8 +476,8 @@ def create_panel_e_comparison(ax):
     # Single-line, rotated labels rather than two-line stacked labels:
     # at this panel's narrower bar spacing, five two-line names ran
     # together horizontally with no gap between adjacent columns.
-    sites = ['Poverty Point', 'Watson Brake', 'Jaketown', 'Lower Jackson',
-             "Frenchman's Bend"]
+    sites = ['Poverty\nPoint', 'Watson\nBrake', 'Jaketown', 'Lower\nJackson',
+             "Frenchman's\nBend"]
     site_keys = ['Poverty Point', 'Watson Brake', 'Jaketown', 'Lower Jackson',
                  "Frenchman's Bend"]
     # Read from the single canonical dict (SIGMA_BY_SITE) rather than a
@@ -496,21 +498,20 @@ def create_panel_e_comparison(ax):
     for i, (thr, name) in enumerate(zip(thresholds, site_keys)):
         ax.plot([i - bar_half, i + bar_half], [thr, thr], color=CB_COLORS['red'],
                  linestyle='--', linewidth=2,
-                 label=(r'$\sigma^*(\varepsilon_i)$ (site-specific)' if i == 0 else None))
+                 label=(r'$\sigma$*($\varepsilon_i$) (site-specific)' if i == 0 else None))
     # Explicit PP callout: sigma = 0.64 vs sigma*(epsilon=0.49, Table 2 rubric),
     # computed dynamically via thresholds[pp_idx] above (not hardcoded).
     pp_idx = site_keys.index('Poverty Point')
     ax.annotate(
-        f"PP: $\\sigma$={sigmas[pp_idx]:.2f} vs $\\sigma^*$={thresholds[pp_idx]:.3f}",
+        f"PP: $\\sigma$ = {sigmas[pp_idx]:.2f} vs $\\sigma$* = {thresholds[pp_idx]:.3f}",
         xy=(pp_idx, sigmas[pp_idx] + sigma_err[pp_idx] + 0.05),
         xytext=(pp_idx + 0.35, 1.30), fontsize=7, color=CB_COLORS['red'],
         arrowprops=dict(arrowstyle='->', color=CB_COLORS['red'], lw=1.0))
 
     ax.set_ylabel('Environmental uncertainty $\\sigma$ (regional)')
-    ax.text(0.02, 0.97, '(E)', transform=ax.transAxes, fontsize=9,
-            fontweight='bold', va='top')
+    panel_label(ax, 'E')
     ax.set_xticks(x)
-    ax.set_xticklabels(sites, fontsize=6.5, rotation=20, ha='right')
+    ax.set_xticklabels(sites, fontsize=7)
     # Extra headroom above the tallest bar+error (~0.76) so the PP callout
     # clears the bars at this panel's narrower width. Legend restored to
     # upper-right (this whole upper half is empty at ylim=1.6): moving it
@@ -518,7 +519,7 @@ def create_panel_e_comparison(ax):
     # Lower Jackson / Frenchman's Bend bars and their threshold dashes.
     ax.set_ylim(0, 1.6)
     ax.legend(loc='upper right', fontsize=6.5)
-    ax.grid(True, alpha=0.3, axis='y')
+    light_grid(ax, 'y')
 
 
 def create_panel_f_phase_space(ax):
@@ -571,17 +572,20 @@ def create_panel_f_phase_space(ax):
 
     ax.set_xlabel('Shortfall recurrence interval, $T$ (years)')
     ax.set_ylabel('Shortfall magnitude, $m$')
-    ax.text(0.02, 0.97, '(F)', transform=ax.transAxes, fontsize=9,
-            fontweight='bold', va='top')
+    panel_label(ax, 'F')
 
     # Colorbar
     cbar = plt.colorbar(contour, ax=ax, shrink=0.8)
-    cbar.set_label('σ', fontsize=9)
+    cbar.set_label('$\\sigma$', fontsize=9)
 
     # Threshold annotation: shortened to two decimals and tucked into
     # the lower-left of the panel where the contour is sparse.
-    ax.annotate(f'σ* ≈ {SIGMA_CRITICAL:.2f}', xy=(6.5, 0.24), fontsize=9,
+    ax.annotate(f'$\\sigma$* ≈ {SIGMA_CRITICAL:.2f}', xy=(8.0, 0.225), fontsize=8,
                color=CB_COLORS['red'], fontweight='bold')
+
+
+# Darker shade of the Okabe-Ito orange for text on a white background
+PP_LABEL_COLOR = '#8A5F00'
 
 
 def main():
@@ -599,7 +603,11 @@ def main():
         print(f"  Temperature: {len(temp_data)} sites loaded")
     if wab_data is not None:
         print(f"  Hydroclimate: {len(wab_data)} time points")
-    print(f"  Hurricanes: {len(hurricane_data['lake_shelby']) + len(hurricane_data['western_lake'])} events")
+    hc = hurricane_data['cal']
+    print("  Hurricanes: hyperactive interval 3400-1000 14C yr BP calibrates to "
+          f"{hc['hyperactive_start'][2]:.0f}-{hc['hyperactive_end'][2]:.0f} cal BP (modes); "
+          f"95.4% ranges {hc['hyperactive_start'][0]:.0f}-{hc['hyperactive_start'][1]:.0f} and "
+          f"{hc['hyperactive_end'][0]:.0f}-{hc['hyperactive_end'][1]:.0f}")
 
     # Create figure. constrained_layout (rather than bbox_inches='tight' at
     # savefig time) makes the saved canvas match the declared figsize
@@ -641,13 +649,10 @@ def main():
     for ax in [ax1, ax2]:
         ylo, yhi = ax.get_ylim()
         ax.annotate('Poverty Point', xy=(3.35, yhi), xytext=(3.35, yhi - 0.12 * (yhi - ylo)),
-                   ha='center', va='top', fontsize=8, color=CB_COLORS['orange'], fontweight='bold')
+                   ha='center', va='top', fontsize=8, color=PP_LABEL_COLOR, fontweight='bold')
 
-    # White background box: panel C's Lake Shelby/Western Lake event
-    # lines are drawn full-height and otherwise cross this label.
-    ax3.annotate('Poverty Point', xy=(3.35, 5.5), ha='center', fontsize=9,
-                color=CB_COLORS['orange'], fontweight='bold',
-                bbox=dict(facecolor='white', alpha=0.85, edgecolor='none', pad=1))
+    ax3.annotate('Poverty Point', xy=(3.35, 0.77), ha='center', va='top', fontsize=8,
+                color=PP_LABEL_COLOR, fontweight='bold')
 
     # Main title
     # No figure title per CLAUDE.md style guide
@@ -680,8 +685,11 @@ Panel A: Regional temperature reconstruction showing stable conditions
 Panel B: Midwest Water Balance from pollen-based reconstruction showing
          drier-than-present conditions (mean = -28 mm) with high variance.
 
-Panel C: Hurricane landfall events showing Poverty Point coincided with
-         a hyperactive period (5× baseline rate, 3800-1000 BP).
+Panel C: Annual probability of category 4-5 hurricane landfall at Western
+         Lake (Liu and Fearn 2000): about 0.5% per year from 3400 to 1000
+         14C yr BP (calibrated about 3640-920 cal BP) and about 0.1% per year
+         in the last millennium. Poverty Point falls at the start of the
+         hyperactive interval.
 
 Panel D: Environmental uncertainty index components showing how frequency
          and magnitude combine to produce sigma values.

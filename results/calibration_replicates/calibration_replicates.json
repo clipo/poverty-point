@@ -1,120 +1,121 @@
 {
   "core": "canonical-2026-09",
-  "git_head": "3240697222d3e1256885a9099c55560afc8352bf",
-  "C_exotic_applied": 0.0469,
+  "git_head": "ac95508f4f16a7fd248ef8ee40797518d51faf46",
+  "C_exotic_applied": 0.048,
+  "model_fingerprint": "299e0b3bd4c5b00f1e669a19cf1acd363447242c9c50f7472df65761600cf1dd",
   "signal_conditional_partners": true,
   "n_replicates": 8,
   "duration": 200,
   "epsilon": 0.35,
   "epsilon_applied": 0.35,
   "archaeological_volume_m3": 750000,
-  "archaeological_exotics": 3116,
-  "scaling_factor_m3_per_unit": 178.62118788040337,
-  "pp_monument_units_mean": 4198.829987079505,
-  "pp_exotics_total_mean": 6137.75,
-  "pp_exotics_total_sd": 70.83733882232288,
+  "archaeological_exotics": 5840,
+  "scaling_factor_m3_per_unit": 190.91674995505403,
+  "pp_monument_units_mean": 3928.4138252749763,
+  "pp_exotics_total_mean": 5967.5,
+  "pp_exotics_total_sd": 31.932965501410695,
   "rows": {
     "low": [
       {
-        "monument_units": 847.7698916533813,
-        "exotics_total": 1333,
+        "monument_units": 576.4770649147692,
+        "exotics_total": 1027,
         "exotics_by_material": {
-          "novaculite": 762,
-          "crystal_quartz": 433,
-          "galena": 77,
-          "steatite": 51,
-          "copper": 10
+          "novaculite": 568,
+          "crystal_quartz": 322,
+          "galena": 59,
+          "steatite": 74,
+          "copper": 4
         },
         "epsilon_applied": 0.35,
         "mean_travel_distance_km": 100.02458279908133
       },
       {
-        "monument_units": 960.6580190759656,
-        "exotics_total": 1359,
+        "monument_units": 648.1910380741239,
+        "exotics_total": 978,
         "exotics_by_material": {
-          "novaculite": 811,
-          "crystal_quartz": 415,
-          "galena": 71,
-          "steatite": 55,
+          "novaculite": 531,
+          "crystal_quartz": 293,
+          "galena": 75,
+          "steatite": 70,
+          "copper": 9
+        },
+        "epsilon_applied": 0.35,
+        "mean_travel_distance_km": 100.02458279908134
+      },
+      {
+        "monument_units": 711.7478970755906,
+        "exotics_total": 1040,
+        "exotics_by_material": {
+          "novaculite": 591,
+          "crystal_quartz": 303,
+          "galena": 75,
+          "steatite": 64,
           "copper": 7
         },
         "epsilon_applied": 0.35,
         "mean_travel_distance_km": 100.02458279908134
       },
       {
-        "monument_units": 924.3935188798987,
-        "exotics_total": 1284,
+        "monument_units": 727.1508432998004,
+        "exotics_total": 1045,
         "exotics_by_material": {
-          "novaculite": 730,
-          "crystal_quartz": 404,
+          "novaculite": 579,
+          "crystal_quartz": 289,
+          "galena": 96,
+          "steatite": 74,
+          "copper": 7
+        },
+        "epsilon_applied": 0.35,
+        "mean_travel_distance_km": 100.02458279908134
+      },
+      {
+        "monument_units": 717.5171436527091,
+        "exotics_total": 1043,
+        "exotics_by_material": {
+          "novaculite": 592,
+          "crystal_quartz": 298,
           "galena": 84,
-          "steatite": 48,
-          "copper": 18
-        },
-        "epsilon_applied": 0.35,
-        "mean_travel_distance_km": 100.02458279908134
-      },
-      {
-        "monument_units": 991.1312514733438,
-        "exotics_total": 1391,
-        "exotics_by_material": {
-          "novaculite": 835,
-          "crystal_quartz": 393,
-          "galena": 90,
-          "steatite": 58,
-          "copper": 15
-        },
-        "epsilon_applied": 0.35,
-        "mean_travel_distance_km": 100.02458279908134
-      },
-      {
-        "monument_units": 948.4775679278233,
-        "exotics_total": 1320,
-        "exotics_by_material": {
-          "novaculite": 788,
-          "crystal_quartz": 376,
-          "galena": 83,
-          "steatite": 53,
-          "copper": 20
+          "steatite": 57,
+          "copper": 12
         },
         "epsilon_applied": 0.35,
         "mean_travel_distance_km": 100.02458279908133
       },
       {
-        "monument_units": 940.8687959463331,
-        "exotics_total": 1326,
+        "monument_units": 717.932803418743,
+        "exotics_total": 1039,
         "exotics_by_material": {
-          "novaculite": 818,
-          "crystal_quartz": 398,
-          "galena": 65,
-          "steatite": 35,
+          "novaculite": 577,
+          "crystal_quartz": 299,
+          "galena": 82,
+          "steatite": 71,
           "copper": 10
         },
         "epsilon_applied": 0.35,
         "mean_travel_distance_km": 100.02458279908134
       },
       {
-        "monument_units": 872.5813144608662,
-        "exotics_total": 1224,
+        "monument_units": 661.4368219270254,
+        "exotics_total": 969,
         "exotics_by_material": {
-          "novaculite": 720,
-          "crystal_quartz": 376,
-          "galena": 72,
-          "steatite": 43,
-          "copper": 13
+          "novaculite": 528,
+          "crystal_quartz": 288,
+          "galena": 77,
+          "steatite": 69,
+          "copper": 7
         },
         "epsilon_applied": 0.35,
         "mean_travel_distance_km": 100.02458279908134
       },
       {
-        "monument_units": 897.148810824908,
-        "exotics_total": 1250,
+        "monument_units": 681.6291767790914,
+        "exotics_total": 1022,
         "exotics_by_material": {
-          "novaculite": 736,
-          "crystal_quartz": 377,
-          "galena": 74,
-          "steatite": 47,
-          "copper": 16
+          "novaculite": 598,
+          "crystal_quartz": 256,
+          "galena": 79,
+          "steatite": 81,
+          "copper": 8
         },
         "epsilon_applied": 0.35,
         "mean_travel_distance_km": 100.02458279908134
@@ -122,105 +123,105 @@
     ],
     "poverty_point": [
       {
-        "monument_units": 4175.67065684877,
-        "exotics_total": 6054,
+        "monument_units": 3890.9035179272455,
+        "exotics_total": 5908,
         "exotics_by_material": {
-          "novaculite": 3653,
-          "crystal_quartz": 1772,
-          "galena": 327,
-          "steatite": 251,
-          "copper": 51
+          "novaculite": 3374,
+          "crystal_quartz": 1657,
+          "galena": 447,
+          "steatite": 395,
+          "copper": 35
         },
         "epsilon_applied": 0.35,
         "mean_travel_distance_km": 100.02458279908134
       },
       {
-        "monument_units": 4334.920752052856,
-        "exotics_total": 6123,
+        "monument_units": 4026.5816221053615,
+        "exotics_total": 5980,
         "exotics_by_material": {
-          "novaculite": 3657,
-          "crystal_quartz": 1795,
-          "galena": 359,
-          "steatite": 262,
-          "copper": 50
+          "novaculite": 3430,
+          "crystal_quartz": 1698,
+          "galena": 452,
+          "steatite": 361,
+          "copper": 39
         },
         "epsilon_applied": 0.35,
         "mean_travel_distance_km": 100.02458279908134
       },
       {
-        "monument_units": 4461.084037757182,
-        "exotics_total": 6274,
+        "monument_units": 4131.001669643765,
+        "exotics_total": 5980,
         "exotics_by_material": {
-          "novaculite": 3760,
-          "crystal_quartz": 1854,
-          "galena": 369,
-          "steatite": 233,
-          "copper": 58
+          "novaculite": 3424,
+          "crystal_quartz": 1675,
+          "galena": 463,
+          "steatite": 380,
+          "copper": 38
         },
         "epsilon_applied": 0.35,
         "mean_travel_distance_km": 100.02458279908133
       },
       {
-        "monument_units": 4175.938725529794,
-        "exotics_total": 6174,
+        "monument_units": 3889.633012461431,
+        "exotics_total": 5943,
         "exotics_by_material": {
-          "novaculite": 3692,
-          "crystal_quartz": 1836,
-          "galena": 352,
-          "steatite": 243,
-          "copper": 51
+          "novaculite": 3384,
+          "crystal_quartz": 1740,
+          "galena": 457,
+          "steatite": 331,
+          "copper": 31
         },
         "epsilon_applied": 0.35,
         "mean_travel_distance_km": 100.02458279908133
       },
       {
-        "monument_units": 4306.657666158629,
-        "exotics_total": 6073,
+        "monument_units": 4063.5557377474565,
+        "exotics_total": 6016,
         "exotics_by_material": {
-          "novaculite": 3634,
-          "crystal_quartz": 1771,
-          "galena": 366,
-          "steatite": 248,
-          "copper": 54
+          "novaculite": 3467,
+          "crystal_quartz": 1699,
+          "galena": 417,
+          "steatite": 384,
+          "copper": 49
         },
         "epsilon_applied": 0.35,
         "mean_travel_distance_km": 100.02458279908134
       },
       {
-        "monument_units": 4170.067109593734,
-        "exotics_total": 6148,
+        "monument_units": 3889.8190641039278,
+        "exotics_total": 5963,
         "exotics_by_material": {
-          "novaculite": 3649,
-          "crystal_quartz": 1843,
-          "galena": 381,
-          "steatite": 222,
-          "copper": 53
+          "novaculite": 3387,
+          "crystal_quartz": 1694,
+          "galena": 464,
+          "steatite": 381,
+          "copper": 37
         },
         "epsilon_applied": 0.35,
         "mean_travel_distance_km": 100.02458279908134
       },
       {
-        "monument_units": 4106.112075587934,
-        "exotics_total": 6170,
+        "monument_units": 3826.9754524052405,
+        "exotics_total": 5985,
         "exotics_by_material": {
-          "novaculite": 3657,
-          "crystal_quartz": 1903,
-          "galena": 339,
-          "steatite": 216,
-          "copper": 55
+          "novaculite": 3433,
+          "crystal_quartz": 1698,
+          "galena": 448,
+          "steatite": 372,
+          "copper": 34
         },
         "epsilon_applied": 0.35,
         "mean_travel_distance_km": 100.02458279908134
       },
       {
-        "monument_units": 3860.1888731071467,
-        "exotics_total": 6086,
+        "monument_units": 3708.8405258053826,
+        "exotics_total": 5965,
         "exotics_by_material": {
-          "novaculite": 3610,
-          "crystal_quartz": 1847,
-          "galena": 327,
-          "steatite": 245,
-          "copper": 57
+          "novaculite": 3423,
+          "crystal_quartz": 1688,
+          "galena": 438,
+          "steatite": 378,
+          "copper": 38
         },
         "epsilon_applied": 0.35,
         "mean_travel_distance_km": 100.02458279908134
@@ -228,104 +229,104 @@
     ],
     "critical": [
       {
-        "monument_units": 5170.86217559923,
-        "exotics_total": 7524,
+        "monument_units": 5151.949049028689,
+        "exotics_total": 7856,
         "exotics_by_material": {
-          "novaculite": 4460,
-          "crystal_quartz": 2274,
-          "galena": 430,
-          "steatite": 298,
-          "copper": 62
+          "novaculite": 4459,
+          "crystal_quartz": 2216,
+          "galena": 617,
+          "steatite": 503,
+          "copper": 61
         },
         "epsilon_applied": 0.35,
         "mean_travel_distance_km": 100.02458279908134
       },
       {
-        "monument_units": 5293.962915996075,
-        "exotics_total": 7613,
+        "monument_units": 5272.888310384432,
+        "exotics_total": 7920,
         "exotics_by_material": {
-          "novaculite": 4453,
-          "crystal_quartz": 2325,
-          "galena": 464,
-          "steatite": 305,
-          "copper": 66
+          "novaculite": 4498,
+          "crystal_quartz": 2303,
+          "galena": 591,
+          "steatite": 488,
+          "copper": 40
         },
         "epsilon_applied": 0.35,
         "mean_travel_distance_km": 100.02458279908133
       },
       {
-        "monument_units": 5402.134114438981,
-        "exotics_total": 7671,
+        "monument_units": 5272.3572132265135,
+        "exotics_total": 7823,
         "exotics_by_material": {
-          "novaculite": 4535,
-          "crystal_quartz": 2340,
-          "galena": 484,
-          "steatite": 255,
-          "copper": 57
-        },
-        "epsilon_applied": 0.35,
-        "mean_travel_distance_km": 100.02458279908134
-      },
-      {
-        "monument_units": 4926.029610728052,
-        "exotics_total": 7581,
-        "exotics_by_material": {
-          "novaculite": 4449,
-          "crystal_quartz": 2325,
-          "galena": 443,
-          "steatite": 302,
-          "copper": 62
-        },
-        "epsilon_applied": 0.35,
-        "mean_travel_distance_km": 100.02458279908134
-      },
-      {
-        "monument_units": 5112.113081530476,
-        "exotics_total": 7588,
-        "exotics_by_material": {
-          "novaculite": 4495,
-          "crystal_quartz": 2291,
-          "galena": 452,
-          "steatite": 291,
-          "copper": 59
-        },
-        "epsilon_applied": 0.35,
-        "mean_travel_distance_km": 100.02458279908134
-      },
-      {
-        "monument_units": 5184.281076801606,
-        "exotics_total": 7464,
-        "exotics_by_material": {
-          "novaculite": 4423,
-          "crystal_quartz": 2258,
-          "galena": 427,
-          "steatite": 302,
+          "novaculite": 4502,
+          "crystal_quartz": 2223,
+          "galena": 606,
+          "steatite": 438,
           "copper": 54
         },
         "epsilon_applied": 0.35,
         "mean_travel_distance_km": 100.02458279908134
       },
       {
-        "monument_units": 5126.266579348649,
-        "exotics_total": 7486,
+        "monument_units": 4884.455287671912,
+        "exotics_total": 7830,
         "exotics_by_material": {
-          "novaculite": 4523,
-          "crystal_quartz": 2177,
-          "galena": 422,
-          "steatite": 301,
-          "copper": 63
+          "novaculite": 4455,
+          "crystal_quartz": 2258,
+          "galena": 604,
+          "steatite": 471,
+          "copper": 42
         },
         "epsilon_applied": 0.35,
         "mean_travel_distance_km": 100.02458279908134
       },
       {
-        "monument_units": 4453.087944012127,
-        "exotics_total": 7492,
+        "monument_units": 5044.404906332898,
+        "exotics_total": 7792,
         "exotics_by_material": {
-          "novaculite": 4501,
-          "crystal_quartz": 2235,
-          "galena": 411,
-          "steatite": 296,
+          "novaculite": 4439,
+          "crystal_quartz": 2219,
+          "galena": 593,
+          "steatite": 487,
+          "copper": 54
+        },
+        "epsilon_applied": 0.35,
+        "mean_travel_distance_km": 100.02458279908134
+      },
+      {
+        "monument_units": 5236.400003964617,
+        "exotics_total": 7839,
+        "exotics_by_material": {
+          "novaculite": 4467,
+          "crystal_quartz": 2189,
+          "galena": 640,
+          "steatite": 493,
+          "copper": 50
+        },
+        "epsilon_applied": 0.35,
+        "mean_travel_distance_km": 100.02458279908134
+      },
+      {
+        "monument_units": 5083.38703620808,
+        "exotics_total": 7805,
+        "exotics_by_material": {
+          "novaculite": 4454,
+          "crystal_quartz": 2220,
+          "galena": 596,
+          "steatite": 488,
+          "copper": 47
+        },
+        "epsilon_applied": 0.35,
+        "mean_travel_distance_km": 100.02458279908134
+      },
+      {
+        "monument_units": 4714.616119571851,
+        "exotics_total": 7664,
+        "exotics_by_material": {
+          "novaculite": 4357,
+          "crystal_quartz": 2181,
+          "galena": 571,
+          "steatite": 506,
           "copper": 49
         },
         "epsilon_applied": 0.35,
@@ -334,105 +335,105 @@
     ],
     "high": [
       {
-        "monument_units": 5295.242329224442,
-        "exotics_total": 7759,
+        "monument_units": 5286.394812477195,
+        "exotics_total": 7984,
         "exotics_by_material": {
-          "novaculite": 4621,
-          "crystal_quartz": 2336,
-          "galena": 450,
-          "steatite": 292,
-          "copper": 60
+          "novaculite": 4605,
+          "crystal_quartz": 2217,
+          "galena": 600,
+          "steatite": 523,
+          "copper": 39
         },
         "epsilon_applied": 0.35,
         "mean_travel_distance_km": 100.02458279908134
       },
       {
-        "monument_units": 4082.226590971185,
-        "exotics_total": 6574,
+        "monument_units": 3748.261222480594,
+        "exotics_total": 6605,
         "exotics_by_material": {
-          "novaculite": 3919,
-          "crystal_quartz": 1948,
-          "galena": 394,
-          "steatite": 252,
-          "copper": 61
+          "novaculite": 3736,
+          "crystal_quartz": 1917,
+          "galena": 495,
+          "steatite": 417,
+          "copper": 40
         },
         "epsilon_applied": 0.35,
         "mean_travel_distance_km": 100.02458279908134
       },
       {
-        "monument_units": 5403.7852093868905,
-        "exotics_total": 7788,
+        "monument_units": 5339.3415871451,
+        "exotics_total": 8052,
         "exotics_by_material": {
-          "novaculite": 4691,
-          "crystal_quartz": 2263,
-          "galena": 458,
-          "steatite": 311,
-          "copper": 65
+          "novaculite": 4557,
+          "crystal_quartz": 2284,
+          "galena": 641,
+          "steatite": 518,
+          "copper": 52
         },
         "epsilon_applied": 0.35,
         "mean_travel_distance_km": 100.02458279908134
       },
       {
-        "monument_units": 5505.257228233236,
-        "exotics_total": 7755,
+        "monument_units": 5460.15505242318,
+        "exotics_total": 8054,
         "exotics_by_material": {
-          "novaculite": 4617,
-          "crystal_quartz": 2265,
-          "galena": 466,
-          "steatite": 338,
-          "copper": 69
+          "novaculite": 4583,
+          "crystal_quartz": 2297,
+          "galena": 612,
+          "steatite": 508,
+          "copper": 54
         },
         "epsilon_applied": 0.35,
         "mean_travel_distance_km": 100.02458279908134
       },
       {
-        "monument_units": 5369.856161952232,
-        "exotics_total": 7698,
+        "monument_units": 5306.355371569668,
+        "exotics_total": 8043,
         "exotics_by_material": {
-          "novaculite": 4632,
-          "crystal_quartz": 2313,
-          "galena": 425,
-          "steatite": 271,
-          "copper": 57
+          "novaculite": 4607,
+          "crystal_quartz": 2301,
+          "galena": 583,
+          "steatite": 502,
+          "copper": 50
         },
         "epsilon_applied": 0.35,
         "mean_travel_distance_km": 100.02458279908134
       },
       {
-        "monument_units": 5358.960929825457,
-        "exotics_total": 7764,
+        "monument_units": 5350.369178128913,
+        "exotics_total": 8070,
         "exotics_by_material": {
-          "novaculite": 4601,
-          "crystal_quartz": 2304,
-          "galena": 475,
-          "steatite": 329,
-          "copper": 55
+          "novaculite": 4527,
+          "crystal_quartz": 2287,
+          "galena": 676,
+          "steatite": 535,
+          "copper": 45
         },
         "epsilon_applied": 0.35,
         "mean_travel_distance_km": 100.02458279908136
       },
       {
-        "monument_units": 5150.082289282022,
-        "exotics_total": 7835,
+        "monument_units": 5154.679089453084,
+        "exotics_total": 8008,
         "exotics_by_material": {
-          "novaculite": 4680,
-          "crystal_quartz": 2334,
-          "galena": 452,
-          "steatite": 301,
-          "copper": 68
+          "novaculite": 4509,
+          "crystal_quartz": 2329,
+          "galena": 615,
+          "steatite": 484,
+          "copper": 71
         },
         "epsilon_applied": 0.35,
         "mean_travel_distance_km": 100.02458279908133
       },
       {
-        "monument_units": 5347.686452084002,
-        "exotics_total": 7822,
+        "monument_units": 5322.913879656581,
+        "exotics_total": 8104,
         "exotics_by_material": {
-          "novaculite": 4755,
-          "crystal_quartz": 2240,
-          "galena": 463,
-          "steatite": 296,
-          "copper": 68
+          "novaculite": 4632,
+          "crystal_quartz": 2323,
+          "galena": 620,
+          "steatite": 490,
+          "copper": 39
         },
         "epsilon_applied": 0.35,
         "mean_travel_distance_km": 100.02458279908134

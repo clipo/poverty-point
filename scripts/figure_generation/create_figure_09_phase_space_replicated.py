@@ -41,7 +41,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'src'))
 sys.path.insert(0, str(ROOT / 'scripts' / 'analysis'))
 
-from poverty_point.signaling_core import critical_threshold  # noqa: E402
+from poverty_point.signaling_core import critical_threshold, invasion_threshold  # noqa: E402
 
 # Project-wide zero-crossing rule (Ruling P2-11). The manifest computes this
 # same phase-space boundary (build_results_manifest.py) through this helper,
@@ -54,10 +54,26 @@ FINAL_PATH = RESULTS_DIR / 'phase_space_replicated.json'
 PARTIAL_PATH = RESULTS_DIR / 'phase_space_replicated_partial.json'
 
 # Consistent sans-serif per project figure conventions
-plt.rcParams['font.family'] = 'sans-serif'
-plt.rcParams['font.sans-serif'] = ['Arial', 'Helvetica', 'DejaVu Sans']
-plt.rcParams['font.size'] = 10
-plt.rcParams['svg.fonttype'] = 'none'
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from fig_style import apply_style  # noqa: E402
+from matplotlib.lines import Line2D  # noqa: E402
+from matplotlib.legend_handler import HandlerTuple  # noqa: E402
+
+apply_style(9)
+# Heat maps keep a full frame.
+plt.rcParams['axes.spines.top'] = True
+plt.rcParams['axes.spines.right'] = True
+
+
+def _threshold_legend(ax):
+    """Legend whose handle matches the drawn line (white dashes on black)."""
+    handle = (Line2D([], [], color='black', linewidth=2.0),
+              Line2D([], [], color='white', linewidth=1.0, linestyle='--'))
+    half = Line2D([], [], color='black', linewidth=1.4, linestyle=':')
+    ax.legend([handle, half], ['Analytical $\\sigma$*($\\varepsilon$)',
+                               'Same equations, half attendance'],
+              handler_map={tuple: HandlerTuple(ndivide=1)}, handlelength=3.0,
+              loc='lower left', fontsize=8, framealpha=0.85)
 
 
 def load_results():
@@ -162,6 +178,7 @@ def make_figure(data):
     eps_line = np.linspace(eps_vals.min(), eps_vals.max(), 60)
     sigma_stars = [critical_threshold(epsilon=float(e), n_agg=25)['sigma_star']
                    for e in eps_line]
+    half_line = [invasion_threshold(0.5, epsilon=float(e)) for e in eps_line]
 
     # --- Panel A: mean strategy dominance (diverging, white at parity) ---
     colors = ['#7b3294', '#c2a5cf', '#f7f7f7', '#fdae61', '#e66101']
@@ -170,14 +187,15 @@ def make_figure(data):
     im = ax.pcolormesh(xe, ye, mean_dom, cmap=cmap_dom, vmin=-1.0, vmax=1.0,
                        shading='flat', rasterized=True)
     ax.plot(sigma_stars, eps_line, color='black', linewidth=2.0,
-            label='Analytical $\\sigma^*(\\varepsilon)$')
+            label='Analytical $\\sigma$*($\\varepsilon$)')
     ax.plot(sigma_stars, eps_line, color='white', linewidth=1.0, linestyle='--')
-    ax.set_ylabel('Ecotone advantage $\\varepsilon$', fontsize=10)
+    ax.plot(half_line, eps_line, color='black', linewidth=1.4, linestyle=':')
+    ax.set_ylabel('Ecotone advantage $\\varepsilon$')
     cbar = fig.colorbar(im, ax=ax, pad=0.02)
     cbar.set_label('Strategy dominance\n($-1$ all independent, $+1$ all aggregator)',
                    fontsize=8)
     cbar.ax.tick_params(labelsize=8)
-    ax.legend(loc='lower left', fontsize=8, framealpha=0.85)
+    _threshold_legend(ax)
     _panel_letter(ax, '(A)')
 
     # --- Panel B: mean monument investment ---
@@ -185,13 +203,14 @@ def make_figure(data):
     im = ax.pcolormesh(xe, ye, mean_mon, cmap='YlOrBr', shading='flat',
                        rasterized=True)
     ax.plot(sigma_stars, eps_line, color='black', linewidth=2.0,
-            label='Analytical $\\sigma^*(\\varepsilon)$')
+            label='Analytical $\\sigma$*($\\varepsilon$)')
     ax.plot(sigma_stars, eps_line, color='white', linewidth=1.0, linestyle='--')
-    ax.set_ylabel('Ecotone advantage $\\varepsilon$', fontsize=10)
+    ax.plot(half_line, eps_line, color='black', linewidth=1.4, linestyle=':')
+    ax.set_ylabel('Ecotone advantage $\\varepsilon$')
     cbar = fig.colorbar(im, ax=ax, pad=0.02)
     cbar.set_label('Mean monument stock (units)', fontsize=8)
     cbar.ax.tick_params(labelsize=8)
-    ax.legend(loc='lower left', fontsize=8, framealpha=0.85)
+    _threshold_legend(ax)
     _panel_letter(ax, '(B)')
 
     # --- Panel C: replicate spread (SD of dominance) ---
@@ -199,10 +218,11 @@ def make_figure(data):
     im = ax.pcolormesh(xe, ye, sd_dom, cmap='viridis', shading='flat',
                        rasterized=True)
     ax.plot(sigma_stars, eps_line, color='white', linewidth=2.0,
-            label='Analytical $\\sigma^*(\\varepsilon)$')
-    ax.set_xlabel('Regional environmental uncertainty $\\sigma$ (realized)',
-                  fontsize=10)
-    ax.set_ylabel('Ecotone advantage $\\varepsilon$', fontsize=10)
+            label='Analytical $\\sigma$*($\\varepsilon$)')
+    ax.plot(half_line, eps_line, color='white', linewidth=1.4, linestyle=':',
+            label='Same equations, half attendance')
+    ax.set_xlabel('Regional environmental uncertainty $\\sigma$ (realized)')
+    ax.set_ylabel('Ecotone advantage $\\varepsilon$')
     cbar = fig.colorbar(im, ax=ax, pad=0.02)
     cbar.set_label('SD of dominance ($n=5$)', fontsize=8)
     cbar.ax.tick_params(labelsize=8)

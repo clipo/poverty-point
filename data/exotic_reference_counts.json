@@ -1,11 +1,12 @@
 {
-  "_description": "Published exotic-material counts at Poverty Point and their source distances. Single source of record for every figure that compares model output with the archaeological inventory (ruling P2-14). Read by scripts/figure_generation/create_figure_12_calibration.py (Panel C) and create_figure_S09_exotic_distance_decay.py (Panel C).",
+  "_description": "Published exotic-material counts at Poverty Point and their source distances. Single source of record for the published inventory (ruling P2-14). Read by scripts/figure_generation/create_figure_12_calibration.py and create_figure_S09_exotic_distance_decay.py for the distance guard against the model's EXOTIC_SOURCES.",
+  "_status_2026_12_01": "Not a fit target. The comparison of these counts with model output was withdrawn on 2026-12-01: the counts are in mixed units and depend on unrecorded collection effort. They are reported as description in Supplemental section S14.",
   "_ruling": "P2-14, 2026-09-03. The audited set is Gibson and Griffing 1994 plus Webb 1982, as used by Figure 12 Panel C. The approximate counts previously hard-coded in the S09 script and attributed to Hill et al. 2016 and Webb 1968 (novaculite 1200, crystal quartz 800, galena 450, steatite 350, copper 78) are superseded and are not to be used.",
-  "_distance_note": "distance_km is the source distance used everywhere: the archaeological comparison, the analytic decay curve, and the model's own acquisition submodel (src/poverty_point/agents.py EXOTIC_SOURCES). The two now agree for all five materials. Steatite was briefly recorded here at 850 km, a midpoint with no source behind it; ruling P2-15 (2026-09-03) sets it to 900 km, the distance the calibrated model actually acquires at and the upper end of the 800-900 km range the manuscript gives.",
+  "_distance_note": "distance_km is the source distance used everywhere: the archaeological comparison, the analytic decay curve, and the model's own acquisition submodel (src/poverty_point/agents.py EXOTIC_SOURCES). The two now agree for all five materials. On 2026-12-15 novaculite (250 to 260 km), galena (800 to 650 km) and steatite (900 to 600 km) were set to the straight-line distances Gibson (1999:59) gives for the Ouachita Mountains, the Ozark Rim galena quarries, and the closest soapstone, in eastern Alabama. The earlier galena and steatite values had no page-level source. Crystal quartz (300 km) and copper (1,600 km) remain approximate. These are distances to the nearest named source, not to the demonstrated source of any artifact.",
   "materials": {
     "novaculite": {
       "count": 101,
-      "distance_km": 250,
+      "distance_km": 260,
       "source_region": "Ouachita Mountains, Arkansas",
       "citation": "Gibson and Griffing 1994:Table 2",
       "note": "101 chipped-stone items within a 3,046-item sample. The only published total novaculite count at Poverty Point; Webb 1982:Table 9 reports novaculite only as a percentage within microflint and projectile-point classes and gives no site total."
@@ -19,17 +20,19 @@
     },
     "galena": {
       "count": 740,
-      "distance_km": 800,
-      "source_region": "Missouri and Illinois",
+      "distance_km": 650,
+      "source_region": "Ozark Rim, Missouri",
       "citation": "Webb 1982",
       "note": "702 raw masses plus 38 finished objects."
     },
     "steatite": {
-      "count": 2221,
-      "distance_km": 900,
-      "source_region": "Appalachian region",
-      "citation": "Webb 1982",
-      "note": "Fragments, described by Webb as representing several hundred vessels, so the count is on a finer unit than the model's per-acquisition events and the steatite point is expected to plot above a strict count-based model curve."
+      "count": 4945,
+      "distance_km": 600,
+      "source_region": "Eastern Alabama (closest soapstone source)",
+      "citation": "Webb 1982:45",
+      "note": "Fragments: 2,221 from all sectors and levels of midden plus 2,724 in a cache west of Mound A, a total of 4,945 (Webb 1982:45; claims record, Claim 41). The cache was added to this comparison on 2026-11-17 at the author's direction; until then the count was the midden figure alone. Webb estimates that the cached fragments represent several hundred vessels, with more represented in the midden. The count is on a finer unit than the model's per-acquisition events, so the steatite point is expected to plot above a strict count-based model curve.",
+      "count_midden_only": 2221,
+      "count_cache": 2724
     },
     "copper": {
       "count": 155,
@@ -40,6 +43,6 @@
     }
   },
   "decay_lambda_km": 500.0,
-  "three_material_published_total": 3116,
-  "_three_material_note": "155 copper + 2,221 steatite + 740 galena, the three quantitatively documented materials. Used as the reference line in Figure 12 Panel B."
+  "three_material_published_total": 5840,
+  "_three_material_note": "155 copper + 4,945 steatite (2,221 midden + 2,724 cache) + 740 galena, the three quantitatively documented materials. Used as the reference line in Figure 12 Panel B. 3,116 before the cache was added on 2026-11-17."
 }

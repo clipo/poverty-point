@@ -1,0 +1,37 @@
+{
+  "generated_by": "scripts/analysis/macon_ridge_connectivity.py",
+  "n_draws": 400,
+  "eligible_points_per_draw": {
+    "min": 4128,
+    "median": 7671.0,
+    "max": 13782
+  },
+  "eligible_but_unreachable_points_max_per_draw": 0,
+  "named_sites_share_of_draws_meeting_reach_rule": {
+    "Poverty Point": 0.875,
+    "Lower Jackson": 0.88,
+    "Watson Brake": 1.0,
+    "Frenchman's Bend": 0.045,
+    "Caney": 0.05,
+    "Insley": 0.7725,
+    "Cowpen Slough": 0.395,
+    "J.W. Copes": 0.205,
+    "Jaketown": 0.275,
+    "Claiborne": 0.3675,
+    "Cedarland": 0.375
+  },
+  "attachment_check_rtol": 1e-09,
+  "amendment_8_check_relative_difference": {
+    "Poverty Point": {
+      "median": 0.0,
+      "max": 0.0,
+      "share_attach_higher": 0.0
+    },
+    "Lower Jackson": {
+      "median": 0.0,
+      "max": 0.0,
+      "share_attach_higher": 0.0
+    }
+  },
+  "seconds": 35.63101625442505
+}

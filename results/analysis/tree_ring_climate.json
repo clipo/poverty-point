@@ -1,0 +1,579 @@
+{
+  "note": "Modern tree growth and regional drought records. Not a record of the occupation and not a measure of food returns.",
+  "seed": 20261130,
+  "posterior_draws": 20000,
+  "climate_response_1895_2010": {
+    "n_years": 116,
+    "response": "residual index",
+    "predictor": "June-August mean Palmer Modified Drought Index, Louisiana Climate Division 2",
+    "pearson_r_residual_index": 0.434,
+    "pearson_r_standardized_index": 0.355,
+    "slope_index_per_pmdi_unit": {
+      "median": 0.0479,
+      "interval_95": [
+        0.0293,
+        0.066
+      ]
+    },
+    "probability_slope_positive": 1.0,
+    "intercept": {
+      "median": 1.003,
+      "interval_95": [
+        0.968,
+        1.038
+      ]
+    },
+    "residual_sd": {
+      "median": 0.191,
+      "interval_95": [
+        0.169,
+        0.217
+      ]
+    },
+    "bayesian_r2": {
+      "median": 0.187,
+      "interval_95": [
+        0.075,
+        0.309
+      ]
+    },
+    "growth_change_from_pmdi_0_to_minus_3": {
+      "median": -0.144,
+      "interval_95": [
+        -0.198,
+        -0.088
+      ]
+    },
+    "prior_sensitivity_slope_prior_sd_x10": {
+      "median": 0.048,
+      "interval_95": [
+        0.0298,
+        0.0661
+      ]
+    },
+    "posterior_predictive_check": {
+      "statistic": "number of years with residual index below 0.7",
+      "observed": 10,
+      "replicated": {
+        "median": 9.0,
+        "interval_95": [
+          3.0,
+          17.0
+        ]
+      }
+    },
+    "severe_drought_summers_pmdi_le_minus_3": {
+      "n": 7,
+      "years": [
+        1896,
+        1918,
+        1925,
+        1936,
+        1943,
+        1954,
+        1963
+      ],
+      "mean_residual_index": 0.684,
+      "n_with_index_below_0.8": 6
+    },
+    "ten_lowest_growth_years": [
+      {
+        "year": 1925,
+        "residual_index": 0.515,
+        "jja_pmdi": -5.01,
+        "jja_pmdi_previous_year": -1.63
+      },
+      {
+        "year": 1955,
+        "residual_index": 0.534,
+        "jja_pmdi": 1.0,
+        "jja_pmdi_previous_year": -3.07
+      },
+      {
+        "year": 1918,
+        "residual_index": 0.624,
+        "jja_pmdi": -3.67,
+        "jja_pmdi_previous_year": -1.64
+      },
+      {
+        "year": 1998,
+        "residual_index": 0.629,
+        "jja_pmdi": -2.38,
+        "jja_pmdi_previous_year": 2.21
+      },
+      {
+        "year": 1896,
+        "residual_index": 0.633,
+        "jja_pmdi": -3.11,
+        "jja_pmdi_previous_year": 1.79
+      },
+      {
+        "year": 1943,
+        "residual_index": 0.635,
+        "jja_pmdi": -3.55,
+        "jja_pmdi_previous_year": 0.75
+      },
+      {
+        "year": 1985,
+        "residual_index": 0.637,
+        "jja_pmdi": -1.74,
+        "jja_pmdi_previous_year": 2.04
+      },
+      {
+        "year": 2000,
+        "residual_index": 0.637,
+        "jja_pmdi": -0.25,
+        "jja_pmdi_previous_year": -0.34
+      },
+      {
+        "year": 1917,
+        "residual_index": 0.653,
+        "jja_pmdi": -1.64,
+        "jja_pmdi_previous_year": 0.23
+      },
+      {
+        "year": 1911,
+        "residual_index": 0.695,
+        "jja_pmdi": -1.48,
+        "jja_pmdi_previous_year": 0.65
+      }
+    ],
+    "model_with_previous_summer_not_prespecified": {
+      "residual_index": {
+        "n_years": 115,
+        "slope_current_summer": {
+          "median": 0.0513,
+          "interval_95": [
+            0.0331,
+            0.0698
+          ]
+        },
+        "slope_previous_summer": {
+          "median": -0.018,
+          "interval_95": [
+            -0.0359,
+            0.0001
+          ]
+        },
+        "probability_previous_summer_slope_positive": 0.0256,
+        "bayesian_r2": {
+          "median": 0.226,
+          "interval_95": [
+            0.108,
+            0.351
+          ]
+        }
+      },
+      "standardized_index": {
+        "n_years": 115,
+        "slope_current_summer": {
+          "median": 0.0481,
+          "interval_95": [
+            0.0259,
+            0.0704
+          ]
+        },
+        "slope_previous_summer": {
+          "median": -0.0043,
+          "interval_95": [
+            -0.0269,
+            0.0182
+          ]
+        },
+        "probability_previous_summer_slope_positive": 0.3498,
+        "bayesian_r2": {
+          "median": 0.144,
+          "interval_95": [
+            0.048,
+            0.263
+          ]
+        }
+      }
+    },
+    "years_named_as_droughts_in_the_report": {
+      "1918": {
+        "jja_pmdi": -3.67,
+        "jja_pmdi_previous_year": -1.64,
+        "lowest_monthly_pdsi_in_year": -4.69
+      },
+      "1925": {
+        "jja_pmdi": -5.01,
+        "jja_pmdi_previous_year": -1.63,
+        "lowest_monthly_pdsi_in_year": -5.35
+      },
+      "1955": {
+        "jja_pmdi": 1.0,
+        "jja_pmdi_previous_year": -3.07,
+        "lowest_monthly_pdsi_in_year": -4.29
+      },
+      "1956": {
+        "jja_pmdi": -1.66,
+        "jja_pmdi_previous_year": 1.0,
+        "lowest_monthly_pdsi_in_year": -2.51
+      },
+      "1988": {
+        "jja_pmdi": -1.76,
+        "jja_pmdi_previous_year": -1.39,
+        "lowest_monthly_pdsi_in_year": -1.95
+      },
+      "1998": {
+        "jja_pmdi": -2.38,
+        "jja_pmdi_previous_year": 2.21,
+        "lowest_monthly_pdsi_in_year": -2.79
+      },
+      "2000": {
+        "jja_pmdi": -0.25,
+        "jja_pmdi_previous_year": -0.34,
+        "lowest_monthly_pdsi_in_year": -3.68
+      }
+    },
+    "monthly_correlations_residual_index_descriptive": {
+      "precipitation": {
+        "Jan": 0.18,
+        "Feb": 0.12,
+        "Mar": 0.25,
+        "Apr": 0.21,
+        "May": 0.3,
+        "Jun": 0.16,
+        "Jul": 0.19,
+        "Aug": -0.04,
+        "Sep": -0.07,
+        "Oct": 0.01,
+        "Nov": -0.08,
+        "Dec": 0.0
+      },
+      "pdsi": {
+        "Jan": 0.29,
+        "Feb": 0.29,
+        "Mar": 0.37,
+        "Apr": 0.38,
+        "May": 0.43,
+        "Jun": 0.42,
+        "Jul": 0.43,
+        "Aug": 0.33,
+        "Sep": 0.23,
+        "Oct": 0.19,
+        "Nov": 0.12,
+        "Dec": 0.11
+      },
+      "temperature": {
+        "Jan": 0.02,
+        "Feb": -0.07,
+        "Mar": 0.09,
+        "Apr": -0.14,
+        "May": -0.1,
+        "Jun": -0.22,
+        "Jul": -0.25,
+        "Aug": -0.19,
+        "Sep": -0.07,
+        "Oct": 0.03,
+        "Nov": 0.08,
+        "Dec": 0.01
+      }
+    }
+  },
+  "instrumental_rainfall": {
+    "first_year": 1895,
+    "last_year": 2025,
+    "n_years": 131,
+    "april_september_mean_mm": 644.0,
+    "april_september_cv": 0.255,
+    "annual_mean_mm": 1369.0,
+    "annual_cv": 0.188,
+    "april_september_lag1_autocorrelation": 0.027,
+    "driest_april_september": {
+      "year": 1932,
+      "fraction_of_mean": 0.51
+    },
+    "seasons_below_75_percent_of_mean": {
+      "n": 25,
+      "rate_interval_95": [
+        0.1329,
+        0.2668
+      ],
+      "rate_interval_95_effective_n": [
+        0.1316,
+        0.269
+      ]
+    },
+    "seasons_below_60_percent_of_mean": {
+      "n": 7
+    }
+  },
+  "summer_drought_997_2015": {
+    "source": "Living Blended Drought Atlas, June-August PMDI, Louisiana Climate Division 2",
+    "caveats": [
+      "Reconstructed from tree rings through 1978 and instrumental after.",
+      "Palmer indices are standardized to local climate, so the share of years in a drought class is similar in most regions by construction. The record shows how drought frequency changed over time at this location. It does not show that this region is more variable than others.",
+      "The record begins in 997 CE, about 2,000 years after the Poverty Point occupation ended."
+    ],
+    "first_year": 997,
+    "last_year": 2015,
+    "reconstruction_vs_instrumental_r_1895_1978": 0.669,
+    "reconstructed_997_1854": {
+      "label": "997-1854",
+      "n_years": 858,
+      "mean": -0.67,
+      "sd": 2.04,
+      "lag1_autocorrelation": 0.351,
+      "effective_n": 412.0,
+      "pmdi_le_2": {
+        "n": 222,
+        "rate": 0.2587,
+        "rate_interval_95": [
+          0.2306,
+          0.2891
+        ],
+        "rate_interval_95_effective_n": [
+          0.2188,
+          0.3032
+        ],
+        "mean_recurrence_years": 3.9,
+        "recurrence_interval_95_effective_n": [
+          3.3,
+          4.6
+        ]
+      },
+      "pmdi_le_3": {
+        "n": 84,
+        "rate": 0.0979,
+        "rate_interval_95": [
+          0.0798,
+          0.1196
+        ],
+        "rate_interval_95_effective_n": [
+          0.0729,
+          0.1305
+        ],
+        "mean_recurrence_years": 10.2,
+        "recurrence_interval_95_effective_n": [
+          7.7,
+          13.7
+        ]
+      },
+      "pmdi_le_4": {
+        "n": 20,
+        "rate": 0.0233,
+        "rate_interval_95": [
+          0.0152,
+          0.0357
+        ],
+        "rate_interval_95_effective_n": [
+          0.0127,
+          0.0428
+        ],
+        "mean_recurrence_years": 42.9,
+        "recurrence_interval_95_effective_n": [
+          23.4,
+          78.7
+        ]
+      }
+    },
+    "chronology_window_1855_2010": {
+      "label": "1855-2010",
+      "n_years": 156,
+      "mean": -0.21,
+      "sd": 2.03,
+      "lag1_autocorrelation": 0.176,
+      "effective_n": 109.0,
+      "pmdi_le_2": {
+        "n": 35,
+        "rate": 0.2244,
+        "rate_interval_95": [
+          0.1661,
+          0.2962
+        ],
+        "rate_interval_95_effective_n": [
+          0.1564,
+          0.3115
+        ],
+        "mean_recurrence_years": 4.5,
+        "recurrence_interval_95_effective_n": [
+          3.2,
+          6.4
+        ]
+      },
+      "pmdi_le_3": {
+        "n": 13,
+        "rate": 0.0833,
+        "rate_interval_95": [
+          0.0496,
+          0.1374
+        ],
+        "rate_interval_95_effective_n": [
+          0.045,
+          0.1505
+        ],
+        "mean_recurrence_years": 12.0,
+        "recurrence_interval_95_effective_n": [
+          6.6,
+          22.2
+        ]
+      },
+      "pmdi_le_4": {
+        "n": 2,
+        "rate": 0.0128,
+        "rate_interval_95": [
+          0.004,
+          0.0453
+        ],
+        "rate_interval_95_effective_n": [
+          0.0034,
+          0.0555
+        ],
+        "mean_recurrence_years": 78.0,
+        "recurrence_interval_95_effective_n": [
+          18.0,
+          294.1
+        ]
+      }
+    },
+    "all_reconstructed_997_1978": {
+      "label": "997-1978",
+      "n_years": 982,
+      "mean": -0.62,
+      "sd": 2.05,
+      "lag1_autocorrelation": 0.334,
+      "effective_n": 491.0,
+      "pmdi_le_2": {
+        "n": 254,
+        "rate": 0.2587,
+        "rate_interval_95": [
+          0.2323,
+          0.287
+        ],
+        "rate_interval_95_effective_n": [
+          0.2219,
+          0.2992
+        ],
+        "mean_recurrence_years": 3.9,
+        "recurrence_interval_95_effective_n": [
+          3.3,
+          4.5
+        ]
+      },
+      "pmdi_le_3": {
+        "n": 97,
+        "rate": 0.0988,
+        "rate_interval_95": [
+          0.0817,
+          0.119
+        ],
+        "rate_interval_95_effective_n": [
+          0.0755,
+          0.1284
+        ],
+        "mean_recurrence_years": 10.1,
+        "recurrence_interval_95_effective_n": [
+          7.8,
+          13.2
+        ]
+      },
+      "pmdi_le_4": {
+        "n": 22,
+        "rate": 0.0224,
+        "rate_interval_95": [
+          0.0149,
+          0.0337
+        ],
+        "rate_interval_95_effective_n": [
+          0.0127,
+          0.0397
+        ],
+        "mean_recurrence_years": 44.6,
+        "recurrence_interval_95_effective_n": [
+          25.2,
+          78.7
+        ]
+      }
+    },
+    "by_century": [
+      {
+        "century_start": 1000,
+        "n_years": 100,
+        "n_pmdi_le_minus_3": 1,
+        "n_pmdi_le_minus_2": 14,
+        "sd": 2.05
+      },
+      {
+        "century_start": 1100,
+        "n_years": 100,
+        "n_pmdi_le_minus_3": 16,
+        "n_pmdi_le_minus_2": 36,
+        "sd": 1.76
+      },
+      {
+        "century_start": 1200,
+        "n_years": 100,
+        "n_pmdi_le_minus_3": 14,
+        "n_pmdi_le_minus_2": 34,
+        "sd": 2.16
+      },
+      {
+        "century_start": 1300,
+        "n_years": 100,
+        "n_pmdi_le_minus_3": 10,
+        "n_pmdi_le_minus_2": 24,
+        "sd": 1.89
+      },
+      {
+        "century_start": 1400,
+        "n_years": 100,
+        "n_pmdi_le_minus_3": 9,
+        "n_pmdi_le_minus_2": 27,
+        "sd": 2.21
+      },
+      {
+        "century_start": 1500,
+        "n_years": 100,
+        "n_pmdi_le_minus_3": 11,
+        "n_pmdi_le_minus_2": 28,
+        "sd": 2.15
+      },
+      {
+        "century_start": 1600,
+        "n_years": 100,
+        "n_pmdi_le_minus_3": 7,
+        "n_pmdi_le_minus_2": 22,
+        "sd": 1.92
+      },
+      {
+        "century_start": 1700,
+        "n_years": 100,
+        "n_pmdi_le_minus_3": 10,
+        "n_pmdi_le_minus_2": 23,
+        "sd": 1.96
+      },
+      {
+        "century_start": 1800,
+        "n_years": 100,
+        "n_pmdi_le_minus_3": 12,
+        "n_pmdi_le_minus_2": 25,
+        "sd": 1.95
+      },
+      {
+        "century_start": 1900,
+        "n_years": 100,
+        "n_pmdi_le_minus_3": 7,
+        "n_pmdi_le_minus_2": 21,
+        "sd": 2.05
+      }
+    ],
+    "severe_drought_years_per_century_min_max": [
+      1,
+      16
+    ],
+    "longest_run_of_consecutive_years_le_minus_2": 9
+  },
+  "comparison_with_scenario": {
+    "scenario_recurrence_interval_years": 10,
+    "scenario_magnitude": 0.45,
+    "severe_summer_drought_recurrence_years_997_1978": 10.1,
+    "interval_95": [
+      7.8,
+      13.2
+    ],
+    "pmdi_value_exceeded_in_one_year_in_ten": -2.97,
+    "statement": "The recurrence of severe summer drought is close to the scenario interval. The magnitude of a shortfall in food cannot be read from a drought index or from ring width, so the scenario magnitude remains an assumption."
+  }
+}

@@ -38,8 +38,12 @@ from pathlib import Path
 import json
 import sys
 
-# Add repo root for src import
+# Add repo root for src import, and this directory for the shared
+# Poverty Point construction-window range defined in event_density.py
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from event_density import PP_CONSTRUCTION_WINDOW  # noqa: E402
 
 from src.poverty_point.signaling_core import (  # noqa: E402
     SignalingParams,
@@ -223,7 +227,11 @@ def main() -> None:
           f"delta = {wb_delta:.3f}")
 
     # --- Trajectories ----------------------------------------------------
-    # PP: 75-year active interval (Kidder & Grooms 2024 Bayesian analysis)
+    # PP: the 75-year window is the published estimate of 3300-3225 cal BP
+    # (Spivey et al. 2015, cited in Kidder and Grooms 2024:113), not a model
+    # output. It is kept as the reference trajectory, and the window is varied
+    # over the range the dated boundaries allow (PP_CONSTRUCTION_WINDOW,
+    # 75 to 265 years) plus shorter windows, which the dates do not exclude.
     pp_traj = trajectory_R(I_g=pp_I_g, delta=pp_delta, T_years=75)
     print(f"\nPP 75-year trajectory:")
     print(f"  M_g at year 75   = {pp_traj['M_g_at_T']:.2f}")
@@ -231,6 +239,21 @@ def main() -> None:
     print(f"  Cumulative R     = {pp_traj['cumulative_R']:.2f}")
     print(f"  Maintenance share of total labor = "
           f"{pp_traj['maintenance_share']*100:.1f}%")
+
+    pp_windows = sorted({10, 25, 50, PP_CONSTRUCTION_WINDOW["low"],
+                         PP_CONSTRUCTION_WINDOW["mid"], 150, 200,
+                         PP_CONSTRUCTION_WINDOW["high"]})
+    pp_window_sensitivity = {}
+    print("\nPP maintenance share by construction window:")
+    for T in pp_windows:
+        tr = trajectory_R(I_g=pp_I_g, delta=pp_delta, T_years=T)
+        pp_window_sensitivity[str(T)] = {
+            "maintenance_share": tr["maintenance_share"],
+            "cumulative_R": tr["cumulative_R"],
+            "fraction_of_steady_state_at_T": tr["M_g_at_T"] / tr["M_g_steady_state"],
+        }
+        print(f"  T = {T:3d} yr: share {tr['maintenance_share']*100:5.1f}%, "
+              f"cumulative R {tr['cumulative_R']:6.2f}")
 
     # WB continuous interpretation: 700 years constant I_g
     wb_traj_cont = trajectory_R(I_g=wb_I_g, delta=wb_delta, T_years=700)
@@ -283,7 +306,7 @@ def main() -> None:
     pp_event_count_lower = 100
     wb_event_count_lower = 11
     wb_event_count_upper = 20
-    pp_durations = [75, 164, 397]
+    pp_durations = [PP_CONSTRUCTION_WINDOW["low"], PP_CONSTRUCTION_WINDOW["high"], 164, 397]
     wb_durations = [500, 700]
     pp_density = pp_event_count_lower / 75.0
     wb_density_low = wb_event_count_lower / 700.0
@@ -310,17 +333,22 @@ def main() -> None:
             "depreciation. Derived from the geometric recurrence "
             "M_g(t+1) = (1-delta)*M_g(t) + I_g. R rises monotonically "
             "with M_g and diverges at the steady state M_g* = I_g/delta. "
-            "PP operated at near-saturation for most of its 75-year "
-            "active interval; WB operated far from saturation throughout "
+            "PP operated at near-saturation for most of its construction "
+            "window (75 to 265 years; see PP_construction_window); WB operated far from saturation throughout "
             "its 700-year episodic interval. The framework therefore "
             "predicts PP should show maintenance/renewal-dominated labor "
             "and high event density per unit time, while WB should show "
             "initial-construction-dominated labor and low event density."
         ),
+        "PP_construction_window": PP_CONSTRUCTION_WINDOW,
+        "PP_window_sensitivity": pp_window_sensitivity,
         "PP_scenario": {
             "sigma": 0.64,
             "n_bands": 25,
             "active_interval_years": 75,
+            "active_interval_note": ("Reference trajectory at the published 75-year "
+                                     "estimate; see PP_window_sensitivity for 10 to "
+                                     "265 years."),
             "M_g_steady_state": pp_M_eq,
             "I_g_per_year": pp_I_g,
             "delta": pp_delta,
@@ -386,8 +414,10 @@ def main() -> None:
                 "investment amount per year, not a count or size "
                 "distribution of construction events, so the magnitude of "
                 "the count contrast is not derived from it and the test "
-                "is directional. Observed ratio: 33-85x on the like-for-"
-                "like 75-year window, 6-85x across every pairing of "
+                "is directional. Observed ratio: 9-85x comparing "
+                "construction windows at both sites (Poverty Point 75 to "
+                "265 years, Watson Brake 500 to 700 years; computed in "
+                "event_density.py), 6-85x across every pairing of "
                 "denominators; the lower bound is below an order of "
                 "magnitude before any recoding uncertainty."
             ),

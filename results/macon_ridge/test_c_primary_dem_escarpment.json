@@ -1,0 +1,373 @@
+{
+  "generated_by": "scripts/analysis/macon_ridge_alignment.py",
+  "tag": "primary_dem_escarpment",
+  "design": "docs/superpowers/specs/2026-11-19-macon-ridge-locality-design.md section 6, amendments 9-15",
+  "inputs": {
+    "escarpment": "dem",
+    "dem_level_m": 27.75,
+    "escarpment_length_m": 9291.22212941323,
+    "crs": "EPSG:26915"
+  },
+  "smooth_m": 250.0,
+  "excluded": [
+    "D"
+  ],
+  "mounds": [
+    "Motley",
+    "B",
+    "C",
+    "A",
+    "E",
+    "Lower Jackson"
+  ],
+  "s_range_m": [
+    933.2335835080278,
+    8835.588414950698
+  ],
+  "n_sim": 100000,
+  "n_heldout": 2000,
+  "seed": 20261120,
+  "model_D_angle_prior": {
+    "center_azimuth_deg": 13.085452322482837,
+    "half_width_deg": 30.0,
+    "bearing_window": [
+      647750.0,
+      3608220.0,
+      650750.0,
+      3616500.0
+    ]
+  },
+  "operating_characteristics": {
+    "validation": {
+      "10": {
+        "share_BF_gt_1_heldout_D": 1.0,
+        "share_BF_lt_1_heldout_E": 0.8355
+      },
+      "25": {
+        "share_BF_gt_1_heldout_D": 0.9805,
+        "share_BF_lt_1_heldout_E": 0.8355
+      },
+      "50": {
+        "share_BF_gt_1_heldout_D": 0.89,
+        "share_BF_lt_1_heldout_E": 0.831
+      }
+    },
+    "validation_passed": true,
+    "decision_rates_heldout_E": {
+      "supported": {
+        "rate": 0.0,
+        "count": 0,
+        "n": 2000,
+        "interval_95": [
+          0.0,
+          0.001996007984031936
+        ]
+      },
+      "not supported": {
+        "rate": 0.7285,
+        "count": 1457,
+        "n": 2000,
+        "interval_95": [
+          0.7081694576108756,
+          0.7479183667404219
+        ]
+      },
+      "inconclusive": {
+        "rate": 0.258,
+        "count": 516,
+        "n": 2000,
+        "interval_95": [
+          0.238929489337594,
+          0.27803657852667746
+        ]
+      },
+      "undetermined (Monte Carlo)": {
+        "rate": 0.0135,
+        "count": 27,
+        "n": 2000,
+        "interval_95": [
+          0.00922460301033149,
+          0.01971751275813158
+        ]
+      }
+    },
+    "decision_rates_heldout_D": {
+      "10": {
+        "supported": {
+          "rate": 0.0,
+          "count": 0,
+          "n": 2000,
+          "interval_95": [
+            0.0,
+            0.001996007984031936
+          ]
+        },
+        "not supported": {
+          "rate": 0.0,
+          "count": 0,
+          "n": 2000,
+          "interval_95": [
+            0.0,
+            0.001996007984031936
+          ]
+        },
+        "inconclusive": {
+          "rate": 1.0,
+          "count": 2000,
+          "n": 2000,
+          "interval_95": [
+            0.9980039920159679,
+            0.9999999999999998
+          ]
+        },
+        "undetermined (Monte Carlo)": {
+          "rate": 0.0,
+          "count": 0,
+          "n": 2000,
+          "interval_95": [
+            0.0,
+            0.001996007984031936
+          ]
+        }
+      },
+      "25": {
+        "supported": {
+          "rate": 0.0,
+          "count": 0,
+          "n": 2000,
+          "interval_95": [
+            0.0,
+            0.001996007984031936
+          ]
+        },
+        "not supported": {
+          "rate": 0.0025,
+          "count": 5,
+          "n": 2000,
+          "interval_95": [
+            0.0010509612169177333,
+            0.005935066727194043
+          ]
+        },
+        "inconclusive": {
+          "rate": 0.9945,
+          "count": 1989,
+          "n": 2000,
+          "interval_95": [
+            0.9900645128163756,
+            0.9969614352874169
+          ]
+        },
+        "undetermined (Monte Carlo)": {
+          "rate": 0.003,
+          "count": 6,
+          "n": 2000,
+          "interval_95": [
+            0.001354942673456151,
+            0.006629089262671593
+          ]
+        }
+      },
+      "50": {
+        "supported": {
+          "rate": 0.0,
+          "count": 0,
+          "n": 2000,
+          "interval_95": [
+            0.0,
+            0.001996007984031936
+          ]
+        },
+        "not supported": {
+          "rate": 0.0365,
+          "count": 73,
+          "n": 2000,
+          "interval_95": [
+            0.02899597348053096,
+            0.04585432592066664
+          ]
+        },
+        "inconclusive": {
+          "rate": 0.953,
+          "count": 1906,
+          "n": 2000,
+          "interval_95": [
+            0.9425973476609583,
+            0.9615942691055087
+          ]
+        },
+        "undetermined (Monte Carlo)": {
+          "rate": 0.0105,
+          "count": 21,
+          "n": 2000,
+          "interval_95": [
+            0.0068195097935846065,
+            0.016134582022782656
+          ]
+        }
+      }
+    },
+    "attainable_over_all_windows": {
+      "scan_step_m": 0.1,
+      "scan_max_dstar_m": 401.70000000000005,
+      "by_sigma_tau": {
+        "10": {
+          "max_BF_point_estimate": 5.52958743501825,
+          "at_dstar_m": 0.0,
+          "max_interval_lower_bound": 5.4556480284127575,
+          "max_lower_bound_at_dstar_m": 0.0,
+          "share_of_scanned_dstar_supported": 0.0,
+          "BF_at_dstar_0": 5.52958743501825,
+          "interval_at_dstar_0": [
+            5.4556480284127575,
+            5.604528928968949
+          ]
+        },
+        "25": {
+          "max_BF_point_estimate": 5.459185930759872,
+          "at_dstar_m": 0.0,
+          "max_interval_lower_bound": 5.386084768593373,
+          "max_lower_bound_at_dstar_m": 0.0,
+          "share_of_scanned_dstar_supported": 0.0,
+          "BF_at_dstar_0": 5.459185930759872,
+          "interval_at_dstar_0": [
+            5.386084768593373,
+            5.533279238453164
+          ]
+        },
+        "50": {
+          "max_BF_point_estimate": 5.061663532795045,
+          "at_dstar_m": 0.0,
+          "max_interval_lower_bound": 4.993298538627982,
+          "max_lower_bound_at_dstar_m": 0.0,
+          "share_of_scanned_dstar_supported": 0.0,
+          "BF_at_dstar_0": 5.061663532795045,
+          "interval_at_dstar_0": [
+            4.993298538627982,
+            5.130964535973247
+          ]
+        }
+      },
+      "supported_attainable_all_scales": false,
+      "dstar_supported_all_scales_m": null
+    },
+    "supported_attainable": false,
+    "rejection_rate_E": 0.13491875000000003,
+    "rejection_rate_D": {
+      "10": 0.7741479166666667,
+      "25": 0.7724708333333334,
+      "50": 0.7696229166666667
+    },
+    "P_E_dstar_eq_0": 0.1346,
+    "dstar_quantiles_E": [
+      0.0,
+      24.647851587535115,
+      71.84859153949583,
+      115.4353226772364,
+      191.33175292148348
+    ],
+    "dstar_quantiles_D": {
+      "10": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "25": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "50": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        21.532852764298134
+      ]
+    }
+  },
+  "observed": {
+    "dstar_m": 0.0,
+    "dstar_set": [
+      "Lower Jackson",
+      "B",
+      "A",
+      "E"
+    ],
+    "dstar_line_angle_deg_math": 89.5,
+    "dstar_line_azimuth_deg": 0.5,
+    "named_set_d_m": 0.0,
+    "k": 4,
+    "k_line_angle_deg_math": 89.5,
+    "k_set": [
+      "B",
+      "A",
+      "E",
+      "Lower Jackson"
+    ],
+    "window_m": [
+      0.0,
+      10.0
+    ],
+    "h_m": {
+      "Motley": 299.4462722360304,
+      "B": 694.9419371819217,
+      "C": 12.99456490843653,
+      "A": 713.3082697321521,
+      "E": 671.8206225326887,
+      "Lower Jackson": -3.3604872403205723
+    },
+    "s0_m": {
+      "Motley": 1933.2335835080278,
+      "B": 4240.561151046926,
+      "C": 4447.699656759466,
+      "A": 4522.504849410722,
+      "E": 5488.515518998032,
+      "Lower Jackson": 7835.588414950698
+    }
+  },
+  "model_E_tail_P_dstar_le_observed": 0.1346,
+  "results_by_sigma_tau": {
+    "10": {
+      "BF": 5.52958743501825,
+      "log_BF": 1.7101132078720018,
+      "mcse_log_BF": 0.006730900166587665,
+      "interval_95": [
+        5.4556480284127575,
+        5.604528928968949
+      ],
+      "P_A_given_D": 0.99986,
+      "P_A_given_E": 0.18082,
+      "class": "inconclusive"
+    },
+    "25": {
+      "BF": 5.459185930759872,
+      "log_BF": 1.697299681710335,
+      "mcse_log_BF": 0.006740474376551273,
+      "interval_95": [
+        5.386084768593373,
+        5.533279238453164
+      ],
+      "P_A_given_D": 0.98713,
+      "P_A_given_E": 0.18082,
+      "class": "inconclusive"
+    },
+    "50": {
+      "BF": 5.061663532795045,
+      "log_BF": 1.6216951906911252,
+      "mcse_log_BF": 0.006799234763243061,
+      "interval_95": [
+        4.993298538627982,
+        5.130964535973247
+      ],
+      "P_A_given_D": 0.91525,
+      "P_A_given_E": 0.18082,
+      "class": "inconclusive"
+    }
+  },
+  "decision": "inconclusive"
+}

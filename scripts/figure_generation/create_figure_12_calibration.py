@@ -13,33 +13,23 @@ under the current figure number.
 
 Runs the integrated simulation across multiple replicates for each
 of the four parametric scenarios spanning the threshold (low,
-calibrated PP, critical-threshold, high) and produces a three-panel
-figure:
+calibrated PP, critical-threshold, high) and draws one panel: monument
+volume by scenario (after applying the calibration factor) beside the
+archaeological estimate, with replicate-spread error bars on the model
+bars.
 
-- Panel A: Monument volume comparison between model scenarios (after
-  applying the calibration factor) and archaeological estimates,
-  with replicate-spread error bars on the model bars.
-- Panel B: Total exotic-goods counts across all five tracked materials
-  (copper, steatite, galena, novaculite, crystal quartz). Model output
-  is the mean across replicates with ±1 sd error bars; archaeological
-  is the fixed 3-material sum (copper + steatite + galena; see the
-  ARCHAEOLOGICAL_EXOTICS comment).
-- Panel C: Distance-decay prediction tested against five published
-  per-material counts (Gibson and Griffing 1994; Webb 1982), reporting
-  Spearman's rho (log-space R² is also computed and printed but is not
-  the headline statistic here; see the NOTE below).
-
-NOTE on Panel C novaculite count: Webb (1982) does not report a total
-novaculite count at PP, and Gibson and Griffing (1994:Table 2) report
-only 101 novaculite chipped-stone items at PP within a 3,046-item
-sample. An earlier version of this figure used a 4,500 placeholder that
-overstated novaculite abundance and inflated the log-space R²; that
-placeholder has been replaced with the 101 count, crystal quartz (395,
-Webb 1982:Table 17) has been added as a fifth material, and galena is
-now the corrected 740 (702 raw masses + 38 finished objects, Webb 1982)
-rather than the raw-only 702. The structural distance-decay claim is
-robust to these corrections; see the §6.1 prose, which discusses the
-novaculite issue explicitly.
+Until 2026-12-01 the figure had two more panels. Panel B compared the
+simulated exotic total with a published three-material sum, and panel C
+compared five published per-material counts with the rule's distance
+weight (Spearman rho -0.40). Both comparisons were withdrawn: the
+published counts are in mixed units and depend on unrecorded collection
+effort, so neither a match nor a mismatch bears on the acquisition rule
+(design: docs/superpowers/specs/2026-11-30-exotic-goods-generalization-design.md;
+the arithmetic is kept in Supplemental section S14). The script still
+records the simulated exotic totals in the replicate manifest, because
+they are internal model output that other steps read, and it still runs
+the distance guard between data/exotic_reference_counts.json and the
+model's EXOTIC_SOURCES.
 
 Addresses the Methods reviewer W9 concern: figures previously lacked
 uncertainty visualizations on point-estimate comparisons.
@@ -68,7 +58,6 @@ from dataclasses import dataclass
 
 import matplotlib.pyplot as plt
 import numpy as np
-from scipy.stats import spearmanr
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
@@ -124,18 +113,33 @@ OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 RESULTS_DIR = ROOT / "results" / "calibration_replicates"
 RESULTS_DIR.mkdir(parents=True, exist_ok=True)
 
-plt.rcParams["font.family"] = "sans-serif"
-plt.rcParams["font.sans-serif"] = ["Arial", "Helvetica", "DejaVu Sans"]
-plt.rcParams["font.size"] = 10
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from fig_style import apply_style, panel_label, OI  # noqa: E402
+
+apply_style(9)
+
+# Bar colors for the figure (Okabe-Ito). These are kept apart from
+# ScenarioSpec.color because repr(SCENARIOS) enters the replicate-cache
+# hash, so editing the dataclass values would invalidate the cache. The
+# calibrated Poverty Point scenario takes the saturated orange, and the
+# archaeological reference is a neutral dark gray.
+BAR_COLORS = {
+    "low": OI["sky"],
+    "poverty_point": OI["orange"],
+    "critical": OI["green"],
+    "high": OI["blue"],
+}
+ARCH_COLOR = "#444444"
 
 # Archaeological reference values
 ARCHAEOLOGICAL_VOLUME_M3 = 750_000
-# 3-material sum used as the fixed archaeological reference in Panel B:
-# 155 copper + 2,221 steatite (both Webb 1982) + 740 galena (702 raw
-# masses + 38 finished objects, Webb 1982). Matches ARCH_COUNTS below,
-# which additionally corrects novaculite and adds crystal quartz for the
-# 5-material Panel C distance-decay test (see the module docstring NOTE).
-ARCHAEOLOGICAL_EXOTICS = 155 + 2_221 + 740  # = 3116
+# 3-material published sum, recorded in the replicate manifest (not drawn):
+# 155 copper + 4,945 steatite fragments (2,221 midden + 2,724 cache, Webb
+# 1982:45) + 740 galena (702 raw masses + 38 finished objects, Webb 1982).
+# The steatite cache was added on 2026-11-17; the sum was 3,116 before.
+# The per-material values live in data/exotic_reference_counts.json, and
+# main() asserts that this constant equals the total recorded there.
+ARCHAEOLOGICAL_EXOTICS = 155 + 4_945 + 740  # = 5840
 
 DURATION = 200  # years per replicate (>burn_in=100, adequate analysis window)
 N_REPLICATES = 8  # per scenario; total 32 simulation runs (~90-120 min)
@@ -162,9 +166,9 @@ SCENARIOS = [
                  mean_interval=20.0, magnitude_mean=0.30, magnitude_std=0.05),
     ScenarioSpec("poverty_point", "Calibrated PP\n($\\sigma$≈0.64)", "#1b7837",
                  mean_interval=10.0, magnitude_mean=0.45, magnitude_std=0.10),
-    ScenarioSpec("critical", "Critical\n($\\sigma$≈0.87)", "#e66101",
+    ScenarioSpec("critical", "High\n($\\sigma$≈0.87)", "#e66101",
                  mean_interval=8.0, magnitude_mean=0.55, magnitude_std=0.12),
-    ScenarioSpec("high", "High\n($\\sigma$≈1.00)", "#d95f02",
+    ScenarioSpec("high", "Maximum\n($\\sigma$≈1.00)", "#d95f02",
                  mean_interval=6.0, magnitude_mean=0.60, magnitude_std=0.15),
 ]
 
@@ -199,6 +203,24 @@ def run_replicate(scenario: ScenarioSpec, seed: int, duration: int = DURATION):
     }
 
 
+def _model_fingerprint() -> str:
+    """SHA-256 over the model source files and the scenario definitions.
+
+    Two runs with the same fingerprint used the same model code and the
+    same scenarios. A change to either changes the fingerprint, and a cache
+    written under the old one is refused.
+    """
+    import hashlib
+    h = hashlib.sha256()
+    src = Path(__file__).resolve().parents[2] / "src" / "poverty_point"
+    for f in sorted(src.glob("*.py")):
+        h.update(f.name.encode())
+        h.update(f.read_bytes())
+    h.update(repr(SCENARIOS).encode())
+    h.update(repr((EPS,)).encode())
+    return h.hexdigest()
+
+
 def run_scenarios(n_replicates: int = N_REPLICATES, duration: int = DURATION):
     rows = {}
     for scen in SCENARIOS:
@@ -222,23 +244,15 @@ def run_scenarios(n_replicates: int = N_REPLICATES, duration: int = DURATION):
     return rows
 
 
-def _panel_letter(ax, letter):
-    ax.text(0.012, 0.97, letter, transform=ax.transAxes, fontsize=10,
-            fontweight="bold", va="top", ha="left",
-            bbox=dict(boxstyle="square,pad=0.18", facecolor="white",
-                      edgecolor="none", alpha=0.75))
-
-
 def make_figure(rows, scaling_factor):
     # constrained_layout, not bbox_inches='tight' at savefig time, so the
     # saved canvas is exactly the declared 7 in (2100 px at 300 dpi).
-    fig, axes = plt.subplots(3, 1, figsize=(7.0, 8.6), constrained_layout=True)
+    fig, ax1 = plt.subplots(1, 1, figsize=(7.0, 3.2), constrained_layout=True)
 
     # Panel A: monument volume
-    ax1 = axes[0]
     scen_names = [s.name for s in SCENARIOS]
     labels = [s.label for s in SCENARIOS]
-    colors = [s.color for s in SCENARIOS]
+    colors = [BAR_COLORS[s.name] for s in SCENARIOS]
 
     monument_means_units = np.array([
         np.mean([r["monument_units"] for r in rows[s]]) for s in scen_names
@@ -253,127 +267,23 @@ def make_figure(rows, scaling_factor):
     all_labels = labels + ["Archaeological\n(750k m³)"]
     all_means = list(monument_means_m3) + [ARCHAEOLOGICAL_VOLUME_M3]
     all_sds = list(monument_sds_m3) + [0]
-    all_colors = colors + ["#222222"]
+    all_colors = colors + [ARCH_COLOR]
 
     # Plotted in thousands of m3: a scientific-notation offset label would sit
     # in the same corner as the panel letter.
     ax1.bar(x, np.array(all_means) / 1000.0, yerr=np.array(all_sds) / 1000.0,
-            color=all_colors, edgecolor="black", linewidth=1.0, capsize=5)
+            color=all_colors, edgecolor="black", linewidth=0.6, capsize=4,
+            error_kw=dict(elinewidth=0.9, capthick=0.9))
     ax1.set_xticks(x)
     ax1.set_xticklabels(all_labels, fontsize=8)
     ax1.set_ylabel("Monument volume\n(thousand m³)", fontsize=9)
-    _panel_letter(ax1, "(A)")
 
-    # Panel B: exotic counts
-    ax2 = axes[1]
-    exotic_means = np.array([
-        np.mean([r["exotics_total"] for r in rows[s]]) for s in scen_names
-    ])
-    exotic_sds = np.array([
-        np.std([r["exotics_total"] for r in rows[s]], ddof=1) for s in scen_names
-    ])
-    all_exotic_means = list(exotic_means) + [ARCHAEOLOGICAL_EXOTICS]
-    all_exotic_sds = list(exotic_sds) + [0]
-    ax2.bar(x, all_exotic_means, yerr=all_exotic_sds, color=all_colors,
-            edgecolor="black", linewidth=1.0, capsize=5)
-    ax2.set_xticks(x)
-    # The last bar in this panel is the published item count, not the volume
-    # target that labels the same position in panel A.
-    ax2.set_xticklabels(
-        labels + [f"Archaeological\n({ARCHAEOLOGICAL_EXOTICS:,} items)"],
-        fontsize=8)
-    ax2.set_ylabel("Exotic items (count)", fontsize=9)
-    ax2.axhline(ARCHAEOLOGICAL_EXOTICS, color="#222222", linestyle=":",
-                linewidth=1.0, alpha=0.6,
-                label=f"Archaeological = {ARCHAEOLOGICAL_EXOTICS:,}")
-    _panel_letter(ax2, "(B)")
-    ax2.legend(loc="upper left", bbox_to_anchor=(0.0, 0.92), fontsize=8,
-               framealpha=0.9)
-
-    # Panel C: distance decay against five published per-material counts.
-    # Sources (see the module docstring NOTE for the novaculite correction):
-    #   - Novaculite: 101 chipped-stone items at PP (Gibson and Griffing
-    #     1994:Table 2, within a 3,046-item sample). This is the only
-    #     published total novaculite count at PP; Webb (1982) reports
-    #     novaculite only as a percentage within microflint and
-    #     projectile-point classes and gives no site total.
-    #   - Crystal quartz: 395 raw crystals at PP (Webb 1982:Table 17).
-    #   - Galena: 740 = 702 raw masses + 38 finished objects (Webb 1982).
-    #   - Steatite: 2,221 fragments (Webb 1982). Webb describes these as
-    #     "fragments representing several hundred vessels," so the count
-    #     is on a finer unit than the model's per-acquisition events; the
-    #     steatite point is therefore expected to plot above a strict
-    #     count-based model curve.
-    #   - Copper: 155 objects (Webb 1982).
-    ax3 = axes[2]
-    # Counts and distances come from data/exotic_reference_counts.json, the
-    # single source of record shared with Figure S09 (ruling P2-14). They were
-    # inline constants here until 2026-09-03.
+    # The published inventory is no longer drawn (see the module docstring).
+    # Loading it keeps the distance guard and the consistency check on the
+    # three-material total that the replicate manifest records.
     _ref = load_exotic_reference()
-    ARCH_COUNTS = {
-        f"{name.replace('_', ' ').capitalize()}\n(~{int(m['distance_km'])} km)":
-            (float(m['distance_km']), float(m['count']))
-        for name, m in _ref['materials'].items()
-    }
-
-    # Plot model vs archaeological distance decay
-    d_arr = np.array([ARCH_COUNTS[k][0] for k in ARCH_COUNTS])
-    arch_arr = np.array([ARCH_COUNTS[k][1] for k in ARCH_COUNTS], dtype=float)
-    # Predicted relative frequencies under exp(-d/L), L=500 km
-    pred_rel = np.exp(-d_arr / 500.0)
-    pred_norm = pred_rel / pred_rel.max() * arch_arr.max()
-    ax3.scatter(d_arr, arch_arr, color="#222222", s=45, marker="D", zorder=3)
-    ax3.plot(d_arr, pred_norm, color="#d4760a", linewidth=1.8,
-             marker="o", markersize=4, zorder=2)
-
-    # R² in log space (computed and printed, but not the headline
-    # statistic in the panel title -- see the module docstring NOTE).
-    log_arch = np.log(arch_arr)
-    log_pred = np.log(pred_norm)
-    ss_res = np.sum((log_arch - log_pred) ** 2)
-    ss_tot = np.sum((log_arch - log_arch.mean()) ** 2)
-    r2_log = 1 - ss_res / ss_tot if ss_tot > 0 else 0.0
-    rho, _ = spearmanr(arch_arr, pred_norm)
-
-    ax3.set_yscale("log")
-    ax3.set_xlabel("Source distance (km)", fontsize=9)
-    ax3.set_ylabel("Item count at Poverty Point\n(log scale)", fontsize=9)
-    ax3.set_xlim(150, 1800)
-    # Headroom above the steatite point so its label is not clipped by the
-    # top spine.
-    ax3.set_ylim(top=arch_arr.max() * 2.2)
-    _panel_letter(ax3, "(C)")
-
-    # The series are identified in place rather than through a legend, which
-    # in a single-column panel overlaps the steatite point.
-    ax3.annotate("model $\\exp(-d/500)$,\nnormalized", xy=(1600, pred_norm[-1]),
-                 xytext=(-14, 26), textcoords="offset points", fontsize=7.5,
-                 color="#a85c07", ha="right")
-    for (label, (d, n)) in ARCH_COUNTS.items():
-        material = label.split("\n")[0]
-        # Steatite sits directly above the curve's own marker; place its label
-        # to the left so the two do not collide.
-        offset = (-8, 6) if material == "Steatite" else (8, 6)
-        ha = "right" if material == "Steatite" else "left"
-        ax3.annotate(material, xy=(d, n), xytext=offset,
-                     textcoords="offset points", fontsize=7.5, color="#333333",
-                     ha=ha)
-    # Published counts are the diamonds; the two statistics are fixed
-    # properties of those counts against the analytic curve and do not depend
-    # on the replicate draws.
-    ax3.annotate(
-        f"published counts (diamonds)\nSpearman $\\rho = {rho:+.2f}$, "
-        f"log-space $R^2 = {r2_log:+.2f}$",
-        xy=(0.985, 0.94), xycoords="axes fraction", fontsize=7.5,
-        color="#333333", ha="right", va="top",
-    )
-
-    print("\nPanel C summary (5 published counts):")
-    for (label, (d, n)), p in zip(ARCH_COUNTS.items(), pred_norm):
-        print(f"  {label.replace(chr(10), ' '):28s}  obs={n:>5.0f}  "
-              f"pred_norm={p:>7.0f}  obs/pred={n/p:>5.2f}")
-    print(f"  Log-space R^2 = {r2_log:+.3f}")
-    print(f"  Spearman rho  = {rho:+.3f}")
+    assert _ref['three_material_published_total'] == ARCHAEOLOGICAL_EXOTICS, (
+        'ARCHAEOLOGICAL_EXOTICS disagrees with data/exotic_reference_counts.json')
 
     return fig
 
@@ -400,6 +310,8 @@ def main():
                           "existing results/calibration_replicates/calibration_replicates.json "
                           "(written by a prior default run). Used by `make figures` so it never "
                           "re-runs the 32 simulations.")
+    ap.add_argument("--rerun", action="store_true",
+                     help="Ignore any replicate cache and run the simulations again.")
     args = ap.parse_args()
 
     if args.from_cache and args.smoke:
@@ -430,22 +342,49 @@ def main():
         print(f"[smoke] Running {len(SCENARIOS)} scenarios x {n_replicates} replicate "
               f"x {duration} years each (cache bypassed)...")
         rows = run_scenarios(n_replicates=n_replicates, duration=duration)
+        run_provenance = {
+            "git_head": _git_head(),
+            "C_exotic_applied": float(AggregationParams().C_exotic),
+            "model_fingerprint": _model_fingerprint(),
+        }
     else:
         # EPS is in the filename so a cache written at a different ecotone
         # advantage (including the pre-P2-10 environment-derived one) is
         # never silently reused.
         cache_path = (RESULTS_DIR /
                       f"replicates_n{n_replicates}_d{duration}_eps{EPS:.2f}.json")
-        if cache_path.exists():
-            print(f"Loading cached replicates from {cache_path}")
+        # The cache carries the provenance of the run that wrote it, and is
+        # reused only when the model source and scenario definitions are the
+        # ones in force now. Until 2026-11-17 the cache held bare rows, was
+        # reused whenever the file existed, and the manifest stamped the
+        # current git head and exotic cost on rows that an earlier tree had
+        # produced (Codex audit 2026-11-16, finding F15).
+        fingerprint = _model_fingerprint()
+        cached = None
+        if cache_path.exists() and not args.rerun:
             with open(cache_path) as f:
-                rows = json.load(f)
+                cached = json.load(f)
+            prov = cached.get("provenance") if isinstance(cached, dict) else None
+            if not prov or prov.get("model_fingerprint") != fingerprint:
+                raise SystemExit(
+                    f"{cache_path} was written by different model source or scenario "
+                    "definitions (or carries no provenance). Refusing to reuse it. "
+                    "Rerun with --rerun to regenerate the replicates.")
+        if cached is not None:
+            print(f"Loading cached replicates from {cache_path}")
+            rows = cached["rows"]
+            run_provenance = cached["provenance"]
         else:
             print(f"Running {len(SCENARIOS)} scenarios x {n_replicates} replicates "
                   f"x {duration} years each...")
             rows = run_scenarios(n_replicates=n_replicates, duration=duration)
+            run_provenance = {
+                "git_head": _git_head(),
+                "C_exotic_applied": float(AggregationParams().C_exotic),
+                "model_fingerprint": fingerprint,
+            }
             with open(cache_path, "w") as f:
-                json.dump(rows, f, indent=2)
+                json.dump({"provenance": run_provenance, "rows": rows}, f, indent=2)
             print(f"Saved replicates to {cache_path}")
 
     # Compute calibration factor from PP scenario mean monument units
@@ -461,11 +400,11 @@ def main():
 
     manifest = {
         "core": CORE_TAG,
-        "git_head": _git_head(),
-        # The exotic cost this run used. git_head names a tree, not a
-        # parameter set, and a run launched from a dirty working tree
-        # parts company with it silently (final-branch-review BL-8).
-        "C_exotic_applied": float(AggregationParams().C_exotic),
+        # Provenance of the run that produced the rows, not of this
+        # invocation: the two differ when the rows come from the cache.
+        "git_head": run_provenance["git_head"],
+        "C_exotic_applied": run_provenance["C_exotic_applied"],
+        "model_fingerprint": run_provenance["model_fingerprint"],
         "signal_conditional_partners": True,
         "n_replicates": n_replicates,
         "duration": duration,

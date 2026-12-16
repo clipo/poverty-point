@@ -44,6 +44,38 @@
 - Material-form correlation: "drilled or perforated plummets from Mississippi and Louisiana sites are almost exclusively fashioned from magnetite, while the grooved plummets are almost exclusively made from hematite" (p. 26)
 - Plummets found as burial offerings as well as in domestic contexts, suggesting dual utilitarian and symbolic functions (p. 26)
 
+### From Hays, Weinstein, and Stoltman 2016
+- Standard PPO forms require skill: "replicating them with the skill of the Poverty Point people is not straightforward," and Hunter (1975:65) found cylindrical-grooved objects particularly difficult to replicate (p. 217). The authors state that "PPOs are not an expedient technology" (p. 230).
+- Some surface treatments are regionally restricted: "Fabric-marked and cane-punctated PPOs are found only in west Tennessee and Poverty Point, and mulberry PPOs are only found along the Louisiana/Mississippi Gulf Coast and at Poverty Point." The authors conclude: "The meaning of these different types of PPOs almost certainly extends beyond their usefulness in heating food." (p. 230). Assessment: Poverty Point is the one site where both restricted treatments occur together.
+- Token proposal, offered without a test: "PPOs may have functioned, in part, as a symbol or token of connection to this system, whether they were made directly at the type site, or crafted in other regions using indigenous sediments." (p. 214). Of the unusual decorated forms: "Perhaps they were tokens signifying a connection to some locale in the Poverty Point exchange system." (p. 232).
+- At Clarksville, Indiana, gravel is abundant, so the PPOs there "clearly were being made for cultural reasons rather than because of the paucity of rock." (p. 229).
+- PPO type frequencies change through the strata at Poverty Point (p. 217, citing Connolly 2001:106). Assessment: this sits in tension with the Hays 2018 entry above, that all six main types run from the lowest to the uppermost levels. The two statements agree only if frequencies change while all types remain present.
+
+### From Ortmann and Schmidt 2016
+- Gibson (2000:112) estimates that PPOs make up as much as 97 percent of the material remains from ridge excavations (p. 32).
+- Microartifacts from ten Mound C construction-stage surfaces include 40 pieces of ochre, just over 3 percent of the assemblage. With two ochre-filled pits on Stage 4, this "suggests the activities associated with Mound C involved a heavy reliance on the use of this pigment." (pp. 34, 35).
+- Only one chipped stone flake occurred on the surfaces (p. 33). The authors infer that activities on the stage summits "did not involve the production, maintenance, or use of chipped stone tools." (p. 35).
+
+### From Henry et al. 2017
+- An Early Woodland deposit of tetrahedron baked-clay objects lies at the base of Jaketown Mound A (p. 34). The authors suggest the tetrahedrons were used like PPOs, as artificial stones in earth-oven cooking, with possibly "a specialized purpose related to cooking activities associated with ceremonial actions (e.g., feasting and ritual deposition) in spatially restricted contexts." (p. 41).
+- Laser diffraction particle-size analysis of two Jaketown PPOs and two tetrahedrons shows that the PPOs are silty and the tetrahedrons sandier. The tetrahedrons "are composed differently" (p. 40, Table 2). Assessment: n = 2 per class.
+
+### From Gibson 2007
+- PPOs at Poverty Point and at Claiborne share basic forms but differ in proportions. Grooved cylinders prevail at Poverty Point and bicones at Claiborne. Perforated objects are three times more common at Claiborne, and tool-decorated objects are 16 times more common at Poverty Point (pp. 511-513).
+- Fewer than one in 10 Poverty Point plummets are grooved. Almost half are perforated, and the other half are plain and lack any suspension device (p. 512, citing Gibson 1973: Table 21). More than three-quarters are hematite from the Ouachita Mountains of Arkansas, and most of the rest are magnetite from the same mountains (p. 512). The suspension figures were checked against the PDF text layer, because the claims file records only the grooved fraction and the materials.
+- Gibson describes PPOs as "fired earthenware replacements for hot rocks used in cooking" (p. 514, checked against the PDF text layer). Assessment: this is the cooking-stone substitute reading that the Hays 2018 entry above argues against.
+
+### From Webb 1971
+- Locust beads are a non-utilitarian lapidary class. Webb writes that the purpose of the maker "can be only conjectural" (p. 112, text layer only). He concludes that "a single concept relates all of these objects, that this concept is probably magical, and that the remarkably loud music of the insects is the prime denominator." (p. 113).
+
+### From Saunders, Allen, and Saucier 1994
+- Fired clay blocks "appear to co-occur with northeast Louisiana Archaic mound sites. These artifacts are solid clay blocks with an average width, height, and length of 4.1 ± 0.69 cm, 3.5 ± 0.49 cm, and 4.4 ± 0.61 cm." They come from Frenchman's Bend, Watson Brake, and Hedgepeth, and "The radiometric assays from Mound A at Frenchman's Bend Mounds suggest that these artifacts date to ca. 5000 B.P." (p. 152, uncalibrated convention).
+- Assessment: the age rests on a single charcoal date from the secondary midden in Frenchman's Bend Mound A, 4780 ± 170 B.P. (uncalibrated), associated with one in situ block (p. 143). The authors present the blocks as a possible marker for early mound builders, not a tested one (p. 135).
+
+### From Saunders, R. 1994
+- In Hornsby Mound B a hearth contained burned wood and Poverty Point objects "resembling a nest of goose eggs" (p. 126, quoting Manuel 1983:33). The burned wood dated to 4464 ± 210 B.P., and scattered charcoal from the general mound fill to 2930 ± 180 B.P. (both uncalibrated, pp. 126-127). Other hearths examined in a nonceremonial part of the site, closest to Mound B, contained no fired clay objects (p. 127, citing Manuel 1983:31).
+- Assessment: fired clay objects occur here in a mound hearth with a Middle Archaic date, and not in the hearths outside it. The fill date casts doubt on the Middle Archaic date by Saunders' own statement (p. 127), and the association of the hearth with construction was argued by the excavator.
+
 ## Synthesis
 
 The artifact evidence reveals a consistent pattern: objects at Poverty Point exhibit non-functional elaboration that exceeds what utilitarian performance requires. For PPOs, experimental evidence demonstrates that shape does not affect cooking performance and that simple amorphous clay lumps are equally or more efficient. Yet Poverty Point populations invested additional steps (7-13 seconds per object in five standardized forms rather than 2 seconds for amorphous lumps) in producing forms that served no thermal advantage. The geographic patterning of PPO types (biconical associated with populations north of the lower Mississippi Valley, cross-grooved with the core region) supports the interpretation that PPO forms encoded group identity information visible during aggregation. The co-occurrence of all types at Poverty Point and Claiborne, the two largest aggregation sites, is predicted by Conkey's (1980) model that aggregation sites should display the greatest stylistic diversity.

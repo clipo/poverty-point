@@ -14,7 +14,7 @@ their older names, so a script called `create_figure_S05_ablation_n20.py` writes
 |---|---|---|
 | Figure S01 | `figure_S01_sensitivity_tornado` | `scripts/figure_generation/create_figure_S01_sensitivity_tornado.py` (data: `scripts/analysis/oat_sensitivity_table.py`) |
 | Figure S02 | `figure_S02_joint_mc_diagnostic` | `scripts/figure_generation/create_figure_S02_joint_mc_diagnostic.py` |
-| Figure S03 | `figure_S03_conceptual_signaling_system` | (no source script; static asset, see below) |
+| Figure S03 | `figure_S03_conceptual_signaling_system` | `scripts/figure_generation/create_figure_S03_conceptual_signaling_system.py` |
 | Figure S04 | `figure_S04_factorial_ablation` | `scripts/figure_generation/create_figure_S04_factorial_ablation.py` |
 | Figure S05 | `figure_S05_price_decomposition` | `scripts/figure_generation/create_figure_S03_price_decomposition.py` |
 | Figure S06 | `figure_S06_initial_adoption` | `scripts/figure_generation/create_figure_S10_initial_adoption.py` |
@@ -23,6 +23,7 @@ their older names, so a script called `create_figure_S05_ablation_n20.py` writes
 | Figure S09 | `figure_S09_sigma_vs_cost` | `scripts/figure_generation/create_figures_S06_S07_sigma_sweeps.py` |
 | Figure S10 | `figure_S10_obligation_network` | `scripts/figure_generation/create_figure_S08_obligation_network.py` |
 | Figure S11 | `figure_S11_exotic_distance_decay` | `scripts/figure_generation/create_figure_S09_exotic_distance_decay.py` |
+| Figure S12 | `figure_S12_tree_ring_drought` | `scripts/figure_generation/create_figure_S12_tree_ring_drought.py` |
 
 Every figure is written as both `.png` (300 dpi) and `.pdf` (vector).
 
@@ -48,12 +49,9 @@ are schematics of predictions that §S8 states in full. Its script is in
 
 ## Note on Figure S03
 
-The source script for `figure_S03_conceptual_signaling_system.{png,pdf}` is
-not in the codebase, and `git log --all` has no record of one. The figure is
-preserved here as a static asset. It is a schematic and carries no model output,
-only the three exotic-source distances that `src/poverty_point/agents.py`
-defines. Reconstructing the script, or replacing the figure with a redrawn
-version, is outstanding housekeeping.
+Since 2026-11-25 `figure_S03_conceptual_signaling_system.{png,pdf}` is drawn by
+`scripts/figure_generation/create_figure_S03_conceptual_signaling_system.py`.
+It is a schematic and carries no model output.
 
 ## Regeneration
 

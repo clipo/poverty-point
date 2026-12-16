@@ -1,0 +1,440 @@
+{
+ "source": "Saucier 1994, Vol. I, pp. 273-274 (see docs/references/claims/saucier_1994_claims.md)",
+ "bartholomew_chain": [
+  {
+   "hyriv_id": 70748930,
+   "next_down": 70749861,
+   "length_km": 19.52,
+   "dis_av_cms": 76.679,
+   "lon": -92.06458,
+   "lat": 32.72292
+  },
+  {
+   "hyriv_id": 70747800,
+   "next_down": 70748930,
+   "length_km": 2.74,
+   "dis_av_cms": 75.328,
+   "lon": -91.95208,
+   "lat": 32.77292
+  },
+  {
+   "hyriv_id": 70747324,
+   "next_down": 70747800,
+   "length_km": 7.89,
+   "dis_av_cms": 74.998,
+   "lon": -91.96458,
+   "lat": 32.79375
+  },
+  {
+   "hyriv_id": 70746905,
+   "next_down": 70747324,
+   "length_km": 4.13,
+   "dis_av_cms": 74.356,
+   "lon": -91.92292,
+   "lat": 32.81458
+  },
+  {
+   "hyriv_id": 70746363,
+   "next_down": 70746905,
+   "length_km": 2.21,
+   "dis_av_cms": 72.562,
+   "lon": -91.93125,
+   "lat": 32.83958
+  },
+  {
+   "hyriv_id": 70746082,
+   "next_down": 70746363,
+   "length_km": 15.31,
+   "dis_av_cms": 72.038,
+   "lon": -91.91458,
+   "lat": 32.85208
+  },
+  {
+   "hyriv_id": 70745250,
+   "next_down": 70746082,
+   "length_km": 2.99,
+   "dis_av_cms": 70.894,
+   "lon": -91.83958,
+   "lat": 32.88958
+  },
+  {
+   "hyriv_id": 70744814,
+   "next_down": 70745250,
+   "length_km": 7.28,
+   "dis_av_cms": 56.734,
+   "lon": -91.82708,
+   "lat": 32.91042
+  },
+  {
+   "hyriv_id": 70745086,
+   "next_down": 70744814,
+   "length_km": 6.04,
+   "dis_av_cms": 56.282,
+   "lon": -91.77292,
+   "lat": 32.93542
+  },
+  {
+   "hyriv_id": 70745087,
+   "next_down": 70745086,
+   "length_km": 8.03,
+   "dis_av_cms": 55.927,
+   "lon": -91.78958,
+   "lat": 32.89792
+  },
+  {
+   "hyriv_id": 70744467,
+   "next_down": 70745087,
+   "length_km": 4.34,
+   "dis_av_cms": 55.265,
+   "lon": -91.72708,
+   "lat": 32.92708
+  },
+  {
+   "hyriv_id": 70743802,
+   "next_down": 70744467,
+   "length_km": 4.36,
+   "dis_av_cms": 54.903,
+   "lon": -91.72708,
+   "lat": 32.95625
+  },
+  {
+   "hyriv_id": 70743425,
+   "next_down": 70743802,
+   "length_km": 17.55,
+   "dis_av_cms": 45.602,
+   "lon": -91.69792,
+   "lat": 32.97292
+  },
+  {
+   "hyriv_id": 70741551,
+   "next_down": 70743425,
+   "length_km": 6.82,
+   "dis_av_cms": 44.703,
+   "lon": -91.61458,
+   "lat": 33.05625
+  },
+  {
+   "hyriv_id": 70740953,
+   "next_down": 70741551,
+   "length_km": 17.18,
+   "dis_av_cms": 44.292,
+   "lon": -91.58125,
+   "lat": 33.08542
+  },
+  {
+   "hyriv_id": 70739057,
+   "next_down": 70740953,
+   "length_km": 11.6,
+   "dis_av_cms": 43.748,
+   "lon": -91.56042,
+   "lat": 33.17292
+  },
+  {
+   "hyriv_id": 70737897,
+   "next_down": 70739057,
+   "length_km": 7.68,
+   "dis_av_cms": 43.45,
+   "lon": -91.53125,
+   "lat": 33.22708
+  },
+  {
+   "hyriv_id": 70736695,
+   "next_down": 70737897,
+   "length_km": 6.0,
+   "dis_av_cms": 43.048,
+   "lon": -91.53958,
+   "lat": 33.28125
+  },
+  {
+   "hyriv_id": 70735923,
+   "next_down": 70736695,
+   "length_km": 3.48,
+   "dis_av_cms": 42.686,
+   "lon": -91.57292,
+   "lat": 33.31458
+  },
+  {
+   "hyriv_id": 70735349,
+   "next_down": 70735923,
+   "length_km": 5.79,
+   "dis_av_cms": 42.418,
+   "lon": -91.55208,
+   "lat": 33.33958
+  },
+  {
+   "hyriv_id": 70734762,
+   "next_down": 70735349,
+   "length_km": 3.7,
+   "dis_av_cms": 28.52,
+   "lon": -91.53542,
+   "lat": 33.36875
+  },
+  {
+   "hyriv_id": 70734763,
+   "next_down": 70734762,
+   "length_km": 8.28,
+   "dis_av_cms": 28.067,
+   "lon": -91.49792,
+   "lat": 33.36458
+  },
+  {
+   "hyriv_id": 70733439,
+   "next_down": 70734763,
+   "length_km": 28.53,
+   "dis_av_cms": 27.38,
+   "lon": -91.50208,
+   "lat": 33.42292
+  },
+  {
+   "hyriv_id": 70730271,
+   "next_down": 70733439,
+   "length_km": 3.12,
+   "dis_av_cms": 25.111,
+   "lon": -91.48958,
+   "lat": 33.56458
+  },
+  {
+   "hyriv_id": 70729793,
+   "next_down": 70730271,
+   "length_km": 17.6,
+   "dis_av_cms": 24.826,
+   "lon": -91.47292,
+   "lat": 33.58542
+  },
+  {
+   "hyriv_id": 70728758,
+   "next_down": 70729793,
+   "length_km": 13.64,
+   "dis_av_cms": 23.487,
+   "lon": -91.49375,
+   "lat": 33.63542
+  },
+  {
+   "hyriv_id": 70727700,
+   "next_down": 70728758,
+   "length_km": 1.37,
+   "dis_av_cms": 22.746,
+   "lon": -91.51458,
+   "lat": 33.68125
+  },
+  {
+   "hyriv_id": 70727588,
+   "next_down": 70727700,
+   "length_km": 29.04,
+   "dis_av_cms": 18.476,
+   "lon": -91.52708,
+   "lat": 33.68542
+  },
+  {
+   "hyriv_id": 70724485,
+   "next_down": 70727588,
+   "length_km": 1.07,
+   "dis_av_cms": 17.763,
+   "lon": -91.56458,
+   "lat": 33.81458
+  },
+  {
+   "hyriv_id": 70724280,
+   "next_down": 70724485,
+   "length_km": 3.4,
+   "dis_av_cms": 17.65,
+   "lon": -91.56875,
+   "lat": 33.82292
+  },
+  {
+   "hyriv_id": 70724163,
+   "next_down": 70724280,
+   "length_km": 10.05,
+   "dis_av_cms": 16.917,
+   "lon": -91.59375,
+   "lat": 33.84375
+  },
+  {
+   "hyriv_id": 70723132,
+   "next_down": 70724163,
+   "length_km": 1.99,
+   "dis_av_cms": 16.404,
+   "lon": -91.65625,
+   "lat": 33.86875
+  },
+  {
+   "hyriv_id": 70722841,
+   "next_down": 70723132,
+   "length_km": 11.38,
+   "dis_av_cms": 16.124,
+   "lon": -91.65208,
+   "lat": 33.88542
+  },
+  {
+   "hyriv_id": 70722840,
+   "next_down": 70722841,
+   "length_km": 1.81,
+   "dis_av_cms": 15.597,
+   "lon": -91.70625,
+   "lat": 33.88125
+  },
+  {
+   "hyriv_id": 70722567,
+   "next_down": 70722840,
+   "length_km": 4.1,
+   "dis_av_cms": 15.455,
+   "lon": -91.71875,
+   "lat": 33.89375
+  },
+  {
+   "hyriv_id": 70721914,
+   "next_down": 70722567,
+   "length_km": 3.56,
+   "dis_av_cms": 15.225,
+   "lon": -91.72708,
+   "lat": 33.91875
+  },
+  {
+   "hyriv_id": 70721523,
+   "next_down": 70721914,
+   "length_km": 6.6,
+   "dis_av_cms": 10.35,
+   "lon": -91.69792,
+   "lat": 33.93542
+  },
+  {
+   "hyriv_id": 70721408,
+   "next_down": 70721523,
+   "length_km": 0.6,
+   "dis_av_cms": 10.095,
+   "lon": -91.74792,
+   "lat": 33.94375
+  },
+  {
+   "hyriv_id": 70721407,
+   "next_down": 70721408,
+   "length_km": 5.28,
+   "dis_av_cms": 9.703,
+   "lon": -91.75208,
+   "lat": 33.93958
+  },
+  {
+   "hyriv_id": 70720910,
+   "next_down": 70721407,
+   "length_km": 30.53,
+   "dis_av_cms": 9.056,
+   "lon": -91.78542,
+   "lat": 33.96042
+  },
+  {
+   "hyriv_id": 70719609,
+   "next_down": 70720910,
+   "length_km": 1.2,
+   "dis_av_cms": 7.587,
+   "lon": -91.83958,
+   "lat": 34.01458
+  },
+  {
+   "hyriv_id": 70719422,
+   "next_down": 70719609,
+   "length_km": 11.36,
+   "dis_av_cms": 6.461,
+   "lon": -91.84792,
+   "lat": 34.02292
+  },
+  {
+   "hyriv_id": 70718411,
+   "next_down": 70719422,
+   "length_km": 29.17,
+   "dis_av_cms": 5.31,
+   "lon": -91.87708,
+   "lat": 34.06458
+  },
+  {
+   "hyriv_id": 70717178,
+   "next_down": 70718411,
+   "length_km": 12.43,
+   "dis_av_cms": 3.333,
+   "lon": -91.96458,
+   "lat": 34.11458
+  },
+  {
+   "hyriv_id": 70716694,
+   "next_down": 70717178,
+   "length_km": 7.6,
+   "dis_av_cms": 2.657,
+   "lon": -91.98125,
+   "lat": 34.13542
+  },
+  {
+   "hyriv_id": 70715475,
+   "next_down": 70716694,
+   "length_km": 3.94,
+   "dis_av_cms": 1.997,
+   "lon": -92.02708,
+   "lat": 34.18125
+  },
+  {
+   "hyriv_id": 70715108,
+   "next_down": 70715475,
+   "length_km": 3.94,
+   "dis_av_cms": 1.15,
+   "lon": -92.06042,
+   "lat": 34.19792
+  },
+  {
+   "hyriv_id": 70714671,
+   "next_down": 70715108,
+   "length_km": 9.15,
+   "dis_av_cms": 0.805,
+   "lon": -92.09375,
+   "lat": 34.21458
+  }
+ ],
+ "bartholomew_length_km": 425.38,
+ "bartholomew_head": {
+  "hyriv_id": 70714671,
+  "lon": -92.15833,
+  "lat": 34.26667
+ },
+ "arkansas_link_reach": {
+  "hyriv_id": 70711854,
+  "lon": -92.05625,
+  "lat": 34.33125,
+  "dis_av_cms": 1240.928,
+  "upland_skm": 403707.3,
+  "km_to_head": 11.811239700535749
+ },
+ "modern_lower_arkansas": [
+  70712359,
+  70712764,
+  70713041,
+  70713159,
+  70714082,
+  70714398,
+  70714498,
+  70714574,
+  70715109,
+  70715776,
+  70715685,
+  70715687,
+  70715777,
+  70716029,
+  70716460,
+  70717092,
+  70717455,
+  70717848,
+  70717663,
+  70718078,
+  70718080,
+  70718081,
+  70719809,
+  70720325,
+  70720427,
+  70720515,
+  70720912,
+  70721014,
+  70721528,
+  70722753,
+  70723135,
+  70723733,
+  70724884,
+  70725521
+ ],
+ "modern_lower_arkansas_km": 147.81999999999996
+}

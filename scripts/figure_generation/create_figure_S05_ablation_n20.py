@@ -33,6 +33,10 @@ from pathlib import Path
 import numpy as np
 import matplotlib.pyplot as plt
 
+import sys as _sys
+_sys.path.insert(0, str(__import__('pathlib').Path(__file__).resolve().parent))
+from fig_style import apply_style, panel_label, OI, C_AGG, C_IND, light_grid  # noqa: E402
+
 PROJECT_ROOT = _REPO_ROOT
 sys.path.insert(0, str(PROJECT_ROOT / 'scripts' / 'analysis'))
 
@@ -83,14 +87,13 @@ def main():
     sig_cross = crossover(sig_sigma, sig_means)
     rand_cross = crossover(rand_sigma, rand_means)
 
-    plt.rcParams['font.family'] = 'sans-serif'
-    plt.rcParams['font.size'] = 9
+    apply_style(9)
     # Same series colors and the same mapping as Figure 7
     # (create_figure_07_phase_transition.py): signal-conditional is
     # vermillion, random-partner is purple. The two figures show the same
     # contrast, so a reader must not have to relearn the key between them.
-    C_SIGNAL = '#D55E00'
-    C_RANDOM = '#5E3C99'
+    C_SIGNAL = C_AGG
+    C_RANDOM = C_IND
     # Same grey dashed sigma* reference that Figure 7 draws, so the one
     # analytical threshold looks like one quantity across the two figures.
     # This panel had it in red dotted at 1.2-1.5 pt.
@@ -126,18 +129,17 @@ def main():
     ax.set_xlabel(r'Realized $\sigma$ (regional)', fontsize=8)
     ax.set_ylabel('Strategy dominance\n(−1 = all independent, +1 = all aggregator)',
                   fontsize=8)
-    ax.text(0.02, 0.97, '(A)', transform=ax.transAxes, fontsize=9,
-            fontweight='bold', va='top')
+    panel_label(ax, 'A', x=0.0, y=1.01)
     ax.set_ylim(-1.0, 1.0)
     ax.legend(loc='lower right', fontsize=7, framealpha=0.92)
-    ax.grid(True, alpha=0.3)
+    light_grid(ax, 'y')
     # Annotate crossovers (axes-fraction placement in the empty upper-left
     # region, clear of the lower-right legend at this panel size)
     if sig_cross is not None and rand_cross is not None:
-        ax.text(0.04, 0.85,
+        ax.text(0.04, 0.92,
                 f'signal $\\sigma^*$ = {sig_cross:.3f}', fontsize=6.5,
                 color=C_SIGNAL, rotation=0, transform=ax.transAxes)
-        ax.text(0.04, 0.78,
+        ax.text(0.04, 0.85,
                 f'random $\\sigma^*$ = {rand_cross:.3f}', fontsize=6.5,
                 color=C_RANDOM, rotation=0, transform=ax.transAxes)
 
@@ -154,10 +156,9 @@ def main():
             label='1:1 line')
     ax.set_xlabel(r'Target $\sigma$ (regional; from site-axis sweep target)', fontsize=8)
     ax.set_ylabel(r'Realized $\sigma$ (regional)', fontsize=8)
-    ax.text(0.02, 0.97, '(B)', transform=ax.transAxes, fontsize=9,
-            fontweight='bold', va='top')
+    panel_label(ax, 'B', x=0.0, y=1.01)
     ax.legend(loc='lower right', fontsize=7)
-    ax.grid(True, alpha=0.3)
+    light_grid(ax, 'y')
 
     # ── Panel C: per-cell dominance difference (random − signal) ──
     ax = axes[1, 0]
@@ -166,17 +167,17 @@ def main():
     order_c = np.argsort(sig_sigma)
     ax.bar(sig_sigma[order_c], diffs[order_c], width=0.02, yerr=diff_sds[order_c],
            color=C_NEUTRAL,
-           edgecolor='black', linewidth=0.7, capsize=4)
+           edgecolor='black', linewidth=0.5, capsize=3,
+           error_kw={'elinewidth': 0.8}, zorder=2)
     ax.axhline(0, color='black', linewidth=0.7)
     ax.axvline(sigma_star_regional, color=C_THRESH, linewidth=1.0, linestyle='--',
                label=f'Analytical $\\sigma^*$ = {sigma_star_regional:.3f}')
     ax.set_xlabel(r'Realized $\sigma$ (regional)', fontsize=8)
     ax.set_ylabel(f'Dominance difference (random − signal)\nwith ±1 SE (n={n_reps} each)',
                   fontsize=8)
-    ax.text(0.02, 0.97, '(C)', transform=ax.transAxes, fontsize=9,
-            fontweight='bold', va='top')
+    panel_label(ax, 'C', x=0.0, y=1.01)
     ax.legend(loc='upper right', fontsize=7)
-    ax.grid(True, axis='y', alpha=0.3)
+    light_grid(ax, 'y')
 
     # ── Panel D: crossover detail (zoomed near threshold) ──
     ax = axes[1, 1]
@@ -186,11 +187,11 @@ def main():
     xs, ys, yss = sig_sigma[order_s][near_mask_s], sig_means[order_s][near_mask_s], sig_sds[order_s][near_mask_s]
     xr, yr, yrs = rand_sigma[order_r][near_mask_r], rand_means[order_r][near_mask_r], rand_sds[order_r][near_mask_r]
     ax.fill_between(xs, ys - yss, ys + yss, color=C_SIGNAL, alpha=0.20)
-    ax.plot(xs, ys, marker='o', color=C_SIGNAL, linewidth=2.2, markersize=6,
-            label='Signal-conditional')
+    # Series are keyed in panel A; this legend names only the three
+    # vertical reference lines, so it fits the empty lower-right corner.
+    ax.plot(xs, ys, marker='o', color=C_SIGNAL, linewidth=2.2, markersize=6)
     ax.fill_between(xr, yr - yrs, yr + yrs, color=C_RANDOM, alpha=0.20)
-    ax.plot(xr, yr, marker='s', color=C_RANDOM, linewidth=2.2, markersize=6,
-            label='Random-partner')
+    ax.plot(xr, yr, marker='s', color=C_RANDOM, linewidth=2.2, markersize=6)
     ax.axhline(0, color='black', linewidth=0.7, linestyle='--', alpha=0.5)
     ax.axvline(sigma_star_regional, color=C_THRESH, linewidth=1.0, linestyle='--',
                label=f'Analytical $\\sigma^*$ = {sigma_star_regional:.3f}')
@@ -198,14 +199,13 @@ def main():
         ax.axvline(sig_cross, color=C_SIGNAL, linewidth=1.2, linestyle='--',
                    label=f'Signal $\\sigma^*$ = {sig_cross:.3f}')
     if rand_cross is not None:
-        ax.axvline(rand_cross, color=C_RANDOM, linewidth=1.2, linestyle='--',
+        ax.axvline(rand_cross, color=C_RANDOM, linewidth=1.2, linestyle=':',
                    label=f'Random $\\sigma^*$ = {rand_cross:.3f}')
     ax.set_xlabel(r'Realized $\sigma$ (regional)', fontsize=8)
     ax.set_ylabel('Strategy dominance', fontsize=8)
-    ax.text(0.02, 0.97, '(D)', transform=ax.transAxes, fontsize=9,
-            fontweight='bold', va='top')
+    panel_label(ax, 'D', x=0.0, y=1.01)
     ax.legend(loc='lower right', fontsize=7, framealpha=0.92)
-    ax.grid(True, alpha=0.3)
+    light_grid(ax, 'y')
 
     out_png = OUTPUT_DIR / 'figure_S07_ablation_n20.png'
     out_pdf = OUTPUT_DIR / 'figure_S07_ablation_n20.pdf'

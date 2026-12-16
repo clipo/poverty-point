@@ -24,7 +24,7 @@ Both are reported against both outcomes (ordinal monument scale and observed
 volume) for each of the three epsilon operationalizations, giving the six cells
 Table 3 needs, twice over.
 
-Resolution limit. At n = 11 with one covariate, a Fisher-z interval on a partial
+Resolution limit. At n = 10 with one covariate, a Fisher-z interval on a partial
 correlation uses a standard error of 1/sqrt(n - 3 - k) with k = 1, so
 1/sqrt(7) = 0.378 on the z scale. The resulting 95% intervals are roughly one
 unit wide and every one of them contains zero. The design cannot resolve either
@@ -136,23 +136,28 @@ def analyze(label, eps_sets, n_agg, scale, volume, params):
     """
     n = len(n_agg)
     keep = [v is not None for v in volume]
+    known = [v is not None for v in scale]
     def sub(seq):
         return [x for x, k in zip(seq, keep) if k]
+    def sub_s(seq):
+        return [x for x, k in zip(seq, known) if k]
+    scale_kept = sub_s(scale)
+    n = len(scale_kept)
     volume_kept = sub(volume)
     n_vol = len(volume_kept)
 
-    rho_n_scale = float(spearmanr(n_agg, scale).statistic)
+    rho_n_scale = float(spearmanr(sub_s(n_agg), scale_kept).statistic)
     rho_n_volume = float(spearmanr(sub(n_agg), volume_kept).statistic)
 
     rows = []
     for eps_label, eps in eps_sets:
         joint = joint_predicted_volume(eps, n_agg, params)
         entry = {'epsilon_operationalization': eps_label, 'epsilon': list(eps)}
-        for out_label, outcome in [('ordinal_scale', scale), ('volume', volume_kept)]:
+        for out_label, outcome in [('ordinal_scale', scale_kept), ('volume', volume_kept)]:
             is_vol = out_label == 'volume'
-            eps_o = sub(eps) if is_vol else list(eps)
-            n_agg_o = sub(n_agg) if is_vol else list(n_agg)
-            joint_o = sub(joint) if is_vol else list(joint)
+            eps_o = sub(eps) if is_vol else sub_s(eps)
+            n_agg_o = sub(n_agg) if is_vol else sub_s(n_agg)
+            joint_o = sub(joint) if is_vol else sub_s(joint)
             n_o = n_vol if is_vol else n
 
             zero = spearmanr(eps_o, outcome)
@@ -255,7 +260,7 @@ def main():
     print('pre-canonical parameterization. The rank-partial correlations are not zero;')
     print('the static-versus-scale partial reaches +0.84 under Table 2\'s coding. Every')
     print('partial 95% interval above spans zero except that one, so the design')
-    print('resolves almost nothing either way: n = 11 with one covariate for the')
+    print('resolves almost nothing either way: n = 10 with one covariate for the')
     print('ordinal-scale rows, and n = 6 for the volume rows, five sites having no')
     print('verified volume under ruling R5.')
     print()
@@ -285,10 +290,10 @@ def main():
             '§S17.5 still reports -0.019 (static), +0.015 (phenology) and +0.029 '
             '(water-route) from the pre-canonical parameterization.'),
         'resolution_limit': {
-            'n_ordinal_scale': len(names),
+            'n_ordinal_scale': si.n_known(si.ordinal_scale(names)),
             'n_volume': sum(v is not None for v in volume),
             'n_controls': 1,
-            'fisher_z_se_ordinal_scale': float(1.0 / np.sqrt(len(names) - 3 - 1)),
+            'fisher_z_se_ordinal_scale': float(1.0 / np.sqrt(si.n_known(si.ordinal_scale(names)) - 3 - 1)),
             'fisher_z_se_volume': float(
                 1.0 / np.sqrt(sum(v is not None for v in volume) - 3 - 1)),
             'note': 'every partial 95% interval in this file contains zero except '

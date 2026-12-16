@@ -2,7 +2,7 @@
 """Supplemental Figure: LMV sites overlaid on EPA Level IV ecoregions.
 
 Visual support for §S8.3 (EPA Level IV ecoregion analysis). Shows the
-11 LMV mound-building sites in Table 1 with their 25-km foraging buffer
+11 LMV sites in Table 1 with their 25-km foraging buffer
 circles overlaid on the EPA Level IV ecoregion polygon background,
 making the cross-site differences in ecological catchment heterogeneity
 visible at a glance.
@@ -25,6 +25,16 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 from shapely.geometry import Point
+
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from fig_style import apply_style, OI  # noqa: E402
+
+# Poverty Point in vermillion, the other sites in orange with dark dashed
+# buffers so that the buffers stay legible on the categorical polygon fills.
+C_PP_SITE = OI["vermillion"]
+C_OTHER_SITE = OI["orange"]
+C_OTHER_BUFFER = "#333333"
 
 DATA_DIR = (_REPO_ROOT / 'data/ecoregions')
 OUTPUT_DIR = (_REPO_ROOT / 'figures/manuscript')
@@ -120,35 +130,36 @@ def main():
     cmap = plt.colormaps['tab20']
     colors = {cls: cmap((i % 20) / 20.0) for i, cls in enumerate(classes)}
 
-    plt.rcParams['font.family'] = 'sans-serif'
-    plt.rcParams['font.size'] = 9
+    apply_style(9)
+    # A map panel keeps its full frame.
+    plt.rcParams.update({'axes.spines.top': True, 'axes.spines.right': True})
     fig, ax = plt.subplots(figsize=(7.0, 8.0), constrained_layout=True)
 
     # Plot ecoregions colored by L4 class
     for cls in classes:
         sub = eco_clip[eco_clip['US_L4CODE'] == cls]
         sub.plot(ax=ax, color=colors[cls], edgecolor='gray',
-                 linewidth=0.2, alpha=0.55)
+                 linewidth=0.2, alpha=0.40)
 
     # Plot 25-km buffer circles for each site
     for _, row in sites_df.iterrows():
         is_pp = row['name'] == 'Poverty Point'
-        edge_color = '#d62728' if is_pp else '#ff7f0e'
+        edge_color = C_PP_SITE if is_pp else C_OTHER_BUFFER
         gpd.GeoSeries([row['buffer']], crs=albers).plot(
             ax=ax, facecolor='none', edgecolor=edge_color,
-            linewidth=2.2 if is_pp else 1.5, linestyle='-' if is_pp else '--',
-            alpha=0.9,
+            linewidth=2.0 if is_pp else 1.0, linestyle='-' if is_pp else (0, (4, 2)),
+            alpha=0.95,
         )
 
     # Plot site markers
     for _, row in sites_df.iterrows():
         is_pp = row['name'] == 'Poverty Point'
         marker = '*' if is_pp else 'o'
-        size = 350 if is_pp else 90
+        size = 300 if is_pp else 60
         ax.scatter([row['geometry'].x], [row['geometry'].y],
                    marker=marker, s=size,
-                   color='#d62728' if is_pp else '#ff7f0e',
-                   edgecolor='black', linewidth=1.2, zorder=10)
+                   color=C_PP_SITE if is_pp else C_OTHER_SITE,
+                   edgecolor='black', linewidth=0.9, zorder=10)
 
     # Site labels (project the offset back from EPSG:4326 dx/dy degrees).
     # Draws a thin leader line from the marker to the label so the
@@ -162,8 +173,8 @@ def main():
         marker_x, marker_y = row['geometry'].x, row['geometry'].y
         is_pp = row['name'] == 'Poverty Point'
         weight = 'bold' if is_pp else 'normal'
-        size_ = 11 if is_pp else 8
-        color_ = '#d62728' if is_pp else 'black'
+        size_ = 10 if is_pp else 7.5
+        color_ = C_PP_SITE if is_pp else 'black'
         ax.annotate(
             f"{row['name']}\n({row['smithsonian']})",
             xy=(marker_x, marker_y),
@@ -187,9 +198,9 @@ def main():
     sb_x = bbox[0] + 50_000
     sb_y = bbox[1] + 30_000
     sb_len = 100_000
-    ax.plot([sb_x, sb_x + sb_len], [sb_y, sb_y], 'k-', linewidth=3)
+    ax.plot([sb_x, sb_x + sb_len], [sb_y, sb_y], 'k-', linewidth=2)
     ax.text(sb_x + sb_len / 2, sb_y - 12_000, '100 km',
-            ha='center', va='top', fontsize=9, fontweight='bold')
+            ha='center', va='top', fontsize=8)
 
     # No embedded title (per project CLAUDE.md figure-style convention:
     # descriptive information goes in the caption, not on the figure).
@@ -197,21 +208,21 @@ def main():
     # Legend explanation (sites + buffer)
     legend_handles = [
         plt.Line2D([0], [0], marker='*', color='w',
-                   markerfacecolor='#d62728', markeredgecolor='black',
-                   markersize=15, label='Poverty Point (16WC5)'),
+                   markerfacecolor=C_PP_SITE, markeredgecolor='black',
+                   markersize=12, label='Poverty Point (16WC5)'),
         plt.Line2D([0], [0], marker='o', color='w',
-                   markerfacecolor='#ff7f0e', markeredgecolor='black',
-                   markersize=10, label='Other LMV mound sites'),
-        plt.Line2D([0], [0], color='#d62728', linewidth=2.2,
-                   label='25 km foraging buffer (PP)'),
-        plt.Line2D([0], [0], color='#ff7f0e', linewidth=1.5, linestyle='--',
-                   label='25 km foraging buffer (other sites)'),
-        mpatches.Patch(facecolor='lightgray', edgecolor='gray', alpha=0.55,
+                   markerfacecolor=C_OTHER_SITE, markeredgecolor='black',
+                   markersize=7, label='Other sites of Table 1'),
+        plt.Line2D([0], [0], color=C_PP_SITE, linewidth=2.0,
+                   label='25 km buffer (Poverty Point)'),
+        plt.Line2D([0], [0], color=C_OTHER_BUFFER, linewidth=1.0, linestyle=(0, (4, 2)),
+                   label='25 km buffer (other sites)'),
+        mpatches.Patch(facecolor='lightgray', edgecolor='gray', alpha=0.40,
                        label=f'EPA Level IV ecoregion polygons\n'
                              f'({n_classes} distinct classes shown)'),
     ]
-    ax.legend(handles=legend_handles, loc='upper right', fontsize=8,
-              framealpha=0.92, title='Legend')
+    ax.legend(handles=legend_handles, loc='upper left', fontsize=7.5,
+              framealpha=0.95)
 
     # constrained_layout handles spacing; no tight bbox so the saved width is exactly 7 in
 

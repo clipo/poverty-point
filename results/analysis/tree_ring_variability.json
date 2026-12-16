@@ -1,0 +1,123 @@
+{
+  "source": "Stahle, Edmondson, and Stahle 2013, PPWorkbook.xlsx, sheet 9 (ARSTAN output)",
+  "note": "Index of tree growth, not of food returns. Descriptive only.",
+  "max_radii": 16,
+  "first_year_with_10_radii": 1872,
+  "standardized": {
+    "all_years": {
+      "n_years": 156,
+      "first_year": 1855,
+      "last_year": 2010,
+      "mean": 0.973,
+      "sd": 0.247,
+      "lag1_autocorrelation": 0.297,
+      "min": 0.395,
+      "min_year": 1955,
+      "max": 1.61,
+      "years_below_0.8": 40,
+      "mean_interval_years_below_0.8": 3.9,
+      "years_below_0.7": 21,
+      "mean_interval_years_below_0.7": 7.4,
+      "years_below_0.6": 13,
+      "mean_interval_years_below_0.6": 12.0
+    },
+    "ten_or_more_radii": {
+      "n_years": 139,
+      "first_year": 1872,
+      "last_year": 2010,
+      "mean": 0.962,
+      "sd": 0.245,
+      "lag1_autocorrelation": 0.346,
+      "min": 0.395,
+      "min_year": 1955,
+      "max": 1.494,
+      "years_below_0.8": 38,
+      "mean_interval_years_below_0.8": 3.7,
+      "years_below_0.7": 21,
+      "mean_interval_years_below_0.7": 6.6,
+      "years_below_0.6": 13,
+      "mean_interval_years_below_0.6": 10.7
+    }
+  },
+  "residual": {
+    "all_years": {
+      "n_years": 156,
+      "first_year": 1855,
+      "last_year": 2010,
+      "mean": 0.988,
+      "sd": 0.215,
+      "lag1_autocorrelation": 0.015,
+      "min": 0.515,
+      "min_year": 1925,
+      "max": 1.603,
+      "years_below_0.8": 26,
+      "mean_interval_years_below_0.8": 6.0,
+      "years_below_0.7": 14,
+      "mean_interval_years_below_0.7": 11.1,
+      "years_below_0.6": 3,
+      "mean_interval_years_below_0.6": 52.0
+    },
+    "ten_or_more_radii": {
+      "n_years": 139,
+      "first_year": 1872,
+      "last_year": 2010,
+      "mean": 0.98,
+      "sd": 0.208,
+      "lag1_autocorrelation": 0.056,
+      "min": 0.515,
+      "min_year": 1925,
+      "max": 1.453,
+      "years_below_0.8": 24,
+      "mean_interval_years_below_0.8": 5.8,
+      "years_below_0.7": 13,
+      "mean_interval_years_below_0.7": 10.7,
+      "years_below_0.6": 3,
+      "mean_interval_years_below_0.6": 46.3
+    }
+  },
+  "years_standardized_below_0.6": [
+    1887,
+    1889,
+    1893,
+    1894,
+    1896,
+    1917,
+    1918,
+    1925,
+    1943,
+    1955,
+    1956,
+    1998,
+    2000
+  ],
+  "named_drought_years": {
+    "1918": {
+      "standardized": 0.512,
+      "residual": 0.624
+    },
+    "1925": {
+      "standardized": 0.567,
+      "residual": 0.515
+    },
+    "1955": {
+      "standardized": 0.395,
+      "residual": 0.534
+    },
+    "1956": {
+      "standardized": 0.52,
+      "residual": 0.77
+    },
+    "1988": {
+      "standardized": 0.721,
+      "residual": 0.744
+    },
+    "1998": {
+      "standardized": 0.589,
+      "residual": 0.629
+    },
+    "2000": {
+      "standardized": 0.548,
+      "residual": 0.637
+    }
+  }
+}

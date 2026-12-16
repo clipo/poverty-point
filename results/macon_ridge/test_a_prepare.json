@@ -1,0 +1,301 @@
+{
+  "generated_by": "scripts/analysis/macon_ridge_prepare.py",
+  "design": "docs/superpowers/specs/2026-11-19-macon-ridge-locality-design.md (v2 with build amendments)",
+  "population_counts": {
+    "grid": 404369,
+    "within_10km_of_valley": 173109,
+    "on_U_or_O": 74414,
+    "latitude_30.5_36.8": 59072,
+    "no_class_X_in_circle": 58752,
+    "circle_inside_extent": 58423
+  },
+  "valley_extent_edge_contact_max_lat": {
+    "west": 29.999478061382117,
+    "east": 29.981980521630003
+  },
+  "raster": {
+    "res_m": 200.0,
+    "shape": [
+      3938,
+      1734
+    ],
+    "radii_km": [
+      5.0,
+      5.5,
+      6.0,
+      6.5,
+      7.0,
+      7.5,
+      8.0,
+      8.5,
+      9.0,
+      9.5,
+      10.0,
+      10.5,
+      11.0,
+      11.5,
+      12.0,
+      12.5,
+      13.0,
+      13.5,
+      14.0,
+      14.5,
+      15.0,
+      15.5,
+      16.0,
+      16.5,
+      17.0,
+      17.5,
+      18.0,
+      18.5,
+      19.0,
+      19.5,
+      20.0,
+      20.5,
+      21.0,
+      21.5,
+      22.0,
+      22.5,
+      23.0,
+      23.5,
+      24.0,
+      24.5,
+      25.0
+    ]
+  },
+  "edge_length_km": {
+    "E_int": 9599.380706136457,
+    "E_margin": 2358.4352829884897
+  },
+  "accuracy_check": {
+    "r5": {
+      "U": {
+        "n": 155,
+        "median": 0.0004898228199150971,
+        "max": 0.016231914933196315
+      },
+      "B": {
+        "n": 24,
+        "median": 0.00252760827509838,
+        "max": 0.00965753725900594
+      },
+      "P": {
+        "n": 83,
+        "median": 0.0023648187383870467,
+        "max": 0.031348707772639685
+      },
+      "E_int": {
+        "n": 106,
+        "median": 0.003901544465815651,
+        "max": 0.24505619453523841
+      }
+    },
+    "r10": {
+      "U": {
+        "n": 181,
+        "median": 0.0003690140098321676,
+        "max": 0.020280610612054134
+      },
+      "B": {
+        "n": 51,
+        "median": 0.0013010929929043184,
+        "max": 0.028759131011580997
+      },
+      "P": {
+        "n": 132,
+        "median": 0.001071659172301752,
+        "max": 0.016064020298459727
+      },
+      "E_int": {
+        "n": 165,
+        "median": 0.001608524724332052,
+        "max": 0.092819245541904
+      }
+    },
+    "r25": {
+      "U": {
+        "n": 188,
+        "median": 0.00023881791824066986,
+        "max": 0.020280610612006256
+      },
+      "B": {
+        "n": 118,
+        "median": 0.0008901299597503361,
+        "max": 0.019629763164811742
+      },
+      "P": {
+        "n": 197,
+        "median": 0.0004545080325726467,
+        "max": 0.0058243604072310265
+      },
+      "E_int": {
+        "n": 188,
+        "median": 0.0003395476506574323,
+        "max": 0.028035172230737867
+      }
+    },
+    "zero_area_nonzero_raster_beyond_r_plus_300m": {
+      "r5_U": 0,
+      "r5_B": 0,
+      "r5_P": 0,
+      "r10_U": 0,
+      "r10_B": 0,
+      "r10_P": 0,
+      "r25_U": 0,
+      "r25_B": 0,
+      "r25_P": 0
+    },
+    "zero_area_boundary_cell_max_km2": {
+      "r5_U": 0.0,
+      "r5_B": 0.001874999999996062,
+      "r5_P": 0.0018750000000097773,
+      "r10_U": 0.0,
+      "r10_B": 0.00812500000001005,
+      "r10_P": 0.0,
+      "r25_U": 0.0,
+      "r25_B": 0.0,
+      "r25_P": 0.0
+    },
+    "accepted": true,
+    "worst_median_area": 0.00252760827509838,
+    "worst_median_edge": 0.003901544465815651
+  },
+  "convolution_roundoff_zeroed": {
+    "max_area_below_tol_km2": 1.200923213252315e-12,
+    "max_edge_below_tol_km": 1.4128508391203703e-13
+  },
+  "area_tolerance_km2": 0.0001,
+  "edge_tolerance_km": 1e-05,
+  "e3": {
+    "reaches_in_bbox": 61002,
+    "reaches_dis_ge_0.5": 31607,
+    "backbones_dis_ge_0.5": 7655,
+    "pareto_rows": 2785412
+  },
+  "site_surface_class": {
+    "Poverty Point": "U",
+    "Lower Jackson": "U",
+    "Watson Brake": "S",
+    "Frenchman's Bend": "U",
+    "Caney": "U",
+    "Insley": "B",
+    "Cowpen Slough": "B",
+    "J.W. Copes": "P",
+    "Jaketown": "B",
+    "Claiborne": "U",
+    "Cedarland": "U"
+  },
+  "site_population_conditions": {
+    "Poverty Point": {
+      "conditions_1_to_5": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "eligible": true
+    },
+    "Lower Jackson": {
+      "conditions_1_to_5": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "eligible": true
+    },
+    "Watson Brake": {
+      "conditions_1_to_5": [
+        false,
+        true,
+        true,
+        true,
+        true
+      ],
+      "eligible": false
+    },
+    "Frenchman's Bend": {
+      "conditions_1_to_5": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "eligible": true
+    },
+    "Caney": {
+      "conditions_1_to_5": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "eligible": true
+    },
+    "Insley": {
+      "conditions_1_to_5": [
+        false,
+        true,
+        true,
+        true,
+        true
+      ],
+      "eligible": false
+    },
+    "Cowpen Slough": {
+      "conditions_1_to_5": [
+        false,
+        true,
+        true,
+        true,
+        true
+      ],
+      "eligible": false
+    },
+    "J.W. Copes": {
+      "conditions_1_to_5": [
+        false,
+        true,
+        true,
+        true,
+        true
+      ],
+      "eligible": false
+    },
+    "Jaketown": {
+      "conditions_1_to_5": [
+        false,
+        true,
+        true,
+        true,
+        true
+      ],
+      "eligible": false
+    },
+    "Claiborne": {
+      "conditions_1_to_5": [
+        true,
+        true,
+        false,
+        false,
+        true
+      ],
+      "eligible": false
+    },
+    "Cedarland": {
+      "conditions_1_to_5": [
+        true,
+        true,
+        false,
+        false,
+        true
+      ],
+      "eligible": false
+    }
+  },
+  "seconds": 57.4514479637146
+}
